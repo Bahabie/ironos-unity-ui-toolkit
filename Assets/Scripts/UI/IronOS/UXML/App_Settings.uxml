@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App_Settings.uxml — IronOS System Configuration Application
+    Phase:        3.8 — OS Polish & Missing Apps
+    Architecture: Passive View MVP. Cloned into WindowContent by WindowManagerView.InjectApp().
+
+    LAW 1: No UIDocument/PanelRenderer — cloned into existing WindowContent.
+    LAW 2: ALL structural backgrounds are LITERAL HEX values — no CSS var().
+    LAW 3: xmlns:xsi DECLARED on root <ui:UXML> — mandatory.
+    LAW 4: SettingsAppPresenter.OnDispose() cleans up event subscriptions.
+
+    Named elements queried ONCE in SettingsAppView:
+      SettingsRoot             — root container
+      MasterVolumeSlider       — master volume slider
+      MasterVolumeVal          — master volume display label
+      MusicVolumeSlider        — music volume slider
+      MusicVolumeVal           — music volume display label
+      SFXVolumeSlider          — SFX volume slider
+      SFXVolumeVal             — SFX volume display label
+      GraphicsQualityDropdown  — graphics quality dropdown
+      FullscreenToggle         — fullscreen toggle checkbox
+      FullscreenVal            — fullscreen state label
+      SettingsResetBtn         — reset defaults button
+      SettingsApplyBtn         — apply settings button
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+    <Style src="../USS/IronOS_Theme.uss" />
+
+    <ui:VisualElement name="SettingsRoot" class="app-settings-root">
+
+        <!-- ================================================================
+             HEADER ROW — title + profile badge
+             ================================================================ -->
+        <ui:VisualElement class="app-orders-header-row">
+            <ui:Label text="SYSTEM CONFIGURATION" class="app-section-title" />
+            <ui:VisualElement class="flex-1" />
+            <ui:Label text="PROFILE // LOCAL"
+                      class="start-menu__status-badge start-menu__status-badge--clean" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="app-divider" />
+
+        <!-- ================================================================
+             SECTION 1: AUDIO SETTINGS
+             ================================================================ -->
+        <ui:VisualElement class="app-settings-section">
+            <ui:Label text="AUDIO VOLUMES" class="app-workshop-hero-label" />
+
+            <!-- Master Volume -->
+            <ui:VisualElement class="app-settings-row">
+                <ui:Label text="Master Volume" class="app-settings-label" />
+                <ui:Slider name="MasterVolumeSlider" low-value="0" high-value="100" value="80" class="app-settings-slider" />
+                <ui:Label name="MasterVolumeVal" text="80%" class="app-settings-val" />
+            </ui:VisualElement>
+
+            <!-- Music Volume -->
+            <ui:VisualElement class="app-settings-row">
+                <ui:Label text="Music Volume" class="app-settings-label" />
+                <ui:Slider name="MusicVolumeSlider" low-value="0" high-value="100" value="70" class="app-settings-slider" />
+                <ui:Label name="MusicVolumeVal" text="70%" class="app-settings-val" />
+            </ui:VisualElement>
+
+            <!-- SFX Volume -->
+            <ui:VisualElement class="app-settings-row">
+                <ui:Label text="SFX Volume" class="app-settings-label" />
+                <ui:Slider name="SFXVolumeSlider" low-value="0" high-value="100" value="90" class="app-settings-slider" />
+                <ui:Label name="SFXVolumeVal" text="90%" class="app-settings-val" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="app-divider" />
+
+        <!-- ================================================================
+             SECTION 2: GRAPHICS & DISPLAY
+             ================================================================ -->
+        <ui:VisualElement class="app-settings-section">
+            <ui:Label text="DISPLAY &amp; GRAPHICS" class="app-workshop-hero-label" />
+
+            <!-- Graphics Quality Dropdown -->
+            <ui:VisualElement class="app-settings-row">
+                <ui:Label text="Quality Preset" class="app-settings-label" />
+                <ui:DropdownField name="GraphicsQualityDropdown" choices="Low,Medium,High,Ultra" value="High" class="app-settings-dropdown" />
+            </ui:VisualElement>
+
+            <!-- Fullscreen Mode Toggle -->
+            <ui:VisualElement class="app-settings-row">
+                <ui:Label text="Fullscreen Mode" class="app-settings-label" />
+                <ui:Toggle name="FullscreenToggle" value="true" class="app-settings-toggle" />
+                <ui:Label name="FullscreenVal" text="ON" class="app-settings-val" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="flex-1" />
+        <ui:VisualElement class="app-divider" />
+
+        <!-- ================================================================
+             FOOTER ACTIONS
+             ================================================================ -->
+        <ui:VisualElement class="app-settings-actions">
+            <ui:Button name="SettingsResetBtn" text="Reset Defaults" class="app-settings-btn app-settings-btn--secondary" />
+            <ui:VisualElement class="flex-1" />
+            <ui:Button name="SettingsApplyBtn" text="Apply Configuration" class="app-settings-btn app-settings-btn--primary" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

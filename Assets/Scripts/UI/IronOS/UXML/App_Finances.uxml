@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App_Finances.uxml — IronOS Finances & Treasury Application
+    Phase:        3.7 — Economy & Finances
+    Architecture: Passive View MVP. Cloned into WindowContent by WindowManagerView.InjectApp().
+
+    LAW 1: No UIDocument/PanelRenderer — cloned into existing WindowContent.
+    LAW 2: ALL structural backgrounds are LITERAL HEX values — no CSS var().
+    LAW 3: xmlns:xsi DECLARED on root <ui:UXML> — mandatory.
+    LAW 4: FinancesAppPresenter.OnDispose() unsubscribes from EconomyManager events.
+
+    Named elements queried ONCE in FinancesAppView:
+      FinancesRoot          — root container
+      AccountStatusBadge    — solvency badge
+      FinancesBalanceHigh   — thousands / base integer label
+      FinancesBalanceComma  — thousand comma separator
+      FinancesBalanceLow    — hundreds 3-digit padded label
+      LedgerScrollView      — scrollable transaction history list
+      EmptyLedgerLabel      — empty state when no transactions exist
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+    <Style src="../USS/IronOS_Theme.uss" />
+
+    <ui:VisualElement name="FinancesRoot" class="app-finances-root">
+
+        <!-- ================================================================
+             HEADER ROW — title + solvency badge
+             ================================================================ -->
+        <ui:VisualElement class="app-orders-header-row">
+            <ui:Label text="TREASURY &amp; FINANCES" class="app-section-title" />
+            <ui:VisualElement class="flex-1" />
+            <ui:Label name="AccountStatusBadge" text="SOLVENT"
+                      class="app-orders-status-badge app-orders-status-badge--complete" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="app-divider" />
+
+        <!-- ================================================================
+             TOTAL BALANCE HERO CARD (Zero-GC Currency Display)
+             ================================================================ -->
+        <ui:VisualElement class="app-finances-hero-card">
+            <ui:Label text="LIQUID TREASURY BALANCE" class="app-finances-hero-label" />
+            <ui:VisualElement class="app-finances-balance-container flex-row items-center">
+                <ui:Label text="$" class="app-finances-hero-symbol" />
+                <ui:Label name="FinancesBalanceHigh" text="0" class="app-finances-hero-val" />
+                <ui:Label name="FinancesBalanceComma" text="," class="app-finances-hero-val" style="display: none;" />
+                <ui:Label name="FinancesBalanceLow" text="000" class="app-finances-hero-val" style="display: none;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- ================================================================
+             TRANSACTION LEDGER SECTION
+             ================================================================ -->
+        <ui:VisualElement class="app-finances-ledger-section">
+            <ui:Label text="TRANSACTION LEDGER" class="app-section-title" style="margin-bottom: 6px;" />
+
+            <!-- Table Header -->
+            <ui:VisualElement class="app-finances-ledger-header">
+                <ui:Label text="TYPE" class="app-finances-col-type" />
+                <ui:Label text="DESCRIPTION" class="app-finances-col-desc" />
+                <ui:Label text="AMOUNT" class="app-finances-col-amount" />
+            </ui:VisualElement>
+
+            <!-- Scrollable Transaction History -->
+            <ui:ScrollView name="LedgerScrollView" class="app-finances-scroll" mode="Vertical"
+                           vertical-scroller-visibility="Auto"
+                           horizontal-scroller-visibility="Hidden">
+                <!-- Rows injected dynamically via FinancesAppView -->
+            </ui:ScrollView>
+
+            <!-- Empty State -->
+            <ui:VisualElement name="EmptyLedgerLabel" class="app-finances-empty-state" style="display: none;">
+                <ui:Label text="No transactions recorded yet this session." class="app-finances-empty-text" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

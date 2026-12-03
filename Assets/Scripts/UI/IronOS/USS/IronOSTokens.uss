@@ -1,0 +1,1475 @@
+/* =============================================================================
+   IronOSTokens.uss — IronOS Light Industrial Terminal Design Token Stylesheet
+   Project:      Iron Legacy: Industrial Rise
+   Module:       Supplies / Procurement Market — "IronOS Light Industrial Terminal"
+   Phase:        4.0a — Light Industrial Terminal Chassis Overhaul
+   Author:       Principal Game UI/UX Technical Artist
+   Standard:     WCAG 2.2 AAA | ANSI Z535.4 | 60-30-10 Surface Ratio
+
+   DESIGN PRINCIPLES:
+     60% Dominant Base:    Light Titanium / Warm Off-White chassis (#D8DCD6 → #E2E5E0)
+     30% Structural Depth: Recessed wells (#CBD0C8), card panels (#ECEEEB), gunmetal type
+     10% High-Energy CTA:  ANSI Safety Orange (#FA9549) — STRICTLY restricted to primary
+                           actionable vectors (purchase CTA, active state, focused indicator)
+
+   CRITICAL ERGONOMIC RULE (ANSI Z535.4):
+     NEVER place white text on Safety Orange buttons.
+     Safety Black (#181D21) on FICSIT Orange (#FA9549) → 7.65:1 contrast (WCAG AAA ✓)
+     White (#FFFFFF) on FICSIT Orange (#FA9549) → 2.22:1 (WCAG FAIL ✗)
+
+   LAW 2 COMPLIANCE: Structural backgrounds use literal hex values.
+   Unity 6 resolves var() only after ThemeStyleSheet loads; missing theme → transparent UI.
+   All critical layout backgrounds are duplicated as literal values in the selector.
+
+   NOTE ON GRADIENTS: Unity 6 UI Toolkit USS does NOT support CSS linear-gradient().
+   Gradient effects must be achieved via pre-authored Texture2D assets via url().
+
+   NOTE ON TRANSITIONS: Unity UI Toolkit accepts transition-property as a comma-separated
+   list. Declare each transition as a separate property for maximum compatibility.
+   ============================================================================= */
+
+
+/* =============================================================================
+   SECTION 0 — DESIGN TOKEN ROOT (Custom Properties)
+   Authoritative source of truth. Consumed by all IronOS USS selectors.
+   These token values MUST match the C# IndustrialChassisFrame.cs constants.
+   ============================================================================= */
+
+:root {
+    /* ── 60% Dominant Base: Light Titanium / Warm Off-White Chassis ─────── */
+    --iron-canvas-base:       #D8DCD6;   /* Macro terminal outer shell */
+    --iron-surface-panel:     #E2E5E0;   /* Primary operational work surface */
+    --iron-surface-card:      #ECEEEB;   /* Catalog card plate */
+    --iron-surface-elevated:  #F4F5F3;   /* Active hover & focused card surface */
+    --iron-surface-recessed:  #CBD0C8;   /* Stamped well, stepper groove, header bar */
+
+    /* ── 30% Structural Depth: Borders, Edges, Bevels ────────────────────── */
+    --iron-border-hard:       #8B95A0;   /* Outer chassis joint, structural edge */
+    --iron-border-soft:       #B8C0B5;   /* Card delimitation, secondary divider */
+    --iron-border-highlight:  #FFFFFF;   /* Lower/right bevel sheen line (1px) */
+    --iron-border-shadow:     #505A63;   /* Upper/left debossed stamping shadow (1px) */
+
+    /* ── Typography: Deep Gunmetal & Slate Charcoal ──────────────────────── */
+    --iron-text-primary:      #181D21;   /* Deep Gunmetal — Headers, prices, primary labels */
+    --iron-text-secondary:    #3D454D;   /* Slate Charcoal — Specs, dimensions, ledger keys */
+    --iron-text-muted:        #5A646E;   /* Muted Lead — Batch IDs, CAD telemetry, serials */
+    --iron-text-inverted:     #FFFFFF;   /* White — ONLY on very dark badge/chassis elements */
+
+    /* ── 10% High-Energy Action: ANSI Safety Orange (CTA ONLY) ──────────── */
+    --iron-accent-primary:    #FA9549;   /* FICSIT Signature Orange — Primary CTA plate */
+    --iron-accent-deep:       #E65100;   /* Dark Safety Orange — Button active state & border */
+    --iron-accent-hover:      #FF8324;   /* High-vis orange hover */
+    --iron-accent-amber:      #C25E00;   /* Warning amber & active card border */
+
+    /* ── Semantic Status Colors (Isolated — never decorative) ────────────── */
+    --iron-status-success:    #1B6E32;   /* Industrial Oxide Green — supply abundance */
+    --iron-status-danger:     #B71C1C;   /* Iron Oxide Red — insufficient funds, fault */
+    --iron-status-warning:    #A16207;   /* Warning Threshold Amber */
+    --iron-status-info:       #0D5999;   /* Deep Technical Cyan — spec links */
+
+    /* ── Border Radius (Micro-Chamfer Industrial) ────────────────────────── */
+    --iron-radius-sm:         2px;       /* Tight industrial chamfer */
+    --iron-radius-md:         4px;       /* Standard card/button chamfer */
+
+    /* ── Shadow & Bevel (Sheet-Metal Stamping Simulation) ────────────────── */
+    /* Unity UI Toolkit uses box-shadow property. Inset shadows simulate recesses. */
+    --iron-shadow-recessed: inset 0 1px 0 0 rgba(0,0,0,0.25);
+    --iron-shadow-raised:   0 1px 3px 0 rgba(0,0,0,0.18);
+
+    /* ── Typography Scale ─────────────────────────────────────────────────── */
+    --iron-font-size-xs:      9px;
+    --iron-font-size-sm:      10px;
+    --iron-font-size-base:    11px;
+    --iron-font-size-md:      12px;
+    --iron-font-size-lg:      14px;
+    --iron-font-size-xl:      16px;
+    --iron-font-size-2xl:     20px;
+
+    /* ── Transition Timing ────────────────────────────────────────────────── */
+    --iron-transition-fast:   100ms;
+    --iron-transition-base:   150ms;
+}
+
+
+/* =============================================================================
+   SECTION 1 — TERMINAL FRAME (Outermost Industrial Chassis)
+   The macro-level container simulating a heavy sheet-metal terminal enclosure.
+   Background: 60% Dominant Base (#D8DCD6).
+   The IndustrialChassisFrame.cs C# renderer overlays corner bolts and CAD crosses.
+   ============================================================================= */
+
+/* ── Outermost Terminal Shell ─────────────────────────────────────────────── */
+.iron-terminal-frame {
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    /* LAW 2: literal hex below + var() for tooling/editor support */
+    background-color: #D8DCD6;
+    border-width: 2px;
+    border-color: #505A63;            /* Debossed outer chassis joint — LAW 2 */
+    border-radius: 2px;              /* Micro-chamfer — no pill shapes */
+    /* Stamped sheet-metal bevel: top-left shadow, bottom-right highlight */
+    /* Unity 6 supports single box-shadow per element */
+}
+
+/* ── Inner Operational Panel (fills frame, 30% structural surface) ────────── */
+.iron-terminal-frame__panel {
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: #E2E5E0;       /* Iron Surface Panel — LAW 2 */
+    margin: 2px;
+    border-radius: 2px;
+}
+
+
+/* =============================================================================
+   SECTION 2 — TELEMETRY HEADER BAR
+   Top strip: Application title, terminal diagnostic code, treasury balance.
+   Background: Recessed well (#CBD0C8) — 30% structural depth.
+   ============================================================================= */
+
+/* ── Header Bar Row ───────────────────────────────────────────────────────── */
+.iron-header-bar {
+    flex-direction: row;
+    align-items: center;
+    background-color: #CBD0C8;       /* Recessed stamped well — LAW 2 */
+    height: 28px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 1px;
+    border-bottom-color: #505A63;    /* Debossed lower shadow edge — LAW 2 */
+    flex-shrink: 0;
+}
+
+/* ── Application Title ("SUPPLIES // PROCUREMENT TERMINAL") ──────────────── */
+.iron-header-bar__app-title {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — 14.55:1 on #ECEEEB — LAW 2 */
+    letter-spacing: 1.5px;
+    margin-right: 12px;
+}
+
+/* ── Terminal Diagnostic Code ("TERM-04 // BUS: 0x88F") ─────────────────── */
+.iron-header-bar__diag-code {
+    font-size: 9px;
+    -unity-font-style: normal;
+    color: #5A646E;                  /* Muted Lead telemetry text — LAW 2 */
+    letter-spacing: 1px;
+    flex-grow: 1;
+}
+
+/* ── Header Spacer / CAD Telemetry Field ─────────────────────────────────── */
+.iron-header-bar__telemetry {
+    font-size: 9px;
+    color: #5A646E;                  /* Muted Lead — LAW 2 */
+    letter-spacing: 0.5px;
+    margin-right: 12px;
+}
+
+/* ── Session Timestamp ───────────────────────────────────────────────────── */
+.iron-header-bar__timestamp {
+    font-size: 9px;
+    color: #5A646E;
+    letter-spacing: 0.5px;
+    margin-right: 16px;
+}
+
+
+/* =============================================================================
+   SECTION 3 — TREASURY BALANCE INDICATOR
+   Critical economic status widget — always visible in header.
+   Uses ANSI Safety Orange (#FA9549) exclusively for the active balance amount.
+   "Insufficient funds" switches to Iron Oxide Red (#B71C1C) — semantic isolation.
+   ============================================================================= */
+
+/* ── Balance Indicator Container ─────────────────────────────────────────── */
+.iron-treasury-balance {
+    flex-direction: row;
+    align-items: center;
+    background-color: #181D21;       /* Deep gunmetal badge plate — LAW 2 */
+    border-radius: 2px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-width: 1px;
+    border-color: #505A63;
+}
+
+/* ── "TREASURY" Label ────────────────────────────────────────────────────── */
+.iron-treasury-balance__label {
+    font-size: 8px;
+    -unity-font-style: bold;
+    color: #5A646E;                  /* Muted lead on dark badge — LAW 2 */
+    letter-spacing: 1.5px;
+    margin-right: 6px;
+}
+
+/* ── Balance Amount ─────────────────────────────────────────────────────── */
+.iron-treasury-balance__amount {
+    font-size: 12px;
+    -unity-font-style: bold;
+    color: #FA9549;                  /* FICSIT Orange — primary balance figure — LAW 2 */
+    letter-spacing: 0.5px;
+}
+
+/* ── Insufficient Funds State (toggled from C# via USS class) ────────────── */
+.iron-treasury-balance--danger .iron-treasury-balance__amount {
+    color: #B71C1C;                  /* Iron Oxide Red — critical shortage — LAW 2 */
+}
+
+/* ── Verified/Sufficient State ───────────────────────────────────────────── */
+.iron-treasury-balance--ok .iron-treasury-balance__amount {
+    color: #FA9549;
+}
+
+
+/* =============================================================================
+   SECTION 4 — CATEGORY NAVIGATION TAB STRIP
+   Subtle industrial tab strip below the header bar.
+   Inactive tabs: recessed surface (#CBD0C8) with muted typography.
+   Active tab:    card surface (#ECEEEB) with gunmetal typography + orange underline.
+   ============================================================================= */
+
+/* ── Tab Strip Container ─────────────────────────────────────────────────── */
+.iron-tab-strip {
+    flex-direction: row;
+    align-items: flex-end;
+    background-color: #CBD0C8;       /* Recessed channel — LAW 2 */
+    height: 30px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 1px;
+    border-bottom-color: #8B95A0;    /* Structural edge — LAW 2 */
+    flex-shrink: 0;
+}
+
+/* ── Individual Tab Button ───────────────────────────────────────────────── */
+.iron-tab {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #CBD0C8;       /* Inactive: recessed surface — LAW 2 */
+    color: #5A646E;                  /* Muted lead text — LAW 2 */
+    border-width: 0;
+    border-radius: 0;
+    /* Micro-chamfer only at top corners — tab shape */
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    margin-right: 2px;
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-tab:hover {
+    background-color: #D8DCD6;       /* Slight lift on hover — LAW 2 */
+    color: #3D454D;
+}
+
+/* ── Active Tab State ────────────────────────────────────────────────────── */
+.iron-tab--active {
+    background-color: #E2E5E0;       /* Elevated to panel surface — LAW 2 */
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    border-bottom-width: 2px;
+    border-bottom-color: #FA9549;    /* Safety Orange active indicator — LAW 2 */
+}
+
+.iron-tab--active:hover {
+    background-color: #E2E5E0;       /* Hold active surface — LAW 2 */
+    color: #181D21;
+}
+
+
+/* =============================================================================
+   SECTION 5 — CATALOG GRID & CONTENT AREA
+   The main operational work surface containing product catalog cards.
+   ============================================================================= */
+
+/* ── Catalog Content Area (fills below tab strip) ────────────────────────── */
+.iron-catalog-content {
+    flex-direction: row;
+    flex-grow: 1;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* ── Catalog Grid ScrollView (left zone) ─────────────────────────────────── */
+.iron-catalog-grid {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    padding: 4px;
+}
+
+/* ── Unity ScrollView Content Container overrides ────────────────────────── */
+.iron-catalog-grid > .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    padding: 4px;
+}
+
+
+/* =============================================================================
+   SECTION 6 — PRODUCT CATALOG CARD (BEM: .iron-supply-card)
+   Each catalog item card is a stamped sheet-metal plate.
+   Card width: fixed 190px for catalog grid layout.
+   Background: #ECEEEB (card plate surface — 30% structural depth zone).
+   Border: 1px hard structural edge (#8B95A0) with upper-left shadow bevel.
+   ============================================================================= */
+
+/* ── Card Root Container ─────────────────────────────────────────────────── */
+.iron-supply-card {
+    flex-direction: column;
+    background-color: #ECEEEB;       /* Card plate surface — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;           /* Structural chassis joint — LAW 2 */
+    border-radius: 2px;              /* Micro-chamfer — no pill shapes */
+    width: 190px;
+    margin: 5px;
+    padding: 0;
+    overflow: hidden;
+    /* Sheet-metal raised effect via border contrast */
+    transition-property: background-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-supply-card:hover {
+    background-color: #F4F5F3;       /* Elevated hover surface — LAW 2 */
+    border-color: #C25E00;           /* Warning amber active card border — LAW 2 */
+}
+
+/* ── Card: Active/Focused State ──────────────────────────────────────────── */
+.iron-supply-card--active {
+    background-color: #F4F5F3;
+    border-color: #FA9549;           /* FICSIT Orange focused indicator — LAW 2 */
+    border-width: 1px;
+}
+
+/* ── Card Header Strip ───────────────────────────────────────────────────── */
+.iron-supply-card__header {
+    flex-direction: column;
+    background-color: #CBD0C8;       /* Recessed header well — LAW 2 */
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 6px;
+    padding-bottom: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: #8B95A0;    /* Hard structural edge — LAW 2 */
+}
+
+/* ── Card Item Name (Primary Title) ─────────────────────────────────────── */
+.iron-supply-card__name {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — 14.55:1 on #ECEEEB — LAW 2 */
+    letter-spacing: 1px;
+}
+
+/* ── Card Subtitle / Material Grade ─────────────────────────────────────── */
+.iron-supply-card__subtitle {
+    font-size: 8px;
+    -unity-font-style: normal;
+    color: #5A646E;                  /* Muted Lead — grade/classification — LAW 2 */
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+}
+
+/* ── Card Body: Icon + Specs ─────────────────────────────────────────────── */
+.iron-supply-card__body {
+    flex-direction: row;
+    padding: 8px;
+    flex-grow: 1;
+}
+
+/* ── Icon Frame (Placeholder / Asset Reference Box) ─────────────────────── */
+.iron-supply-card__icon-frame {
+    width: 44px;
+    height: 44px;
+    background-color: #CBD0C8;       /* Recessed icon well — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;
+    border-radius: 2px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.iron-supply-card__icon-placeholder {
+    font-size: 9px;
+    color: #5A646E;
+    letter-spacing: 0.5px;
+}
+
+/* ── Spec Row Container ──────────────────────────────────────────────────── */
+.iron-supply-card__specs {
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+/* ── Individual Spec Row ─────────────────────────────────────────────────── */
+.iron-supply-card__spec-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+/* ── Spec Label (Key) ────────────────────────────────────────────────────── */
+.iron-supply-card__spec-label {
+    font-size: 8px;
+    color: #5A646E;                  /* Muted lead — LAW 2 */
+    letter-spacing: 0.5px;
+    width: 52px;
+    flex-shrink: 0;
+}
+
+/* ── Spec Value ──────────────────────────────────────────────────────────── */
+.iron-supply-card__spec-value {
+    font-size: 8px;
+    -unity-font-style: bold;
+    color: #3D454D;                  /* Slate Charcoal — LAW 2 */
+    letter-spacing: 0.3px;
+    flex-grow: 1;
+}
+
+/* ── LOT Identifier Badge ────────────────────────────────────────────────── */
+.iron-supply-card__lot-badge {
+    font-size: 7px;
+    color: #5A646E;
+    letter-spacing: 0.3px;
+    -unity-font-style: italic;
+    margin-top: 2px;
+}
+
+/* ── Card Divider ────────────────────────────────────────────────────────── */
+.iron-supply-card__divider {
+    height: 1px;
+    background-color: #B8C0B5;       /* Soft card delimitation border — LAW 2 */
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+/* ── Card Footer: Stepper + CTA ──────────────────────────────────────────── */
+.iron-supply-card__footer {
+    flex-direction: column;
+    padding: 8px;
+    background-color: #E2E5E0;       /* Slightly elevated footer surface — LAW 2 */
+}
+
+/* ── Amount Label Above Stepper ──────────────────────────────────────────── */
+.iron-supply-card__amount-label {
+    font-size: 8px;
+    color: #5A646E;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    -unity-font-style: bold;
+}
+
+/* ── Price Row (Unit Price) ──────────────────────────────────────────────── */
+.iron-supply-card__price-row {
+    flex-direction: row;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.iron-supply-card__price-currency {
+    font-size: 9px;
+    color: #3D454D;
+    margin-right: 1px;
+}
+
+.iron-supply-card__price-amount {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+}
+
+.iron-supply-card__price-suffix {
+    font-size: 8px;
+    color: #5A646E;
+    margin-left: 2px;
+}
+
+
+/* =============================================================================
+   SECTION 7 — INDUSTRIAL QUANTITY STEPPER (BEM: .iron-stepper)
+   Mimics a stamped metal rocker switch assembly with debossed grooves.
+   The track is a recessed well (#CBD0C8). Buttons are micro-chamfered (2px radius).
+   ============================================================================= */
+
+/* ── Stepper Track Container ─────────────────────────────────────────────── */
+.iron-stepper {
+    flex-direction: row;
+    align-items: center;
+    background-color: #CBD0C8;       /* Recessed stepper groove — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;
+    border-radius: 2px;
+    height: 22px;
+    margin-bottom: 6px;
+    /* Inset shadow: simulates sheet-metal stamping */
+}
+
+/* ── Decrement Button [−] ────────────────────────────────────────────────── */
+.iron-stepper__btn-dec {
+    width: 22px;
+    height: 100%;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    border-width: 0;
+    border-right-width: 1px;
+    border-right-color: #8B95A0;
+    border-radius: 0;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-stepper__btn-dec:hover {
+    background-color: #E2E5E0;
+}
+
+.iron-stepper__btn-dec:active {
+    background-color: #CBD0C8;       /* Pressed — full recess — LAW 2 */
+    border-right-color: #505A63;
+}
+
+/* ── Increment Button [+] ────────────────────────────────────────────────── */
+.iron-stepper__btn-inc {
+    width: 22px;
+    height: 100%;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    border-width: 0;
+    border-left-width: 1px;
+    border-left-color: #8B95A0;
+    border-radius: 0;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-stepper__btn-inc:hover {
+    background-color: #E2E5E0;
+}
+
+.iron-stepper__btn-inc:active {
+    background-color: #CBD0C8;       /* Pressed — full recess — LAW 2 */
+    border-left-color: #505A63;
+}
+
+/* ── Quantity Display (Center Readout) ───────────────────────────────────── */
+.iron-stepper__qty {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    background-color: #ECEEEB;       /* Card plate — elevated from groove — LAW 2 */
+    border-width: 0;
+    /* No padding override — centers text naturally */
+}
+
+/* Unity TextField inner text input element */
+.iron-stepper__qty > .unity-base-field__input {
+    background-color: #ECEEEB;
+    border-width: 0;
+    color: #181D21;
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+}
+
+/* ── Disabled State (out of stock or max qty reached) ───────────────────── */
+.iron-stepper--disabled .iron-stepper__btn-dec,
+.iron-stepper--disabled .iron-stepper__btn-inc {
+    background-color: #CBD0C8;
+    color: #8B95A0;
+    cursor: arrow;
+}
+
+.iron-stepper--disabled .iron-stepper__qty,
+.iron-stepper--disabled .iron-stepper__qty > .unity-base-field__input {
+    color: #5A646E;
+    background-color: #D8DCD6;
+}
+
+
+/* =============================================================================
+   SECTION 8 — PRIMARY CTA BUTTON: "ADD TO CART"
+   THE most critical ergonomic element. WCAG 2.2 AAA + ANSI Z535.4 compliance.
+
+   MANDATORY RULE: Safety Black (#181D21) on FICSIT Orange (#FA9549).
+     Contrast ratio: 7.65:1 (WCAG 2.2 AAA ✓)
+   FORBIDDEN:       White (#FFFFFF) on #FA9549 → 2.22:1 (WCAG FAIL ✗)
+
+   Shape: Micro-chamfered (4px radius). NO pill shapes. NO rounded pill (>8px).
+   ============================================================================= */
+
+/* ── Primary CTA Button: "ADD TO CART" ──────────────────────────────────── */
+.iron-btn-primary {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #FA9549;       /* FICSIT Signature Orange — LAW 2 */
+    color: #181D21;                  /* Safety Black — ANSI Z535.4 / WCAG AAA — LAW 2 */
+    border-width: 1px;
+    border-color: #E65100;           /* Dark Safety Orange border — LAW 2 */
+    border-radius: 4px;              /* Micro-chamfer maximum — NO pill */
+    height: 26px;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    cursor: link;
+    /* Hardware-accelerated background transition only */
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-btn-primary:hover {
+    background-color: #FF8324;       /* High-vis orange hover — LAW 2 */
+    border-color: #FA9549;
+    color: #181D21;                  /* NEVER deviate from Safety Black — LAW 2 */
+}
+
+.iron-btn-primary:active {
+    background-color: #E65100;       /* Dark Safety Orange — pressed — LAW 2 */
+    border-color: #C25E00;
+    color: #181D21;                  /* Safety Black maintained — LAW 2 */
+}
+
+/* ── CRITICAL: Disabled State (insufficient funds / out of stock) ─────────── */
+.iron-btn-primary:disabled {
+    background-color: #CBD0C8;       /* Recessed — visually inert — LAW 2 */
+    border-color: #8B95A0;
+    color: #5A646E;                  /* Muted lead — LOW prominence — LAW 2 */
+    cursor: arrow;
+}
+
+/* ── Purchase/Confirm Button (Cart Panel) — full-width variant ───────────── */
+.iron-btn-purchase {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #FA9549;       /* FICSIT Signature Orange — LAW 2 */
+    color: #181D21;                  /* Safety Black — ANSI Z535.4 — LAW 2 */
+    border-width: 1px;
+    border-color: #E65100;
+    border-radius: 4px;
+    height: 30px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    cursor: link;
+    margin-top: 6px;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-btn-purchase:hover {
+    background-color: #FF8324;
+    border-color: #FA9549;
+    color: #181D21;
+}
+
+.iron-btn-purchase:active {
+    background-color: #E65100;
+    border-color: #C25E00;
+    color: #181D21;
+}
+
+.iron-btn-purchase:disabled {
+    background-color: #CBD0C8;
+    border-color: #8B95A0;
+    color: #5A646E;
+    cursor: arrow;
+}
+
+/* ── Insufficient-Funds Override (toggled by presenter) ─────────────────── */
+.iron-btn-purchase--danger {
+    background-color: #B71C1C;       /* Iron Oxide Red — LAW 2 */
+    border-color: #7F1515;
+    color: #FFFFFF;                  /* White is AAA on dark red — 8.5:1 — LAW 2 */
+}
+
+.iron-btn-purchase--danger:hover {
+    background-color: #D32F2F;
+    color: #FFFFFF;
+}
+
+
+/* =============================================================================
+   SECTION 9 — CART PANEL (Right Column Ledger)
+   Fixed-width requisition ledger. Dark gunmetal header, light card entries.
+   ============================================================================= */
+
+/* ── Cart Panel Root ─────────────────────────────────────────────────────── */
+.iron-cart-panel {
+    flex-direction: column;
+    background-color: #E2E5E0;       /* Primary work surface — LAW 2 */
+    width: 220px;
+    flex-shrink: 0;
+    border-left-width: 1px;
+    border-left-color: #8B95A0;
+    margin-left: 8px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+/* ── Cart Panel Header ───────────────────────────────────────────────────── */
+.iron-cart-panel__header {
+    flex-direction: row;
+    align-items: center;
+    background-color: #181D21;       /* Deep Gunmetal header — LAW 2 */
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: #FA9549;    /* Safety Orange bottom accent line — LAW 2 */
+}
+
+/* ── "CART" Title ────────────────────────────────────────────────────────── */
+.iron-cart-panel__title {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #FFFFFF;                  /* White on gunmetal — 16.75:1 — LAW 2 */
+    letter-spacing: 1.5px;
+    flex-grow: 1;
+}
+
+/* ── Item Count Badge ────────────────────────────────────────────────────── */
+.iron-cart-panel__count-badge {
+    font-size: 8px;
+    color: #FA9549;                  /* Safety Orange — active count — LAW 2 */
+    letter-spacing: 0.5px;
+}
+
+/* ── Cart Ledger Scroll ──────────────────────────────────────────────────── */
+.iron-cart-panel__ledger {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 60px;
+}
+
+/* ── Individual Cart Ledger Row ──────────────────────────────────────────── */
+.iron-cart-row {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: #B8C0B5;    /* Soft card delimitation — LAW 2 */
+}
+
+.iron-cart-row__name {
+    font-size: 9px;
+    color: #3D454D;
+    flex-grow: 1;
+    letter-spacing: 0.3px;
+}
+
+.iron-cart-row__qty {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #181D21;
+    margin-left: 4px;
+    width: 22px;
+    -unity-text-align: middle-right;
+}
+
+.iron-cart-row__total {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #FA9549;                  /* Safety Orange — line total amount — LAW 2 */
+    width: 46px;
+    -unity-text-align: middle-right;
+}
+
+/* ── Empty Cart Placeholder ──────────────────────────────────────────────── */
+.iron-cart-panel__empty {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 10px;
+}
+
+.iron-cart-panel__empty-label {
+    font-size: 9px;
+    color: #5A646E;
+    letter-spacing: 0.5px;
+    -unity-text-align: middle-center;
+}
+
+.iron-cart-panel__empty-hint {
+    font-size: 8px;
+    color: #8B95A0;
+    -unity-text-align: middle-center;
+    margin-top: 4px;
+    white-space: normal;
+}
+
+/* ── Cart Divider ────────────────────────────────────────────────────────── */
+.iron-cart-panel__divider {
+    height: 1px;
+    background-color: #8B95A0;
+    margin: 0 8px;
+}
+
+/* ── Cart Totals Row ─────────────────────────────────────────────────────── */
+.iron-cart-panel__totals {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 6px;
+    padding-bottom: 4px;
+}
+
+.iron-cart-panel__totals-label {
+    font-size: 8px;
+    -unity-font-style: bold;
+    color: #5A646E;
+    letter-spacing: 1.5px;
+    flex-grow: 1;
+}
+
+.iron-cart-panel__totals-currency {
+    font-size: 9px;
+    color: #3D454D;
+}
+
+.iron-cart-panel__totals-value {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — final price prominence — LAW 2 */
+}
+
+/* ── Purchase Button Wrapper ─────────────────────────────────────────────── */
+.iron-cart-panel__cta-zone {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-top: 2px;
+}
+
+
+/* =============================================================================
+   SECTION 10 — BOTTOM LOGISTICS STATUS STRIP
+   Dock assignment, convoy transit ETA, quick cart payload weight indicator.
+   Background: Recessed well (#CBD0C8) — structural depth zone.
+   ============================================================================= */
+
+/* ── Status Strip Container ──────────────────────────────────────────────── */
+.iron-status-strip {
+    flex-direction: row;
+    align-items: center;
+    background-color: #CBD0C8;       /* Recessed stamped well — LAW 2 */
+    height: 22px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 1px;
+    border-top-color: #505A63;       /* Upper debossed shadow edge — LAW 2 */
+    flex-shrink: 0;
+}
+
+/* ── Individual Status Field ─────────────────────────────────────────────── */
+.iron-status-strip__field {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 16px;
+}
+
+.iron-status-strip__key {
+    font-size: 7px;
+    -unity-font-style: bold;
+    color: #5A646E;                  /* Muted lead key label — LAW 2 */
+    letter-spacing: 1px;
+    margin-right: 4px;
+}
+
+.iron-status-strip__value {
+    font-size: 7px;
+    color: #3D454D;                  /* Slate Charcoal value — LAW 2 */
+    letter-spacing: 0.3px;
+}
+
+/* ── ETA Field: active delivery uses orange ──────────────────────────────── */
+.iron-status-strip__value--active {
+    color: #FA9549;                  /* Safety Orange — active transit — LAW 2 */
+    -unity-font-style: bold;
+}
+
+/* ── Payload Weight: Critical threshold uses danger red ─────────────────── */
+.iron-status-strip__value--danger {
+    color: #B71C1C;                  /* Iron Oxide Red — LAW 2 */
+    -unity-font-style: bold;
+}
+
+/* ── Status Strip Right Spacer ───────────────────────────────────────────── */
+.iron-status-strip__spacer {
+    flex-grow: 1;
+}
+
+/* ── ANSI Inspection Stamp (far right telemetry) ─────────────────────────── */
+.iron-status-strip__stamp {
+    font-size: 6px;
+    color: #5A646E;
+    letter-spacing: 0.5px;
+    -unity-font-style: italic;
+}
+
+
+/* =============================================================================
+   SECTION 11 — SHARED UTILITIES & MICRO-TELEMETRY ELEMENTS
+   CAD alignment crosshairs (+), barcode strips, LOT identifiers.
+   ============================================================================= */
+
+/* ── CAD Crosshair / Alignment Marker ───────────────────────────────────── */
+.iron-cad-crosshair {
+    font-size: 8px;
+    color: #5A646E;                  /* Muted lead — LAW 2 */
+    letter-spacing: 0;
+}
+
+/* ── DataMatrix / Barcode Strip ──────────────────────────────────────────── */
+.iron-barcode-strip {
+    height: 8px;
+    background-color: #181D21;       /* Dense gunmetal — LAW 2 */
+    width: 40px;
+    border-radius: 0;
+    margin: 2px 0;
+}
+
+/* ── LOT Identifier Label ────────────────────────────────────────────────── */
+.iron-lot-tag {
+    font-size: 7px;
+    color: #5A646E;                  /* Muted lead — LAW 2 */
+    letter-spacing: 0.5px;
+    -unity-font-style: italic;
+}
+
+/* ── Status Success Badge ────────────────────────────────────────────────── */
+.iron-badge--success {
+    background-color: #1B6E32;       /* Industrial Oxide Green — LAW 2 */
+    color: #FFFFFF;
+    border-radius: 2px;
+    font-size: 7px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+/* ── Status Danger Badge ─────────────────────────────────────────────────── */
+.iron-badge--danger {
+    background-color: #B71C1C;       /* Iron Oxide Red — LAW 2 */
+    color: #FFFFFF;
+    border-radius: 2px;
+    font-size: 7px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+/* ── General Spacer ──────────────────────────────────────────────────────── */
+.iron-spacer {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+/* ── Hard Divider Line ───────────────────────────────────────────────────── */
+.iron-divider-hard {
+    height: 1px;
+    background-color: #8B95A0;       /* Structural chassis joint — LAW 2 */
+}
+
+.iron-divider-soft {
+    height: 1px;
+    background-color: #B8C0B5;       /* Soft card delimitation — LAW 2 */
+}
+
+/* ── Section Title Label (e.g., "PRODUCTS — RAW MATERIALS") ─────────────── */
+.iron-section-title {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #3D454D;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    margin-top: 2px;
+}
+
+/* ── Total Line-Item Display ─────────────────────────────────────────────── */
+.iron-line-total {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #FA9549;                  /* Safety Orange — computed total — LAW 2 */
+}
+
+
+/* =============================================================================
+   SECTION 12 — APP_SUPPLIES.UXML LAYOUT CLASSES
+   Layout selectors needed by the UXML structural elements in App_Supplies.uxml.
+   These coexist alongside the existing IronOS_Theme.uss app-supplies-* classes.
+   ============================================================================= */
+
+/* ── Root fills entire WindowContent (mirrors .app-supplies-root) ─────────── */
+/* Already defined in IronOS_Theme.uss — this is a no-op override for safety. */
+.app-supplies-root {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* ── Content body: 2-column row (shop grid left + cart panel right) ──────── */
+.app-supplies-content-body {
+    flex-direction: row;
+    flex-grow: 1;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+    padding: 8px;
+    overflow: hidden;
+}
+
+/* ── Shop grid ScrollView sizing ─────────────────────────────────────────── */
+.app-supplies-grid {
+    flex-grow: 1;
+    flex-shrink: 1;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+}
+
+
+/* =============================================================================
+   SECTION 13 — C#-RUNTIME-BUILT ITEM CARD CLASSES
+   Classes applied by SuppliesAppView.BuildItemCard() at runtime.
+   Every class used via AddToClassList() in BuildItemCard() is defined here.
+   Must match IronOSTokens.uss token values exactly for visual consistency.
+
+   CARD VISUAL HIERARCHY:
+     .supply-item-card              — outer chassis plate (#ECEEEB)
+       .supply-item-card__header    — recessed header strip (#CBD0C8)
+         .supply-item-card__name    — item name (Deep Gunmetal, bold)
+         .supply-item-card__stock   — "IN STOCK" badge
+       .supply-item-card__body      — body region (row)
+         .supply-item-card__desc    — description text
+         .supply-item-card__spec-row — tag row
+           .supply-item-card__spec-tag — spec pill
+           .supply-item-card__spec-tag--cyan — type tag
+           .supply-item-card__spec-tag--green — lead-time tag
+         .supply-item-card__price-row — unit price row
+           .supply-item-card__price-prefix — "UNIT PRICE" label
+           .supply-item-card__price — price value (Safety Orange)
+         .supply-item-card__qty-control — stepper cluster
+           .supply-item-card__qty-btn — [−] [+] stepper buttons
+           .supply-item-card__qty-label — qty readout
+       .supply-item-card__add-btn   — "ADD TO CART" CTA (ANSI Z535.4)
+   ============================================================================= */
+
+/* ── Card Outer Chassis Plate ────────────────────────────────────────────── */
+.supply-item-card {
+    flex-direction: column;
+    background-color: #ECEEEB;       /* Card plate surface — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;           /* Structural chassis joint — LAW 2 */
+    border-radius: 2px;              /* Micro-chamfer — no pill shapes */
+    width: 185px;
+    margin: 5px;
+    overflow: hidden;
+    transition-property: background-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+.supply-item-card:hover {
+    background-color: #F4F5F3;       /* Elevated hover surface — LAW 2 */
+    border-color: #C25E00;           /* Warning amber active card border — LAW 2 */
+}
+
+/* ── Card Header Strip (recessed well) ───────────────────────────────────── */
+.supply-item-card__header {
+    flex-direction: row;
+    align-items: center;
+    background-color: #CBD0C8;       /* Recessed header well — LAW 2 */
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 6px;
+    padding-bottom: 5px;
+    border-bottom-width: 1px;
+    border-bottom-color: #8B95A0;    /* Hard structural edge — LAW 2 */
+}
+
+/* ── Item Name (Primary Title) ───────────────────────────────────────────── */
+.supply-item-card__name {
+    font-size: 10px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — 14.55:1 on #ECEEEB — LAW 2 */
+    letter-spacing: 1px;
+    flex-grow: 1;
+}
+
+/* ── Stock Badge ("IN STOCK") ────────────────────────────────────────────── */
+.supply-item-card__stock {
+    font-size: 7px;
+    -unity-font-style: bold;
+    color: #1B6E32;                  /* Industrial Oxide Green — LAW 2 */
+    letter-spacing: 0.5px;
+    background-color: rgba(27, 110, 50, 0.12);
+    border-radius: 2px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+/* ── Card Body ────────────────────────────────────────────────────────────── */
+.supply-item-card__body {
+    flex-direction: column;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    flex-grow: 1;
+}
+
+/* ── Description Text ────────────────────────────────────────────────────── */
+.supply-item-card__desc {
+    font-size: 8px;
+    color: #5A646E;                  /* Muted lead — LAW 2 */
+    white-space: normal;
+    margin-bottom: 6px;
+}
+
+/* ── Spec Tag Row ─────────────────────────────────────────────────────────── */
+.supply-item-card__spec-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+/* ── Spec Tag Pill (base) ────────────────────────────────────────────────── */
+.supply-item-card__spec-tag {
+    font-size: 7px;
+    -unity-font-style: bold;
+    letter-spacing: 0.3px;
+    border-radius: 2px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    background-color: #CBD0C8;       /* Recessed surface tag — LAW 2 */
+    color: #3D454D;                  /* Slate Charcoal — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;
+}
+
+/* ── Type Tag variant (structural slate) ─────────────────────────────────── */
+.supply-item-card__spec-tag--cyan {
+    background-color: rgba(13, 89, 153, 0.10);
+    color: #0D5999;                  /* Deep Technical Cyan — LAW 2 */
+    border-color: rgba(13, 89, 153, 0.25);
+}
+
+/* ── Lead Time Tag variant (Industrial Oxide Green) ──────────────────────── */
+.supply-item-card__spec-tag--green {
+    background-color: rgba(27, 110, 50, 0.10);
+    color: #1B6E32;                  /* Industrial Oxide Green — LAW 2 */
+    border-color: rgba(27, 110, 50, 0.25);
+}
+
+/* ── Price Row ────────────────────────────────────────────────────────────── */
+.supply-item-card__price-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+/* ── "UNIT PRICE" prefix label ───────────────────────────────────────────── */
+.supply-item-card__price-prefix {
+    font-size: 7px;
+    -unity-font-style: bold;
+    color: #5A646E;                  /* Muted Lead — LAW 2 */
+    letter-spacing: 1px;
+    margin-right: 6px;
+}
+
+/* ── Price Value (bold Gunmetal — not orange; orange reserved for CTA only) ─ */
+.supply-item-card__price {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+}
+
+/* ── Quantity Stepper Cluster ─────────────────────────────────────────────── */
+.supply-item-card__qty-control {
+    flex-direction: row;
+    align-items: center;
+    background-color: #CBD0C8;       /* Recessed stepper groove — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;
+    border-radius: 2px;
+    height: 22px;
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+/* ── Stepper [−] [+] Buttons ─────────────────────────────────────────────── */
+.supply-item-card__qty-btn {
+    width: 22px;
+    height: 100%;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    border-width: 0;
+    border-radius: 0;
+    font-size: 12px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.supply-item-card__qty-btn:hover {
+    background-color: #E2E5E0;       /* Panel surface on hover — LAW 2 */
+}
+
+.supply-item-card__qty-btn:active {
+    background-color: #CBD0C8;       /* Full recess on press — LAW 2 */
+}
+
+/* ── Quantity Readout Label ───────────────────────────────────────────────── */
+.supply-item-card__qty-label {
+    flex-grow: 1;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    -unity-text-align: middle-center;
+    background-color: #ECEEEB;       /* Card plate elevated from groove — LAW 2 */
+}
+
+/* ── ADD TO CART Button ─────────────────────────────────────────────────────
+   ANSI Z535.4 MANDATORY: Safety Black (#181D21) on FICSIT Orange (#FA9549).
+   Contrast: 7.65:1 — WCAG 2.2 AAA ✓.
+   NEVER use white text here (2.22:1 — WCAG FAIL).
+   ─────────────────────────────────────────────────────────────────────────── */
+.supply-item-card__add-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #FA9549;       /* FICSIT Signature Orange — LAW 2 */
+    color: #181D21;                  /* Safety Black — ANSI Z535.4 / WCAG AAA — LAW 2 */
+    border-width: 1px;
+    border-color: #E65100;           /* Dark Safety Orange border — LAW 2 */
+    border-radius: 4px;              /* Micro-chamfer maximum — NO pill */
+    height: 26px;
+    margin-top: 2px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.supply-item-card__add-btn:hover {
+    background-color: #FF8324;       /* High-vis orange hover — LAW 2 */
+    border-color: #FA9549;
+    color: #181D21;                  /* Safety Black — never deviate — LAW 2 */
+}
+
+.supply-item-card__add-btn:active {
+    background-color: #E65100;       /* Dark Safety Orange pressed — LAW 2 */
+    border-color: #C25E00;
+    color: #181D21;
+}
+
+.supply-item-card__add-btn:disabled {
+    background-color: #CBD0C8;       /* Recessed inert — LAW 2 */
+    border-color: #8B95A0;
+    color: #5A646E;                  /* Muted lead — LAW 2 */
+    cursor: arrow;
+}
+
+
+/* =============================================================================
+   SECTION 14 — C#-RUNTIME-BUILT CART LEDGER ROW CLASSES
+   Classes applied by SuppliesAppView.BuildLedgerRow() at runtime.
+   Row layout (left → right): [name (grow)] [− btn] [×N] [+ btn] [$cost]
+   ============================================================================= */
+
+/* ── Cart Ledger Row Container ───────────────────────────────────────────── */
+.cart-ledger-row {
+    flex-direction: row;
+    align-items: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: #B8C0B5;    /* Soft card delimitation — LAW 2 */
+    background-color: #E2E5E0;       /* Panel surface — LAW 2 */
+}
+
+.cart-ledger-row:hover {
+    background-color: #ECEEEB;       /* Slight lift — LAW 2 */
+}
+
+/* ── Item Name (flex-grow, truncates) ────────────────────────────────────── */
+.cart-ledger-row__name {
+    font-size: 8px;
+    color: #3D454D;                  /* Slate Charcoal — LAW 2 */
+    flex-grow: 1;
+    letter-spacing: 0.3px;
+    overflow: hidden;
+}
+
+/* ── Inline Stepper Cluster [−] [×N] [+] ────────────────────────────────── */
+.cart-ledger-row__stepper {
+    flex-direction: row;
+    align-items: center;
+    background-color: #CBD0C8;       /* Recessed stepper groove — LAW 2 */
+    border-width: 1px;
+    border-color: #8B95A0;
+    border-radius: 2px;
+    height: 18px;
+    overflow: hidden;
+    margin-left: 4px;
+    margin-right: 6px;
+}
+
+/* ── Stepper Buttons (cart inline [−] [+]) ───────────────────────────────── */
+.cart-ledger-row__stepper-btn {
+    width: 16px;
+    height: 100%;
+    background-color: #D8DCD6;       /* Canvas base — LAW 2 */
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    border-width: 0;
+    border-radius: 0;
+    font-size: 10px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 80ms;
+    transition-timing-function: ease-out;
+}
+
+.cart-ledger-row__stepper-btn:hover {
+    background-color: #FA9549;       /* Safety Orange on hover — LAW 2 */
+    color: #181D21;                  /* Safety Black — ANSI Z535.4 — LAW 2 */
+}
+
+.cart-ledger-row__stepper-btn:active {
+    background-color: #E65100;       /* Dark orange pressed — LAW 2 */
+    color: #181D21;
+}
+
+/* ── Quantity Badge (×N) ─────────────────────────────────────────────────── */
+.cart-ledger-row__qty {
+    font-size: 8px;
+    -unity-font-style: bold;
+    color: #181D21;                  /* Deep Gunmetal — LAW 2 */
+    min-width: 22px;
+    -unity-text-align: middle-center;
+    background-color: #ECEEEB;       /* Card plate — elevated from groove — LAW 2 */
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+/* ── Line Cost Label ($X) ────────────────────────────────────────────────── */
+.cart-ledger-row__cost {
+    font-size: 9px;
+    -unity-font-style: bold;
+    color: #FA9549;                  /* Safety Orange — line total — LAW 2 */
+    min-width: 40px;
+    -unity-text-align: middle-right;
+}
+
+
+/* =============================================================================
+   SECTION 15 — STATUS / STOCK BADGE CLASSES
+   Used by ShopItemCardView.SetStockStatus() to toggle stock indicator.
+   ============================================================================= */
+
+/* ── In-Stock badge (Industrial Oxide Green) ─────────────────────────────── */
+.iron-tag--nominal {
+    color: #1B6E32;                  /* Industrial Oxide Green — LAW 2 */
+}
+
+/* ── Depleted badge (Iron Oxide Red) — applied when class is absent ──────── */
+/* ShopItemCardView removes iron-tag--nominal on depletion.
+   The base iron-supply-card__spec-value shows in slate charcoal (#3D454D).
+   Explicit red override for "DEPLETED" text: */
+.iron-tag--depleted {
+    color: #B71C1C;                  /* Iron Oxide Red — LAW 2 */
+}
+

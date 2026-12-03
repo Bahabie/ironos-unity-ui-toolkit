@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <Style src="../USS/IronOS_Kiosk.uss" />
+    <ui:VisualElement class="sim-cart-item-row">
+        <!-- Far Left Icon Box -->
+        <ui:VisualElement class="sim-cart-item__icon-box">
+            <ui:Label name="CartItemIconText" text="FE" class="sim-cart-item__icon-text" />
+        </ui:VisualElement>
+        <!-- Right Details: Header & Controls -->
+        <ui:VisualElement class="sim-cart-item__details">
+            <ui:VisualElement class="sim-cart-item-row__header">
+                <ui:Label name="CartItemName" text="RAW IRON ORE" class="sim-cart-item-row__name" />
+                <ui:Label name="CartItemSubtotal" text="$45.00" class="sim-cart-item-row__subtotal" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sim-cart-item-row__controls">
+                <ui:Label name="CartItemUnitPrice" text="$45.00/ea" class="sim-cart-item-row__unit-price" />
+                <ui:VisualElement class="sim-cart-stepper">
+                    <ui:Button name="BtnCartMinus" text="-" class="sim-cart-stepper__btn" />
+                    <ui:TextField name="CartQtyInput" value="1" max-length="2" class="sim-cart-stepper__qty" />
+                    <ui:Button name="BtnCartPlus" text="+" class="sim-cart-stepper__btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

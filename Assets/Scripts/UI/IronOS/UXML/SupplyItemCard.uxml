@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SupplyItemCard.uxml — IronOS Light Industrial Terminal: Catalog Supply Item Card
+    Project:      Iron Legacy: Industrial Rise
+    Phase:        4.0b — Light Industrial Terminal Palette (Kiosk Pipeline Restore)
+    Architecture: Template fragment. Cloned per item by IronOSKioskPresenter.PopulateMarketCards().
+    Stylesheet:   IronOS_Kiosk.uss (authoritative for Kiosk pipeline)
+
+    LAW 1: No UIDocument/PanelRenderer — template cloned into MarketGridContainer.
+    LAW 2: ALL structural backgrounds are LITERAL HEX in IronOS_Kiosk.uss selectors.
+           ZERO CSS var() on critical structural properties.
+    LAW 3: xmlns:xsi DECLARED on root <ui:UXML>.
+
+    NAMED ELEMENTS — queried by IronOSKioskPresenter.PopulateMarketCards() at runtime:
+      ItemName        — product name label        (IronOSKioskPresenter.ItemNameLabelName)
+      ItemSubtitle    — product subtitle label     (IronOSKioskPresenter.ItemSubtitleLabelName)
+      UnitPriceLabel  — "Unit Price: $X.XX" label  (IronOSKioskPresenter.UnitPriceLabelName)
+      BtnMinus        — [−] quantity stepper btn   (IronOSKioskPresenter.BtnMinusName)
+      BtnPlus         — [+] quantity stepper btn   (IronOSKioskPresenter.BtnPlusName)
+      CardQtyInput    — TextField quantity input   (IronOSKioskPresenter.CardQtyInputName)
+      LineTotalLabel  — line total cost label      (IronOSKioskPresenter.LineTotalLabelName)
+      AddToCartBtn    — primary CTA button         (IronOSKioskPresenter.AddToCartBtnName)
+
+    CARD ARCHITECTURE (PROGRESS.MD Section 6 — Option 1, 1:1 Square Icon Slot):
+      .sim-card (flex-col, 390×250 min, padding 16px)
+        .sim-card__header (46px dark header strip: ItemName + ItemSubtitle)
+        .sim-card__body (flex-row: 46% left col | divider | 50% right col)
+          .sim-card__col-left (icon box 110×110px + 3 metadata rows)
+            .sim-card__image-box (110×110 square — aligned center)
+            .sim-card__meta-group
+              .sim-card__meta-text × 3 (Storage, UnitPriceLabel, Batch row)
+          .sim-card__col-right (stepper cluster + line total + Add To Cart)
+            .sim-card__config-group (AMOUNT label + stepper)
+            .sim-card__action-group (total group + CTA)
+              .sim-card__total-group (total label + LineTotalLabel)
+              AddToCartBtn (.sim-card__buy-btn)
+
+    ERGONOMIC COMPLIANCE (ANSI Z535.4 / WCAG 2.2 AAA — Phase 4.0b Light Industrial):
+      AddToCartBtn: Safety Black (#181D21) on FICSIT Orange (#FA9549) → 7.65:1 ✓
+      FORBIDDEN: White text on Safety Orange (2.22:1 — WCAG FAIL).
+      Stepper buttons: Deep Gunmetal (#181D21) on Light Titanium (#CBD0C8) — tactile industrial.
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    editor-extension-mode="False">
+
+    <!-- IronOS_Kiosk.uss is the authoritative stylesheet for this pipeline. -->
+    <!-- Phase 4.0b converts the sim-card palette to Light Industrial (literal hex in .uss). -->
+    <Style src="../USS/IronOS_Kiosk.uss" />
+
+    <!--
+        .sim-card — outer chassis plate.
+        Phase 4.0b palette: background #ECEEEB, border 1px solid #B8C0B5, border-radius 3px.
+        Applied via #sim-card override block in IronOS_Kiosk.uss Phase 4.0b section.
+    -->
+    <ui:VisualElement class="sim-card">
+
+        <!-- ── CARD HEADER STRIP ────────────────────────────────────────────────
+             .sim-card__header: recessed well background #CBD0C8, border-bottom #8B95A0.
+             PROGRESS.MD Section 6: 46px dark header strip (now Light Industrial).
+             Contains ItemName (Deep Gunmetal bold) + ItemSubtitle (Slate Charcoal).
+        -->
+        <ui:VisualElement class="sim-card__header">
+            <!-- ItemName — queried by IronOSKioskPresenter: Q<Label>("ItemName") -->
+            <ui:Label name="ItemName" text="ITEM NAME" class="sim-card__title" />
+            <!-- ItemSubtitle — queried by IronOSKioskPresenter: Q<Label>("ItemSubtitle") -->
+            <ui:Label name="ItemSubtitle" text="Industrial Grade" class="sim-card__subtitle" />
+        </ui:VisualElement>
+
+        <!-- ── CARD BODY: 2-Column Split Layout ─────────────────────────────────
+             .sim-card__body: flex-row; left 46% | vertical divider | right 50%
+             PROGRESS.MD Section 6: Option 1 Architecture — 1:1 Square Icon Slot.
+        -->
+        <ui:VisualElement class="sim-card__body">
+
+            <!-- LEFT COLUMN: 110×110 icon box + 3 metadata spec rows -->
+            <ui:VisualElement class="sim-card__col-left">
+
+                <!-- 110×110 square product icon slot (PROGRESS.MD Section 6: Balanced 1:1) -->
+                <!-- Phase 4.0b: background #CBD0C8, border #8B95A0 (recessed tactile box) -->
+                <ui:VisualElement class="sim-card__image-box">
+                    <ui:Label text="[ICN]" class="sim-card__image-text" />
+                </ui:VisualElement>
+
+                <!-- 3 metadata spec rows below icon (PROGRESS.MD Section 6: Storage, Price, Batch) -->
+                <ui:VisualElement class="sim-card__meta-group">
+
+                    <!-- Storage row: "Storage: Hopper" etc. (static from catalog struct) -->
+                    <ui:Label name="StorageLabel" text="Storage: Hopper" class="sim-card__meta-text" />
+
+                    <!-- UnitPriceLabel — queried by IronOSKioskPresenter:
+                         Q<Label>("UnitPriceLabel").
+                         Text set to: "Unit Price: $XX.XX"
+                         Phase 4.0b palette: Slate Charcoal (#3D454D) meta text.  -->
+                    <ui:Label name="UnitPriceLabel" text="Unit Price: $0.00" class="sim-card__meta-text" />
+
+                    <!-- Batch row: "Batch: 10 Tons" (static from catalog struct, terminal item) -->
+                    <ui:Label name="BatchLabel" text="Batch: 10 Tons" class="sim-card__meta-tag" />
+
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+            <!-- END Left Column -->
+
+            <!-- RIGHT COLUMN: Quantity config group + action group -->
+            <ui:VisualElement class="sim-card__col-right">
+
+                <!-- Config group: AMOUNT label + stepper cluster [−][input][+] -->
+                <!-- Fixed height 95px matching PROGRESS.MD Section 6 calibration -->
+                <ui:VisualElement class="sim-card__config-group">
+
+                    <!-- "AMOUNT" label above stepper -->
+                    <ui:Label text="AMOUNT" class="sim-card__amount-label" />
+
+                    <!-- Industrial Quantity Stepper ────────────────────────────
+                         Phase 4.0b: [−][+] buttons: #CBD0C8 background, #181D21 text
+                         (Light Industrial tactile buttons — removes neon electric blue).
+                         Input field: #ECEEEB bg, #8B95A0 border, #181D21 text.
+                    -->
+                    <ui:VisualElement class="sim-card__stepper">
+
+                        <!-- BtnMinus — queried by IronOSKioskPresenter: Q<Button>("BtnMinus") -->
+                        <ui:Button name="BtnMinus" text="-" class="sim-card__stepper-btn" />
+
+                        <!-- CardQtyInput — queried by IronOSKioskPresenter: Q<TextField>("CardQtyInput")
+                             maxLength enforced in C# (cardQtyInput.maxLength = 2).
+                             TrickleDown numeric-only KeyDownEvent filter applied in C#. -->
+                        <ui:TextField
+                            name="CardQtyInput"
+                            value="1"
+                            max-length="2"
+                            class="sim-card__stepper-val" />
+
+                        <!-- BtnPlus — queried by IronOSKioskPresenter: Q<Button>("BtnPlus") -->
+                        <ui:Button name="BtnPlus" text="+" class="sim-card__stepper-btn" />
+
+                    </ui:VisualElement>
+                    <!-- END Stepper -->
+
+                </ui:VisualElement>
+                <!-- END Config Group -->
+
+                <!-- Action group: Line total + Add To Cart CTA -->
+                <!-- margin-top: auto pushes this to the bottom of right column -->
+                <ui:VisualElement class="sim-card__action-group">
+
+                    <!-- Total group: "TOTAL" label + LineTotalLabel -->
+                    <ui:VisualElement class="sim-card__total-group">
+                        <ui:Label text="TOTAL" class="sim-card__total-label" />
+                        <!-- LineTotalLabel — queried by IronOSKioskPresenter: Q<Label>("LineTotalLabel") -->
+                        <ui:Label name="LineTotalLabel" text="$0.00" class="sim-card__total-val" />
+                    </ui:VisualElement>
+
+                    <!-- PRIMARY CTA: ADD TO CART ───────────────────────────────────────
+                         MANDATORY ANSI Z535.4 / WCAG 2.2 AAA COMPLIANCE (Phase 4.0b):
+                           Background: FICSIT Signature Orange (#FA9549)
+                           Text:       Safety Black / Deep Gunmetal (#181D21)
+                           Contrast:   7.65:1 — WCAG AAA ✓
+                           FORBIDDEN:  White (#FFFFFF) text on #FA9549 → 2.22:1 ✗
+                         AddToCartBtn — queried by IronOSKioskPresenter:
+                           Q<Button>("AddToCartBtn") — IronOSKioskPresenter.AddToCartBtnName
+                         Phase 4.0b styling in IronOS_Kiosk.uss #AddToCartBtn override block.
+                    -->
+                    <ui:Button
+                        name="AddToCartBtn"
+                        text="ADD TO CART"
+                        class="sim-card__buy-btn" />
+
+                </ui:VisualElement>
+                <!-- END Action Group -->
+
+            </ui:VisualElement>
+            <!-- END Right Column -->
+
+        </ui:VisualElement>
+        <!-- END Card Body -->
+
+    </ui:VisualElement>
+    <!-- END sim-card -->
+
+</ui:UXML>

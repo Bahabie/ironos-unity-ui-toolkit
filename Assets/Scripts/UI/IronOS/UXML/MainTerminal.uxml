@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MainTerminal.uxml — IronOS Terminal Layout
+    Architecture: Passive View MVP (BaseView<TPresenter> drives lifecycle).
+    Structure:   Sidebar (fixed 250px) | MainContent (flex-1)
+    Stylesheet:  TerminalTheme.uss (Tailwind-style utility + component classes)
+    
+    NOTE: VisualElement names prefixed with "iron-" are queried once in
+    BaseView.BindUIElements() — NEVER with per-frame Q<>() calls.
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+
+    <!-- Link the Tailwind-style USS stylesheet -->
+    <Style src="../USS/TerminalTheme.uss" />
+
+    <!--
+        Root window: full-screen dark slate container.
+        flex-row: sidebar left, content right.
+    -->
+    <ui:VisualElement name="IronOSRoot" class="iron-window flex-row"
+                       style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+                              width: 100%; height: 100%;
+                              display: flex; flex-direction: row;">
+
+
+        <!-- ================================================================
+             SIDEBAR — Fixed 250px navigation panel
+             ================================================================ -->
+        <ui:VisualElement name="Sidebar" class="iron-sidebar flex-col">
+
+            <!-- Logo / App Title Block -->
+            <ui:VisualElement class="flex-col p-4" style="border-bottom-width: 1px; border-bottom-color: #334155;">
+                <ui:Label name="AppTitle" text="IronOS"
+                          class="text-accent font-bold"
+                          style="font-size: 26px; margin-bottom: 2px;" />
+                <ui:Label text="v1.0 — Industrial Rise"
+                          class="text-dim"
+                          style="font-size: 10px;" />
+            </ui:VisualElement>
+
+            <!-- Navigation Section -->
+            <ui:VisualElement class="flex-col flex-1 py-2">
+
+                <!-- Section header -->
+                <ui:Label text="NAVIGATION" class="iron-sidebar__section-label" />
+
+                <!-- Orders Tab (default active) -->
+                <ui:Button name="BtnOrders" text="📦  Orders"
+                           class="iron-btn iron-btn--active" />
+
+                <!-- Supplies Tab -->
+                <ui:Button name="BtnSupplies" text="🛒  Supplies"
+                           class="iron-btn" />
+
+                <!-- Upgrades Tab -->
+                <ui:Button name="BtnUpgrades" text="⚙️  Upgrades"
+                           class="iron-btn" />
+
+            </ui:VisualElement>
+
+            <!-- Sidebar Footer — status / money display -->
+            <ui:VisualElement class="flex-col p-4" style="border-top-width: 1px; border-top-color: #334155;">
+                <ui:Label text="BALANCE" class="text-dim" style="font-size: 10px; margin-bottom: 4px;" />
+                <ui:VisualElement class="flex-row items-center">
+                    <ui:Label text="$" class="text-accent font-bold" style="font-size: 20px; margin-right: 2px;" />
+                    <ui:Label name="BalanceLabel" text="0" class="text-accent font-bold" style="font-size: 20px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+        <!-- END Sidebar -->
+
+
+        <!-- ================================================================
+             MAIN CONTENT AREA — flex-1, fills remaining width
+             ================================================================ -->
+        <ui:VisualElement name="MainContent" class="flex-1 flex-col p-4 overflow-hidden">
+
+            <!-- Content Header Bar -->
+            <ui:VisualElement name="ContentHeader" class="flex-col" style="margin-bottom: 16px;">
+                <ui:Label name="HeaderLabel" text="Active Orders"
+                          class="iron-content-header" />
+                <ui:Label name="SubtitleLabel" text="Review and fulfil pending customer orders."
+                          class="iron-content-subtitle" />
+                <!-- Horizontal rule -->
+                <ui:VisualElement class="iron-divider" />
+            </ui:VisualElement>
+
+            <!--
+                Dynamic content container.
+                Child panels (OrdersPanel, SuppliesPanel, UpgradesPanel) are
+                injected here by TerminalPresenter via C# and toggled via
+                style.display = DisplayStyle.Flex / None.
+                Zero per-frame Q<> calls — all references captured in BindUIElements().
+            -->
+            <ui:VisualElement name="ContentContainer" class="flex-1 flex-col overflow-hidden" />
+
+        </ui:VisualElement>
+        <!-- END Main Content -->
+
+    </ui:VisualElement>
+    <!-- END IronOSRoot -->
+
+</ui:UXML>

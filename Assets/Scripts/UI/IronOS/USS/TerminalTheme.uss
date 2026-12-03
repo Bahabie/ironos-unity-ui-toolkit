@@ -1,0 +1,303 @@
+/* =============================================================================
+   TerminalTheme.uss — IronOS UI Toolkit Stylesheet
+   Tailwind-style utility library + industrial component classes.
+   Reference palette: Slate / Emerald (industrial-dark aesthetic).
+
+   NOTE: CSS var() has been replaced with literal hex values throughout.
+   Unity 6 UI Toolkit resolves var() only when a ThemeStyleSheet is loaded.
+   If the theme fails to load at runtime, var() silently resolves to transparent
+   (rgba 0,0,0,0) — making every styled element invisible. Hardcoded hex values
+   ensure visibility regardless of theme loading state.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Color Palette — literal hex values (no var() — safe for theme-less rendering)
+   --------------------------------------------------------------------------- */
+/*
+   #0f172a = slate-900  (bg-dark)
+   #1e293b = slate-800  (bg-panel)
+   #334155 = slate-700  (bg-hover / border)
+   #f8fafc = slate-50   (text-primary)
+   #94a3b8 = slate-400  (text-muted)
+   #475569 = slate-600  (text-dim)
+   #10b981 = emerald-500 (accent)
+   #065f46 = emerald-900 (accent-dim / active bg)
+   #ef4444 = red-500    (danger)
+   #f59e0b = amber-500  (warn)
+*/
+
+/* =============================================================================
+   TAILWIND-LIKE UTILITY CLASSES
+   ============================================================================= */
+
+/* --- Flex Direction --- */
+.flex-row         { flex-direction: row; }
+.flex-col         { flex-direction: column; }
+.flex-row-reverse { flex-direction: row-reverse; }
+
+/* --- Flex Sizing --- */
+.flex-1    { flex-grow: 1; flex-shrink: 1; }
+.flex-none { flex-grow: 0; flex-shrink: 0; }
+.flex-auto { flex-grow: 1; flex-shrink: 1; }
+
+/* --- Alignment --- */
+.items-start   { align-items: flex-start; }
+.items-center  { align-items: center; }
+.items-end     { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+
+.justify-start   { justify-content: flex-start; }
+.justify-center  { justify-content: center; }
+.justify-end     { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+
+/* --- Sizing --- */
+.w-full  { width: 100%; }
+.h-full  { height: 100%; }
+.w-auto  { width: auto; }
+.h-auto  { height: auto; }
+
+/* --- Overflow --- */
+.overflow-hidden { overflow: hidden; }
+
+/* --- Spacing: Padding (4px base unit) --- */
+.p-0  { padding: 0; }
+.p-1  { padding: 4px; }
+.p-2  { padding: 8px; }
+.p-3  { padding: 12px; }
+.p-4  { padding: 16px; }
+.p-6  { padding: 24px; }
+.p-8  { padding: 32px; }
+
+.px-2 { padding-left: 8px;  padding-right: 8px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.px-6 { padding-left: 24px; padding-right: 24px; }
+.py-1 { padding-top: 4px;   padding-bottom: 4px; }
+.py-2 { padding-top: 8px;   padding-bottom: 8px; }
+.py-3 { padding-top: 12px;  padding-bottom: 12px; }
+.py-4 { padding-top: 16px;  padding-bottom: 16px; }
+
+/* --- Spacing: Margin --- */
+.m-0  { margin: 0; }
+.m-1  { margin: 4px; }
+.m-2  { margin: 8px; }
+.m-4  { margin: 16px; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-4 { margin-bottom: 16px; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.ml-2 { margin-left: 8px; }
+.mr-2 { margin-right: 8px; }
+
+/* --- Typography --- */
+.text-xs   { font-size: 10px; }
+.text-sm   { font-size: 12px; }
+.text-base { font-size: 14px; }
+.text-lg   { font-size: 18px; }
+.text-xl   { font-size: 24px; }
+.text-2xl  { font-size: 32px; }
+.text-3xl  { font-size: 40px; }
+
+.font-bold   { -unity-font-style: bold; }
+.font-normal { -unity-font-style: normal; }
+.italic      { -unity-font-style: italic; }
+
+.text-left   { -unity-text-align: middle-left; }
+.text-center { -unity-text-align: middle-center; }
+.text-right  { -unity-text-align: middle-right; }
+
+/* --- Colors (text) — literal hex, no var() --- */
+.text-primary { color: #f8fafc; }
+.text-muted   { color: #94a3b8; }
+.text-dim     { color: #475569; }
+.text-accent  { color: #10b981; }
+.text-danger  { color: #ef4444; }
+.text-warn    { color: #f59e0b; }
+
+/* --- Border Radius --- */
+.rounded    { border-radius: 4px; }
+.rounded-md { border-radius: 6px; }
+.rounded-lg { border-radius: 8px; }
+.rounded-xl { border-radius: 12px; }
+
+/* --- Border --- */
+.border-0 { border-width: 0; }
+.border-1 { border-width: 1px; }
+.border-2 { border-width: 2px; }
+
+/* =============================================================================
+   IRON LEGACY COMPONENT CLASSES
+   All colors are literal hex — no var() dependency.
+   ============================================================================= */
+
+/* --- Root Terminal Window --- */
+.iron-window {
+    background-color: #0f172a;   /* slate-900 */
+    color: #f8fafc;              /* slate-50  */
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Sidebar Navigation Panel --- */
+.iron-sidebar {
+    background-color: #1e293b;  /* slate-800 */
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    border-right-width: 2px;
+    border-right-color: #334155; /* slate-700 */
+}
+
+/* Sidebar logo/title block */
+.iron-sidebar__title {
+    color: #10b981;              /* emerald-500 */
+    font-size: 22px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    padding: 20px 16px 16px 16px;
+    border-bottom-width: 1px;
+    border-bottom-color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Sidebar version subtitle */
+.iron-sidebar__version {
+    color: #475569;              /* slate-600 */
+    font-size: 10px;
+    -unity-text-align: middle-left;
+    padding: 0 16px 20px 16px;
+}
+
+/* Sidebar section label */
+.iron-sidebar__section-label {
+    color: #475569;              /* slate-600 */
+    font-size: 10px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    padding: 8px 16px 4px 16px;
+    letter-spacing: 1px;
+}
+
+/* --- Navigation Buttons --- */
+.iron-btn {
+    background-color: rgba(0, 0, 0, 0);
+    color: #94a3b8;              /* slate-400 */
+    border-width: 0;
+    border-radius: 0;
+    padding: 12px 16px;
+    font-size: 14px;
+    -unity-text-align: middle-left;
+    transition-duration: 0.15s;
+    transition-property: background-color, color;
+    cursor: link;
+}
+
+.iron-btn:hover {
+    color: #f8fafc;
+    background-color: #334155;
+}
+
+.iron-btn:active {
+    background-color: #065f46;
+    color: #10b981;
+}
+
+/* Active / selected tab state — applied from C# via AddToClassList */
+.iron-btn--active {
+    color: #10b981;              /* emerald-500 */
+    background-color: #065f46;  /* emerald-900 */
+    border-left-width: 3px;
+    border-left-color: #10b981;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    padding-left: 13px; /* compensate for 3px border-left */
+}
+
+/* --- Main Content Header --- */
+.iron-content-header {
+    color: #f8fafc;
+    font-size: 28px;
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.iron-content-subtitle {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* --- Stat / Info Card --- */
+.iron-card {
+    background-color: #1e293b;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: #334155;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.iron-card__label {
+    color: #94a3b8;
+    font-size: 11px;
+    -unity-text-align: middle-left;
+    margin-bottom: 4px;
+}
+
+.iron-card__value {
+    color: #f8fafc;
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+/* --- Accent / Primary Action Button --- */
+.iron-btn-primary {
+    background-color: #10b981;  /* emerald-500 */
+    color: #0f172a;
+    border-width: 0;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-duration: 0.15s;
+    transition-property: background-color;
+    cursor: link;
+}
+
+.iron-btn-primary:hover {
+    background-color: #34d399;  /* emerald-400 */
+}
+
+.iron-btn-primary:active {
+    background-color: #059669;  /* emerald-600 */
+}
+
+.iron-btn-primary:disabled {
+    background-color: #334155;
+    color: #475569;
+    cursor: arrow;
+}
+
+/* --- Divider --- */
+.iron-divider {
+    height: 1px;
+    background-color: #334155;
+    margin: 8px 0;
+}
+
+/* --- Status Badge --- */
+.iron-badge {
+    border-radius: 9999px;
+    padding: 2px 8px;
+    font-size: 10px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.iron-badge--green  { background-color: #065f46; color: #10b981; }
+.iron-badge--red    { background-color: #450a0a; color: #ef4444; }
+.iron-badge--amber  { background-color: #451a03; color: #f59e0b; }

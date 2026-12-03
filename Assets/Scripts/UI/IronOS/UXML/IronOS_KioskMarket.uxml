@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    editor-extension-mode="False">
+    <Style src="../USS/IronOS_Kiosk.uss" />
+    <ui:VisualElement name="MarketAppWindow" class="sim-window">
+        <!-- Desktop OS Window Header Bar -->
+        <ui:VisualElement class="sim-window__header iron-window-header">
+            <ui:VisualElement class="sim-window__title-group">
+                <ui:Label text="SUPPLIES" class="sim-window__title iron-window-header__title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="flex-1" />
+            <ui:VisualElement class="sim-window__header-right iron-window-header__controls">
+                <ui:Button name="WindowCloseBtn" class="sim-window__close-btn iron-window-header__close-btn">
+                    <ui:Label text="✕" class="sim-window__close-icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Sub-Nav: Clean Text Tabs & Category Filter -->
+        <ui:VisualElement class="sim-window__sub-bar">
+            <ui:VisualElement class="sim-window__tabs">
+                <ui:Button text="PRODUCTS" class="sim-tab sim-tab--active" />
+                <ui:Button text="MACHINERY" class="sim-tab" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sim-window__filters">
+                <ui:Button name="CategoryFilterBtn" class="sim-filter-btn">
+                    <ui:Label text="CATEGORY: RAW MATERIALS" class="sim-filter-btn__label" picking-mode="Ignore" />
+                    <ui:Label text="▼" class="sim-filter-btn__arrow" picking-mode="Ignore" />
+                </ui:Button>
+                <!-- Digital Readout Inset Box for Treasury Balance -->
+                <ui:VisualElement name="PlayerBalanceContainer" class="sim-balance-readout sim-balance-container">
+                    <ui:Label text="BALANCE" class="sim-balance-readout__tag sim-balance-prefix" picking-mode="Ignore" />
+                    <ui:VisualElement class="sim-balance-readout__divider" picking-mode="Ignore" />
+                    <ui:VisualElement class="sim-balance-readout__value-group" picking-mode="Ignore">
+                        <ui:Label text="$" class="sim-balance-readout__symbol sim-balance-symbol" style="color: #10B981;" picking-mode="Ignore" />
+                        <ui:Label name="PlayerBalanceDisplay" text="2,500.00" class="sim-balance-amount" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Main Work Area -->
+        <ui:VisualElement class="sim-market-workspace">
+            <!-- Catalog Scroll Area -->
+            <ui:ScrollView name="MarketScrollView" class="sim-market-catalog">
+                <ui:VisualElement name="MarketGridContainer" class="sim-market-grid" />
+            </ui:ScrollView>
+
+            <!-- Floating Bottom-Right Cart Pill (No Emojis) -->
+            <ui:Button name="FloatingCartBtn" class="sim-floating-cart-pill">
+                <ui:Label text="CART:" class="sim-floating-cart__prefix" />
+                <ui:Label name="FloatingCartTotal" text="$0.00" class="sim-floating-cart__total" />
+                <ui:Label name="FloatingCartBadge" text="0" class="sim-floating-cart__badge" />
+            </ui:Button>
+
+            <!-- Slide-over Right Cart Drawer (No Emojis) -->
+            <ui:VisualElement name="MarketCartDrawer" class="sim-cart-drawer" style="display: none;">
+                <ui:VisualElement class="sim-cart-drawer__header">
+                    <ui:VisualElement class="sim-cart-drawer__title-group">
+                        <ui:Label text="REQUISITION CART" class="sim-cart-drawer__title" />
+                        <ui:Label name="CartDrawerItemCount" text="(0 Items)" class="sim-cart-drawer__subtitle" />
+                    </ui:VisualElement>
+                    <ui:Button name="CartDrawerCloseBtn" text="✕" class="sim-cart-drawer__close" />
+                </ui:VisualElement>
+
+                <!-- Scrollable Items List -->
+                <ui:ScrollView name="CartDrawerScrollView" class="sim-cart-drawer__list">
+                    <ui:VisualElement name="CartDrawerItemsContainer" />
+                    <ui:Label name="CartEmptyNotice" text="CART IS EMPTY" class="sim-cart-empty-notice" />
+                </ui:ScrollView>
+
+                <!-- Footer Total & Buy Action -->
+                <ui:VisualElement class="sim-cart-drawer__footer">
+                    <ui:VisualElement class="sim-cart-drawer__total-row">
+                        <ui:Label text="TOTAL DUE:" class="sim-cart-drawer__total-label" />
+                        <ui:Label name="CartDrawerTotalDue" text="$0.00" class="sim-cart-drawer__total-value" />
+                    </ui:VisualElement>
+                    <ui:Button name="BuyOrderBtn" text="BUY ORDER ($0.00)" class="sim-cart-drawer__buy-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

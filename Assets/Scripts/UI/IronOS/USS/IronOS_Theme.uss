@@ -1,0 +1,1727 @@
+/* =============================================================================
+   IronOS_Theme.uss — IronOS Desktop Metaphor Stylesheet
+   Extends: TerminalTheme.uss (import separately; this file is desktop-specific).
+
+   Visual reference: NoktaOS (Supermarket Simulator) — deep-blue desktop,
+   left-aligned icon grid, dark bottom taskbar, digital clock.
+
+   LAW 2 COMPLIANCE: ALL critical structural backgrounds use literal hex values.
+   CSS var() is NOT used for any element that affects visibility.
+   Unity 6 resolves var() only after ThemeStyleSheet loads; if the theme is
+   missing or GUID-corrupted, var() silently resolves to rgba(0,0,0,0) —
+   making the entire UI transparent with zero console output.
+
+   Color Palette (Desktop Layer):
+     #1a2744 = deep navy        (desktop wallpaper bg — slate-ish blue)
+     #1e293b = slate-800        (taskbar / panel bg — solid dark)
+     #0f172a = slate-900        (icon glyph bg)
+     #233254 = slate-750 (approx) (icon glyph bg hover)
+     #10b981 = emerald-500      (accent — start button, active highlights)
+     #065f46 = emerald-900      (accent dim)
+     #f8fafc = slate-50         (text primary)
+     #94a3b8 = slate-400        (text muted / icon labels)
+     #334155 = slate-700        (border / divider)
+     #7dd3fc = sky-300          (clock text — cool cyan hue)
+   ============================================================================= */
+
+
+/* =============================================================================
+   GLOBAL UTILITIES (Flexbox, Layout, Sizing)
+   ============================================================================= */
+
+/* --- Flex Direction --- */
+.flex-row         { flex-direction: row; }
+.flex-col         { flex-direction: column; }
+.flex-row-reverse { flex-direction: row-reverse; }
+
+/* --- Flex Sizing --- */
+.flex-1    { flex-grow: 1; flex-shrink: 1; }
+.flex-none { flex-grow: 0; flex-shrink: 0; }
+.flex-auto { flex-grow: 1; flex-shrink: 1; }
+
+/* --- Alignment --- */
+.items-start   { align-items: flex-start; }
+.items-center  { align-items: center; }
+.items-end     { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+
+.justify-start   { justify-content: flex-start; }
+.justify-center  { justify-content: center; }
+.justify-end     { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+
+
+/* =============================================================================
+   DESKTOP ROOT — full-screen wallpaper container
+   ============================================================================= */
+
+.desktop-root {
+    background-color: #1a2744;       /* Deep navy wallpaper — literal hex, LAW 2 */
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+
+/* =============================================================================
+   DESKTOP AREA — icon grid region
+   Icons flow left-to-right, top-to-bottom (flex-wrap).
+   Padding-left aligns the first column a small distance from the screen edge.
+   ============================================================================= */
+
+.desktop-area {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;      /* Pack rows to the top */
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 24px 0 0 16px;
+    overflow: hidden;
+}
+
+
+/* =============================================================================
+   APP ICON — individual icon tile (column: glyph + label)
+   ============================================================================= */
+
+.desktop-icon {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 104px;
+    margin: 8px 6px;
+    border-radius: 8px;
+    padding: 8px 4px 6px 4px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.04);
+    background-color: rgba(15, 23, 42, 0.4);
+    transition-duration: 0.15s;
+    transition-property: background-color, border-color;
+    cursor: link;
+}
+
+.desktop-icon:hover {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+.desktop-icon:active {
+    background-color: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+}
+
+/* Selected / open state — toggled from C# via AddToClassList */
+.desktop-icon--active {
+    background-color: rgba(16, 185, 129, 0.15);
+    border-color: #10b981;
+}
+
+
+/* =============================================================================
+   APP ICON GLYPH — square icon graphic area
+   ============================================================================= */
+
+.desktop-icon__glyph {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: #0f172a;       /* slate-900 base — literal hex, LAW 2 */
+    border-width: 2px;
+    border-color: #1e293b;           /* slate-800 */
+    margin-bottom: 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Per-app glyph accent colors — each gives a distinct visual identity */
+.desktop-icon__glyph--terminal  { background-color: #064e3b; border-color: #10b981; }   /* Emerald (terminal/orders) */
+.desktop-icon__glyph--shop      { background-color: #1e3a5f; border-color: #3b82f6; }   /* Blue (shop) */
+.desktop-icon__glyph--workshop  { background-color: #451a03; border-color: #f59e0b; }   /* Amber (workshop) */
+.desktop-icon__glyph--finances  { background-color: #052e16; border-color: #22c55e; }   /* Green (finances) */
+.desktop-icon__glyph--settings  { background-color: #1e293b; border-color: #64748b; }   /* Slate (settings) */
+.desktop-icon__glyph--bank      { background-color: #0f2c3f; border-color: #38bdf8; }   /* Sky/Emerald (bank) */
+
+.desktop-icon__symbol {
+    color: #f8fafc;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+
+/* =============================================================================
+   APP ICON LABEL — name below the glyph
+   ============================================================================= */
+
+.desktop-icon__label {
+    color: #f8fafc;                   /* slate-50 — literal hex, LAW 2 */
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 100%;
+}
+
+.desktop-icon__sub {
+    color: #94a3b8;
+    font-size: 8px;
+    -unity-text-align: middle-center;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+}
+
+
+/* =============================================================================
+   DESKTOP WATERMARK — subtle OS branding in background
+   ============================================================================= */
+
+.desktop-watermark {
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    flex-direction: column;
+    align-items: flex-end;
+    opacity: 0.22;
+}
+
+.desktop-watermark__logo {
+    font-size: 28px;
+    color: #7dd3fc;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+}
+
+.desktop-watermark__sub {
+    font-size: 10px;
+    color: #94a3b8;
+    -unity-font-style: bold;
+    margin-top: 2px;
+}
+
+
+/* =============================================================================
+   TASKBAR — bottom strip, fixed 48px height
+   LAW 2: background-color #1e293b hardcoded. This is the most critical element:
+   if transparent, the entire OS chrome effect collapses silently.
+   ============================================================================= */
+
+.taskbar {
+    background-color: #1e293b;       /* slate-800 — CRITICAL literal hex, LAW 2 */
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    border-top-width: 1px;
+    border-top-color: #334155;       /* slate-700 separator line */
+    padding: 0 8px;
+}
+
+
+/* =============================================================================
+   TASKBAR START BUTTON — leftmost element
+   ============================================================================= */
+
+.taskbar__start-btn {
+    background-color: #10b981;       /* emerald-500 — literal hex, LAW 2 */
+    color: #0f172a;                  /* slate-900 dark text on green */
+    border-width: 0;
+    border-radius: 6px;
+    padding: 0 14px;
+    height: 34px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-right: 12px;
+    transition-duration: 0.12s;
+    transition-property: background-color;
+    cursor: link;
+}
+
+.taskbar__start-btn:hover  { background-color: #34d399; }   /* emerald-400 */
+.taskbar__start-btn:active { background-color: #059669; }   /* emerald-600 */
+
+
+/* =============================================================================
+   TASKBAR APP SLOTS — centre region for running-app pills (future)
+   ============================================================================= */
+
+.taskbar__app-slots {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+}
+
+
+/* =============================================================================
+   TASKBAR CLOCK — right-anchored digital time display
+   Text is pushed by DesktopPresenter via ZeroAllocStringCache — Zero-GC.
+   ============================================================================= */
+
+.taskbar__clock {
+    color: #7dd3fc;                   /* sky-300 — cool cyan clock text */
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+    margin-left: auto;
+    padding-right: 8px;
+    /* Monospace-style spacing — no font-family override needed in UI Toolkit
+       since the system font renders digits at fixed width on most platforms. */
+}
+
+
+/* =============================================================================
+   TASKBAR NOTIFICATION (Phase 3.6e — Event-Driven Logistics)
+   LAW 2 COMPLIANCE: Amber literal hex text color #f59e0b (amber-500).
+   Hidden by default via .taskbar__task-notification--hidden (display: none).
+   ============================================================================= */
+
+.taskbar__task-notification {
+    color: #f59e0b;                   /* amber-500 literal hex text, LAW 2 */
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0 10px;
+    margin-right: 12px;
+    background-color: rgba(245, 158, 11, 0.12);
+    border-width: 1px;
+    border-color: #f59e0b;            /* amber-500 border literal hex */
+    border-radius: 4px;
+    height: 28px;
+}
+
+.taskbar__task-notification--hidden {
+    display: none;
+}
+
+/* =============================================================================
+   TASKBAR BALANCE (Phase 3.7 — Zero-GC Economy Display)
+   Literal hex colors: #0f172a bg, #334155 border, #10b981 emerald text. LAW 2.
+   ============================================================================= */
+
+.taskbar__balance-container {
+    flex-direction: row;
+    align-items: center;
+    background-color: #0f172a;
+    border-width: 1px;
+    border-color: #334155;
+    border-radius: 4px;
+    padding: 0 10px;
+    margin-right: 12px;
+    height: 28px;
+}
+
+.taskbar__balance-symbol {
+    color: #10b981;                   /* emerald-500 literal hex */
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-right: 2px;
+}
+
+.taskbar__balance-val {
+    color: #f8fafc;                   /* slate-50 literal hex */
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+
+/* =============================================================================
+   FLOATING WINDOW — Phase 3.6b Window Manager
+   All backgrounds are literal hex (LAW 2). No CSS var() used anywhere.
+
+   Color additions (Window Layer):
+     #243044 = window body bg     (slightly lighter than taskbar — distinguishable)
+     #162032 = window header bg   (darkest — clear drag-handle visual weight)
+     #2d3f55 = window border      (subtle outline, not overpowering)
+     #3b4f66 = window header hover (hover feedback on drag handle)
+     #e2e8f0 = window title text  (near-white, high contrast on dark header)
+     #ef4444 = close button red   (universal close affordance)
+     #dc2626 = close button hover (darker red)
+   ============================================================================= */
+
+/* =============================================================================
+   FLOATING WINDOW ROOT — absolute-positioned, draggable container
+   LAW 2: background-color and border-color are CRITICAL literal hex values.
+   If transparent, the window body is invisible with zero console output.
+   ============================================================================= */
+
+.iron-window-floating {
+    position: absolute;
+    background-color: #243044;       /* window body — literal hex, LAW 2 */
+    border-color: #2d3f55;           /* subtle border — literal hex, LAW 2 */
+    border-width: 1px;
+    border-radius: 8px;
+    overflow: hidden;                /* clip children to rounded corners */
+    flex-direction: column;
+    /* Drop shadow via outline — Unity 6 UI Toolkit does not support box-shadow.
+       We achieve depth using border contrast against the desktop wallpaper. */
+}
+
+/* Focused / active state — toggled by BringToFront() in C# if needed */
+.iron-window-floating--focused {
+    border-color: #10b981;           /* emerald accent border when active */
+    border-width: 2px;
+}
+
+
+/* =============================================================================
+   WINDOW HEADER — drag handle bar
+   LAW 2: Darkest element; MUST be visually distinct from the body.
+   The WindowDragger manipulator attaches here — cursor: move signals draggability.
+   ============================================================================= */
+
+.iron-window-header {
+    background-color: #162032;       /* header bg — darkest, literal hex, LAW 2 */
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 14px 0 20px;
+    border-bottom-width: 1px;
+    border-bottom-color: #2d3f55;    /* separator between header and content */
+    cursor: move-arrow;              /* communicates drag affordance to the user */
+}
+
+.iron-window-header:hover {
+    background-color: #3b4f66;       /* subtle hover tint — literal hex */
+}
+
+
+/* =============================================================================
+   WINDOW HEADER TITLE — app name displayed in the header
+   ============================================================================= */
+
+.iron-window-header__title {
+    color: #F8FAFC;                   /* crisp white — literal hex, LAW 2 */
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+
+/* =============================================================================
+   WINDOW HEADER ACTION BUTTONS — minimize, maximize, close
+   LAW 2: background-color literals ensure visibility regardless of theme state.
+   ============================================================================= */
+
+.iron-window-header__action-btn {
+    background-color: transparent;        /* transparent by default — no fill */
+    color: #94A3B8;                       /* slate-400 muted until hovered */
+    border-width: 0;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0 2px;
+    transition-duration: 0.1s;
+    transition-property: background-color, color, scale;
+    cursor: link;
+}
+
+.iron-window-header__minimize-btn:hover {
+    background-color: #f59e0b;       /* amber-500 */
+    color: #0f172a;
+}
+.iron-window-header__minimize-btn:active {
+    background-color: #d97706;       /* amber-600 */
+    color: #0f172a;
+}
+
+.iron-window-header__maximize-btn:hover {
+    background-color: #38bdf8;       /* sky-400 */
+    color: #0f172a;
+}
+.iron-window-header__maximize-btn:active {
+    background-color: #0284c7;       /* sky-600 */
+    color: #ffffff;
+}
+
+.iron-window-header__close-btn {
+    background-color: #EF4444;       /* red-500 — universal close affordance */
+    color: #FFFFFF;
+}
+.iron-window-header__close-btn:hover {
+    background-color: #DC2626;       /* red-600 */
+    color: #FFFFFF;
+    scale: 1.05;
+}
+.iron-window-header__close-btn:active {
+    background-color: #B91C1C;       /* red-700 */
+    color: #FFFFFF;
+    scale: 0.95;
+}
+
+.iron-window-floating--maximized {
+    border-radius: 0;
+    border-width: 0;
+}
+
+
+/* =============================================================================
+   WINDOW CONTENT — app view host area, fills space below the header
+   ============================================================================= */
+
+.iron-window-content {
+    flex-grow: 1;
+    flex-shrink: 1;
+    background-color: #1e293b;       /* slate-800 — consistent with panel bg, LAW 2 */
+    overflow: hidden;
+    padding: 12px;
+}
+
+
+/* =============================================================================
+   PHASE 3.6c — SHARED APP PRIMITIVES
+   Common building blocks reused by both Orders and Supplies app views.
+
+   Color additions (App Layer):
+     #0f1e2e = deep header bg         (darker than window content — visual anchor)
+     #10b981 = emerald-500            (primary action, progress fill, reward sign)
+     #059669 = emerald-600            (primary action hover / pressed)
+     #1d4ed8 = blue-700               (supplies badge bg)
+     #2563eb = blue-600               (supplies badge hover)
+     #f59e0b = amber-500              (deadline / warning text)
+     #6b7280 = gray-500               (secondary / dim text)
+     #374151 = gray-700               (card / row bg)
+     #4b5563 = gray-600               (card border / row hover bg)
+     #dc2626 = red-600                (destructive / danger state)
+   LAW 2: all literal hex values — no CSS var() on any structural property.
+   ============================================================================= */
+
+/* Section title — e.g. "ACTIVE ORDER", "MARKET" */
+.app-section-title {
+    color: #94a3b8;                  /* slate-400 — muted caps label */
+    font-size: 10px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    letter-spacing: 1.5px;
+}
+
+/* Horizontal rule divider between header and body */
+.app-divider {
+    height: 1px;
+    background-color: #2d3f55;      /* window border tone — literal hex, LAW 2 */
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Primary action button — shared by Orders ("Deliver") and Supplies ("Purchase") */
+.app-btn-primary {
+    background-color: #10b981;      /* emerald-500 — literal hex, LAW 2 */
+    color: #0f172a;                 /* slate-900 dark text */
+    border-width: 0;
+    border-radius: 6px;
+    height: 36px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0 18px;
+    margin-top: 10px;
+    transition-duration: 0.12s;
+    transition-property: background-color;
+    cursor: link;
+}
+
+.app-btn-primary:hover  { background-color: #34d399; }   /* emerald-400 */
+.app-btn-primary:active { background-color: #059669; }   /* emerald-600 */
+
+.app-btn-primary:disabled {
+    background-color: #374151;      /* gray-700 — disabled state */
+    color: #6b7280;                 /* gray-500 */
+}
+
+
+/* =============================================================================
+   SUPPLIES APP — App_Supplies.uxml classes
+   ============================================================================= */
+
+/* Root fills entire WindowContent */
+.app-supplies-root {
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Subtitle label in the supplies header row */
+.app-supplies-subtitle {
+    color: #6b7280;                 /* gray-500 */
+    font-size: 10px;
+    -unity-text-align: middle-right;
+}
+
+/* Scrollable item list area */
+.app-supplies-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* ── Item Row ── (built from C# by SuppliesAppView.PopulateItems) */
+.app-supplies-item-row {
+    flex-direction: row;
+    align-items: center;
+    background-color: #243044;      /* window body bg — literal hex, LAW 2 */
+    border-color: #2d3f55;
+    border-width: 1px;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    transition-duration: 0.1s;
+    transition-property: background-color;
+}
+
+.app-supplies-item-row:hover {
+    background-color: #2e3f58;      /* slightly lighter on hover */
+}
+
+/* Item icon glyph */
+.app-supplies-item-glyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background-color: #1e3a5f;      /* blue-900 — shop accent, literal hex, LAW 2 */
+    border-width: 1px;
+    border-color: #3b82f6;          /* blue-500 */
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+/* Item name label */
+.app-supplies-item-name {
+    color: #f8fafc;                 /* slate-50 */
+    font-size: 13px;
+    -unity-font-style: bold;
+    flex-grow: 1;
+}
+
+/* Unit price label */
+.app-supplies-item-price {
+    color: #10b981;                 /* emerald-500 */
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin-right: 12px;
+    min-width: 48px;
+    -unity-text-align: middle-right;
+}
+
+/* Quantity control cluster: [−] [qty] [+] */
+.app-supplies-qty-control {
+    flex-direction: row;
+    align-items: center;
+    background-color: #1e293b;      /* slate-800 — control bg, literal hex, LAW 2 */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.app-supplies-qty-btn {
+    background-color: rgba(0, 0, 0, 0);
+    color: #94a3b8;                 /* slate-400 */
+    border-width: 0;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    cursor: link;
+    transition-duration: 0.1s;
+    transition-property: background-color, color;
+}
+
+.app-supplies-qty-btn:hover {
+    background-color: #10b981;      /* emerald-500 */
+    color: #0f172a;                 /* slate-900 */
+}
+
+.app-supplies-qty-label {
+    color: #f8fafc;                 /* slate-50 */
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    min-width: 24px;
+}
+
+/* Add-to-cart mini button on each row */
+.app-supplies-add-btn {
+    background-color: rgba(0, 0, 0, 0);
+    color: #3b82f6;                 /* blue-500 */
+    border-color: #3b82f6;
+    border-width: 1px;
+    border-radius: 4px;
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding: 3px 8px;
+    margin-left: 8px;
+    cursor: link;
+    transition-duration: 0.1s;
+    transition-property: background-color, color;
+}
+
+.app-supplies-add-btn:hover {
+    background-color: #3b82f6;      /* blue-500 fill on hover */
+    color: #ffffff;
+}
+
+/* ── Cart Footer ── */
+.app-supplies-cart-footer {
+    flex-direction: row;
+    align-items: center;
+    background-color: #162032;      /* header bg — darkest tone, literal hex, LAW 2 */
+    border-top-width: 1px;
+    border-top-color: #2d3f55;
+    padding: 8px 4px 4px 4px;
+    flex-shrink: 0;
+}
+
+.app-supplies-cart-empty {
+    color: #6b7280;                 /* gray-500 — dim helper */
+    font-size: 11px;
+    -unity-font-style: italic;
+}
+
+.app-supplies-cart-count {
+    color: #94a3b8;                 /* slate-400 */
+    font-size: 12px;
+}
+
+.app-supplies-cart-sep {
+    color: #4b5563;                 /* gray-600 separator dot */
+    font-size: 12px;
+}
+
+.app-supplies-cart-total-label {
+    color: #94a3b8;                 /* slate-400 */
+    font-size: 12px;
+}
+
+.app-supplies-cart-total-value {
+    color: #10b981;                 /* emerald-500 — total cost highlight */
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+/* Purchase button — overrides app-btn-primary margin for footer layout */
+.app-supplies-purchase-btn {
+    margin-top: 0;
+    flex-shrink: 0;
+}
+
+
+/* =============================================================================
+   PHASE 3.6d: TASKBAR RUNNING-APP PILLS
+   ============================================================================= */
+
+.taskbar-pill {
+    flex-direction: row;
+    align-items: center;
+    background-color: #162032;      /* slate-900 / dark blue */
+    border-width: 1px;
+    border-color: #2d3f55;          /* subtle border */
+    border-radius: 6px;
+    height: 32px;
+    padding: 0 10px;
+    margin-right: 6px;
+    cursor: link;
+    transition-duration: 0.15s;
+    transition-property: background-color, border-color;
+}
+
+.taskbar-pill:hover {
+    background-color: #243044;
+    border-color: #3b82f6;
+}
+
+.taskbar-pill--active {
+    background-color: #1e293b;
+    border-color: #10b981;          /* emerald accent for active/focused window */
+    border-bottom-width: 2px;
+}
+
+.taskbar-pill--minimized {
+    opacity: 0.65;
+    border-color: #64748b;
+}
+
+.taskbar-pill__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    background-color: #94a3b8;
+}
+
+.taskbar-pill__label {
+    color: #e2e8f0;
+    font-size: 11px;
+    -unity-font-style: bold;
+}
+
+
+/* =============================================================================
+   PHASE 3.6d: START MENU OVERLAY
+   Slides/pops up above Taskbar on Start button click.
+   ============================================================================= */
+
+.start-menu {
+    position: absolute;
+    bottom: 54px;                   /* Sits 6px above taskbar */
+    left: 12px;
+    width: 340px;
+    background-color: #162032;      /* Dark slate navy — literal hex, LAW 2 */
+    border-width: 1px;
+    border-color: #2d3f55;
+    border-radius: 8px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+}
+
+.start-menu--hidden {
+    display: none;
+}
+
+.start-menu--open {
+    display: flex;
+}
+
+/* ── User Header ── */
+.start-menu__header {
+    flex-direction: row;
+    align-items: center;
+    background-color: #0f172a;      /* Darkest tone */
+    border-bottom-width: 1px;
+    border-bottom-color: #2d3f55;
+    padding: 12px 14px;
+}
+
+.start-menu__avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background-color: #10b981;      /* emerald avatar accent */
+    margin-right: 10px;
+    border-width: 1px;
+    border-color: #34d399;
+}
+
+.start-menu__user-info {
+    flex-direction: column;
+    justify-content: center;
+}
+
+.start-menu__username {
+    color: #f8fafc;
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+}
+
+.start-menu__user-sub {
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+}
+
+.start-menu__status-badge {
+    font-size: 9px;
+    -unity-font-style: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+}
+
+.start-menu__status-badge--clean {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10b981;                 /* emerald */
+    border-width: 1px;
+    border-color: #10b981;
+}
+
+.start-menu__status-badge--dirty {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;                 /* red */
+    border-width: 1px;
+    border-color: #ef4444;
+}
+
+/* ── App Shortcuts List ── */
+.start-menu__items {
+    flex-direction: column;
+    padding: 8px 6px;
+}
+
+.start-menu__item {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin: 2px 0;
+    cursor: link;
+    transition-duration: 0.12s;
+    transition-property: background-color, border-color;
+}
+
+.start-menu__item:hover {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+.start-menu__item:active {
+    background-color: #243044;
+    border-color: #10b981;
+}
+
+.start-menu__item-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+.start-menu__item-details {
+    flex-direction: column;
+}
+
+.start-menu__item-title {
+    color: #f1f5f9;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.start-menu__item-desc {
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 1px;
+}
+
+/* ── Footer ── */
+.start-menu__footer {
+    background-color: #0f172a;
+    border-top-width: 1px;
+    border-top-color: #2d3f55;
+    padding: 8px 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.start-menu__exit-btn {
+    background-color: #1e293b;
+    color: #f87171;                 /* red-400 */
+    border-width: 1px;
+    border-color: #7f1d1d;          /* red-900 border */
+    border-radius: 5px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    padding: 6px 12px;
+    cursor: link;
+    transition-duration: 0.1s;
+    transition-property: background-color, border-color, color;
+}
+
+.start-menu__exit-btn:hover {
+    background-color: #ef4444;      /* red-500 */
+    color: #ffffff;
+    border-color: #ef4444;
+}
+
+.start-menu__exit-btn:active {
+    background-color: #b91c1c;      /* red-700 */
+    color: #ffffff;
+}
+
+
+/* =============================================================================
+   APP: FINANCES (Phase 3.7 — Financial Overview & Transaction Ledger)
+   All backgrounds are literal hex (LAW 2 compliant).
+   ============================================================================= */
+
+.app-finances-root {
+    flex-grow: 1;
+    flex-direction: column;
+    padding: 16px;
+    background-color: #0f172a;       /* slate-900 literal hex */
+}
+
+.app-finances-hero-card {
+    background-color: #1e293b;       /* slate-800 literal hex */
+    border-width: 1px;
+    border-color: #334155;           /* slate-700 literal hex */
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.app-finances-hero-label {
+    font-size: 11px;
+    color: #94a3b8;                  /* slate-400 */
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.app-finances-hero-symbol {
+    font-size: 28px;
+    color: #10b981;                  /* emerald-500 literal hex */
+    -unity-font-style: bold;
+    margin-right: 2px;
+}
+
+.app-finances-hero-val {
+    font-size: 28px;
+    color: #f8fafc;                  /* slate-50 literal hex */
+    -unity-font-style: bold;
+}
+
+.app-finances-balance-container {
+    flex-direction: row;
+    align-items: center;
+}
+
+.app-finances-ledger-section {
+    flex-grow: 1;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.app-finances-ledger-header {
+    flex-direction: row;
+    padding: 6px 12px;
+    background-color: #1e293b;       /* slate-800 literal hex */
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    border-bottom-width: 1px;
+    border-bottom-color: #334155;
+    font-size: 10px;
+    color: #94a3b8;
+    -unity-font-style: bold;
+}
+
+.app-finances-col-type {
+    width: 100px;
+}
+
+.app-finances-col-desc {
+    flex-grow: 1;
+}
+
+.app-finances-col-amount {
+    width: 90px;
+    -unity-text-align: middle-right;
+}
+
+.app-finances-scroll {
+    flex-grow: 1;
+    background-color: #0b1120;       /* dark navy literal hex */
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+    border-width: 1px;
+    border-color: #334155;
+}
+
+.app-finances-row {
+    flex-direction: row;
+    padding: 8px 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: #1e293b;
+    align-items: center;
+}
+
+.app-finances-row--income {
+    color: #34d399;                  /* emerald-400 literal hex */
+}
+
+.app-finances-row--expense {
+    color: #f87171;                  /* red-400 literal hex */
+}
+
+.app-finances-empty-state {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #0b1120;
+    border-width: 1px;
+    border-color: #334155;
+    border-radius: 4px;
+}
+
+.app-finances-empty-text {
+    color: #64748b;                  /* slate-500 literal hex */
+    font-size: 12px;
+    -unity-text-align: middle-center;
+}
+
+
+/* =============================================================================
+   APP: WORKSHOP (Phase 3.8 — Facility Telemetry & Cleanliness Monitor)
+   All backgrounds are literal hex (LAW 2 compliant).
+   ============================================================================= */
+
+.app-workshop-root {
+    flex-grow: 1;
+    flex-direction: column;
+    padding: 16px;
+    background-color: #0f172a;       /* slate-900 literal hex */
+}
+
+.app-workshop-hero-card {
+    background-color: #1e293b;       /* slate-800 literal hex */
+    border-width: 1px;
+    border-color: #334155;           /* slate-700 literal hex */
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+}
+
+.app-workshop-hero-label {
+    font-size: 11px;
+    color: #94a3b8;                  /* slate-400 */
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.app-workshop-score-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.app-workshop-score-val {
+    font-size: 22px;
+    color: #f8fafc;                  /* slate-50 */
+    -unity-font-style: bold;
+}
+
+.app-workshop-progress-track {
+    height: 18px;
+    background-color: #0b1120;       /* dark navy */
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: #334155;
+    overflow: hidden;
+    padding: 2px;
+    margin-bottom: 6px;
+}
+
+.app-workshop-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background-color: #10b981;       /* emerald-500 */
+    transition-duration: 0.2s;
+    transition-property: width, background-color;
+}
+
+.app-workshop-hero-sub {
+    font-size: 11px;
+    color: #64748b;                  /* slate-500 */
+}
+
+.app-workshop-grid {
+    flex-direction: row;
+    margin-top: 4px;
+}
+
+.app-workshop-card {
+    flex-grow: 1;
+    flex-shrink: 1;
+    background-color: #1e293b;       /* slate-800 */
+    border-width: 1px;
+    border-color: #334155;
+    border-radius: 6px;
+    padding: 12px;
+    margin-right: 8px;
+}
+
+.app-workshop-card:last-child {
+    margin-right: 0;
+}
+
+.app-workshop-card-title {
+    font-size: 10px;
+    color: #94a3b8;                  /* slate-400 */
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.app-workshop-card-val {
+    font-size: 12px;
+    color: #f8fafc;                  /* slate-50 */
+    -unity-font-style: bold;
+}
+
+
+/* =============================================================================
+   APP: SETTINGS (Phase 3.8 — System Configuration)
+   All backgrounds are literal hex (LAW 2 compliant).
+   ============================================================================= */
+
+.app-settings-root {
+    flex-grow: 1;
+    flex-direction: column;
+    padding: 16px;
+    background-color: #0f172a;       /* slate-900 literal hex */
+}
+
+.app-settings-scroll {
+    flex-grow: 1;
+}
+
+.app-settings-section {
+    margin-bottom: 12px;
+}
+
+.app-settings-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 4px 0;
+}
+
+.app-settings-label {
+    width: 130px;
+    font-size: 12px;
+    color: #cbd5e1;                  /* slate-300 */
+    -unity-font-style: bold;
+}
+
+.app-settings-slider {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.app-settings-val {
+    width: 48px;
+    font-size: 12px;
+    color: #7dd3fc;                  /* sky-300 */
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.app-settings-dropdown {
+    flex-grow: 1;
+    height: 28px;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    border-radius: 4px;
+}
+
+.app-settings-toggle {
+    margin-right: 8px;
+}
+
+.app-settings-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.app-settings-btn {
+    padding: 7px 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    -unity-font-style: bold;
+    cursor: link;
+}
+
+.app-settings-btn--primary {
+    background-color: #10b981;       /* emerald-500 */
+    color: #ffffff;
+    border-width: 0;
+}
+
+.app-settings-btn--primary:hover {
+    background-color: #059669;       /* emerald-600 */
+}
+
+.app-settings-btn--primary:active {
+    background-color: #047857;       /* emerald-700 */
+}
+
+.app-settings-btn--secondary {
+    background-color: #334155;       /* slate-700 */
+    color: #94a3b8;                  /* slate-400 */
+    border-width: 1px;
+    border-color: #475569;           /* slate-600 */
+}
+
+.app-settings-btn--secondary:hover {
+    background-color: #475569;       /* slate-600 */
+    color: #f8fafc;
+}
+
+
+/* =============================================================================
+   PHASE 3.9: SUPPLY SHOP MANAGEMENT GRID & ITEM CARDS
+   Visual Reference: Management Screen (example_management.jpeg.jpg)
+   LAW 2 COMPLIANCE: All structural colors are literal hex values.
+   ============================================================================= */
+
+/* ── Supply Shop Grid Container ── */
+.app-supplies-grid .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px;
+}
+
+/* ── Large Dark Container Card (Management Card) ── */
+.supply-item-card {
+    width: 260px;
+    min-height: 290px;
+    margin: 10px;
+    background-color: #11222d;       /* Dark charcoal/teal card background */
+    border-width: 1px;
+    border-color: #1e3a4b;           /* Subtle industrial border */
+    border-radius: 8px;
+    flex-direction: column;
+    overflow: hidden;
+    transition-duration: 0.15s;
+    transition-property: background-color, border-color;
+}
+
+.supply-item-card:hover {
+    background-color: #152b39;
+    border-color: #0284c7;           /* Sky-600 hover highlight */
+}
+
+.supply-item-card--active {
+    border-color: #ea580c;           /* Orange selection ring from reference */
+    border-width: 2px;
+}
+
+/* ── Colored Header Strip with Item Name ── */
+.supply-item-card__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #16364a;       /* Colored header banner */
+    border-bottom-width: 1px;
+    border-bottom-color: #1e4d68;    /* Header bottom accent */
+    padding: 10px 14px;
+}
+
+.supply-item-card__name {
+    font-size: 15px;
+    color: #f8fafc;                  /* Slate-50 bright title */
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+}
+
+.supply-item-card__stock {
+    font-size: 9px;
+    color: #4ade80;                  /* Emerald-400 */
+    background-color: #052e16;       /* Emerald-950 */
+    padding: 3px 7px;
+    border-radius: 4px;
+    -unity-font-style: bold;
+}
+
+/* ── Card Body & Specification Details ── */
+.supply-item-card__body {
+    flex-direction: column;
+    padding: 12px 14px 6px 14px;
+    flex-grow: 1;
+}
+
+.supply-item-card__desc {
+    font-size: 11px;
+    color: #94a3b8;                  /* Slate-400 */
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.supply-item-card__spec-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.supply-item-card__spec-tag {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.supply-item-card__spec-tag--cyan {
+    color: #38bdf8;                  /* Sky-400 */
+    background-color: #0c2638;
+}
+
+.supply-item-card__spec-tag--green {
+    color: #4ade80;                  /* Emerald-400 */
+    background-color: #064e3b;
+}
+
+/* ── Price Row Display ── */
+.supply-item-card__price-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0b1720;       /* Dark inset slot */
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+    border-width: 1px;
+    border-color: #1a3242;
+}
+
+.supply-item-card__price-prefix {
+    font-size: 10px;
+    color: #94a3b8;                  /* Slate-400 */
+    -unity-font-style: bold;
+}
+
+.supply-item-card__price {
+    font-size: 16px;
+    color: #38bdf8;                  /* Sky-400 prominent price */
+    -unity-font-style: bold;
+}
+
+/* ── Quantity Control Cluster ── */
+.supply-item-card__qty-control {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0b1720;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-width: 1px;
+    border-color: #1a3242;
+    overflow: hidden;
+}
+
+.supply-item-card__qty-btn {
+    width: 38px;
+    height: 32px;
+    background-color: #132530;
+    color: #cbd5e1;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    border-width: 0;
+    cursor: link;
+    transition-duration: 0.1s;
+    transition-property: background-color, color;
+}
+
+.supply-item-card__qty-btn:hover {
+    background-color: #16a34a;       /* Green-600 */
+    color: #ffffff;
+}
+
+.supply-item-card__qty-btn:active {
+    background-color: #15803d;
+}
+
+.supply-item-card__qty-label {
+    font-size: 14px;
+    color: #ffffff;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    min-width: 36px;
+}
+
+/* ── Large Bright Green Add to Cart Button ── */
+.supply-item-card__add-btn {
+    height: 40px;
+    margin-left: 14px;
+    margin-right: 14px;
+    margin-bottom: 14px;
+    background-color: #16a34a;       /* Vibrant green action button */
+    color: #ffffff;
+    font-size: 13px;
+    -unity-font-style: bold;
+    border-width: 1px;
+    border-color: #22c55e;           /* Green-500 border highlight */
+    border-radius: 6px;
+    cursor: link;
+    -unity-text-align: middle-center;
+    transition-duration: 0.1s;
+    transition-property: background-color, border-color;
+}
+
+.supply-item-card__add-btn:hover {
+    background-color: #15803d;       /* Green-700 hover */
+    border-color: #4ade80;           /* Green-400 */
+}
+
+.supply-item-card__add-btn:active {
+    background-color: #1e40af;       /* blue-800 */
+}
+
+
+
+
+/* =============================================================================
+   PHASE 3.9b — SUPPLIES 2-COLUMN POS LAYOUT & CART LEDGER PANEL
+   Visual Reference: POS / Management split-screen dashboard.
+   LAW 2 COMPLIANCE: All structural colors are literal hex values — no CSS var().
+
+   Color additions (Cart Layer):
+     #0b1720 = cart panel bg       (darkest inset — clear visual separation)
+     #162032 = cart header bg      (matches window header — consistent depth)
+     #1a2e42 = cart row bg         (slightly lighter than panel bg)
+     #1e3a52 = cart row hover      (hover lift)
+     #10b981 = emerald-500         (positive cost highlight / purchase button)
+     #059669 = emerald-600         (purchase hover)
+     #374151 = gray-700            (divider line)
+     #4ade80 = green-400           (qty badge bg on ledger row)
+   ============================================================================= */
+
+/* ── 2-Column Content Body ─────────────────────────────────────────────────── */
+
+/* Fills the space between the header/divider and the bottom of the window.
+   Left child (shop grid) grows; right child (cart panel) is fixed-width. */
+.app-supplies-content-body {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+}
+
+/* Ensure the shop grid scroll fills all available horizontal space */
+.app-supplies-content-body > .app-supplies-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+/* ── Cart Ledger Panel (right column) ──────────────────────────────────────── */
+
+.app-cart-panel {
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+    flex-direction: column;
+    background-color: #0b1720;       /* Darkest panel bg — literal hex, LAW 2 */
+    border-left-width: 1px;
+    border-left-color: #1e3a52;      /* Subtle column separator */
+    flex-shrink: 0;
+}
+
+/* ── Cart Panel Header ─────────────────────────────────────────────────────── */
+
+.app-cart-panel__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #162032;       /* Window-header tone — literal hex, LAW 2 */
+    border-bottom-width: 1px;
+    border-bottom-color: #1e3a52;
+    padding: 8px 12px;
+    flex-shrink: 0;
+}
+
+.app-cart-panel__title {
+    font-size: 10px;
+    color: #94a3b8;                  /* slate-400 — muted caps label */
+    -unity-font-style: bold;
+    letter-spacing: 1.5px;
+}
+
+.app-cart-panel__count {
+    font-size: 10px;
+    color: #64748b;                  /* slate-500 */
+    -unity-font-style: bold;
+}
+
+/* ── Cart Ledger ScrollView ────────────────────────────────────────────────── */
+
+.app-cart-ledger-scroll {
+    flex-grow: 1;
+    flex-shrink: 1;
+    background-color: #0b1720;       /* Matches panel bg — literal hex, LAW 2 */
+}
+
+/* ── Individual Cart Ledger Row ────────────────────────────────────────────── */
+/* Pre-generated in C# at PopulateItems(). Hidden via display:none when qty=0.
+   Zero-GC: only text labels are updated on Add to Cart, never rebuilt. */
+
+.cart-ledger-row {
+    flex-direction: row;
+    align-items: center;
+    background-color: #1a2e42;       /* Row bg — literal hex, LAW 2 */
+    border-bottom-width: 1px;
+    border-bottom-color: #0b1720;    /* Row separator — matches panel bg */
+    padding: 8px 10px;
+    transition-duration: 0.1s;
+    transition-property: background-color;
+}
+
+.cart-ledger-row:hover {
+    background-color: #1e3a52;       /* Row hover lift — literal hex */
+}
+
+/* Item name in the ledger row */
+.cart-ledger-row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 11px;
+    color: #cbd5e1;                  /* slate-300 */
+    -unity-font-style: bold;
+    overflow: hidden;
+}
+
+/* Quantity badge pill — e.g. "×3" */
+.cart-ledger-row__qty {
+    font-size: 10px;
+    color: #0f172a;                  /* slate-900 dark text on green badge */
+    -unity-font-style: bold;
+    background-color: #4ade80;       /* green-400 badge bg — literal hex, LAW 2 */
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+    margin-right: 6px;
+    flex-shrink: 0;
+    -unity-text-align: middle-center;
+    min-width: 22px;
+}
+
+/* Sub-cost for this line — e.g. "$45" */
+.cart-ledger-row__cost {
+    font-size: 12px;
+    color: #10b981;                  /* emerald-500 — cost highlight, literal hex, LAW 2 */
+    -unity-font-style: bold;
+    flex-shrink: 0;
+    -unity-text-align: middle-right;
+    min-width: 38px;
+}
+
+/* ── Cart Empty State ──────────────────────────────────────────────────────── */
+
+.app-cart-empty-state {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 12px;
+    flex-grow: 1;
+}
+
+.app-cart-empty__label {
+    font-size: 12px;
+    color: #475569;                  /* slate-600 */
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 4px;
+}
+
+.app-cart-empty__hint {
+    font-size: 10px;
+    color: #334155;                  /* slate-700 — very dim helper */
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+/* ── Cart Divider ──────────────────────────────────────────────────────────── */
+
+.app-cart-divider {
+    height: 1px;
+    background-color: #1e3a52;       /* Subtle separator above totals — literal hex */
+    flex-shrink: 0;
+}
+
+/* ── Totals Row ────────────────────────────────────────────────────────────── */
+
+.app-cart-totals-row {
+    flex-direction: row;
+    align-items: center;
+    background-color: #162032;       /* Darkest footer tone — literal hex, LAW 2 */
+    padding: 10px 12px;
+    flex-shrink: 0;
+}
+
+.app-cart-totals__label {
+    font-size: 10px;
+    color: #64748b;                  /* slate-500 */
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+}
+
+.app-cart-totals__currency {
+    font-size: 14px;
+    color: #10b981;                  /* emerald-500 — literal hex, LAW 2 */
+    -unity-font-style: bold;
+    margin-right: 1px;
+}
+
+.app-cart-totals__value {
+    font-size: 18px;
+    color: #10b981;                  /* emerald-500 — literal hex, LAW 2 */
+    -unity-font-style: bold;
+}
+
+/* ── Purchase Button (cart panel) ──────────────────────────────────────────── */
+
+/* Override app-btn-primary margins to fit flush inside the cart panel */
+.app-cart-purchase-btn {
+    margin-top: 0;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+/* =============================================================================
+   PHASE 3.9c — CART LEDGER INLINE STEPPERS
+   LAW 2 COMPLIANCE: All structural colors are literal hex values — no CSS var().
+
+   .cart-ledger-row__stepper     : flex row wrapper for [−] [×N] [+]
+   .cart-ledger-row__stepper-btn : compact 22×22 button; minimal footprint in row
+   ============================================================================= */
+
+/* Stepper cluster — sits between item name and sub-cost */
+.cart-ledger-row__stepper {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+/* Compact stepper button — 22×22, flat dark bg, emerald on hover */
+.cart-ledger-row__stepper-btn {
+    width: 22px;
+    height: 22px;
+    background-color: #334155;       /* slate-700 — literal hex, LAW 2 */
+    color: #f8fafc;                  /* slate-50 */
+    border-width: 0;
+    border-radius: 4px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0 2px;
+    cursor: link;
+    transition-duration: 0.1s;
+    transition-property: background-color, color;
+}
+
+.cart-ledger-row__stepper-btn:hover {
+    background-color: #10b981;       /* emerald-500 — literal hex */
+    color: #0f172a;                  /* slate-900 */
+}
+
+.cart-ledger-row__stepper-btn:active {
+    background-color: #059669;       /* emerald-600 */
+    color: #ffffff;
+}

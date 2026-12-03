@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    IronOS_Desktop.uxml — IronOS Desktop Metaphor Layout
+    Architecture: Passive View MVP (BaseView<TPresenter> drives lifecycle).
+    Structure:    DesktopArea (flex-1, row, wrap) | Taskbar (bottom, fixed 48px)
+    Stylesheet:   IronOS_Theme.uss (extends TerminalTheme.uss)
+    Visual Ref:   NoktaOS (Supermarket Simulator) desktop metaphor.
+
+    LAW 3 COMPLIANCE: xmlns:xsi DECLARED on root element — any xsi: attribute
+    usage is safe. Omitting this namespace while using xsi:noNamespaceSchemaLocation
+    causes Unity's strict XML parser to silently drop the entire visual tree.
+
+    NOTE: VisualElement names prefixed with "desktop-" or queried by name are
+    captured exactly once in DesktopView.BindUIElements() — NEVER per-frame.
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+    <!-- Link IronOS Desktop stylesheet -->
+    <Style src="../USS/IronOS_Theme.uss" />
+
+    <!--
+        DesktopRoot: full-screen container, column layout.
+        DesktopArea (flex-1) sits above the fixed-height Taskbar.
+        Literal background-color used to prevent CSS var() transparency bug (LAW 2).
+    -->
+    <ui:VisualElement name="DesktopRoot" class="desktop-root"
+                      style="position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+                             width: 100%; height: 100%;
+                             flex-direction: column;">
+
+        <!-- ================================================================
+             DESKTOP WATERMARK — subtle high-tech OS branding
+             ================================================================ -->
+        <ui:VisualElement name="DesktopWatermark" class="desktop-watermark" picking-mode="Ignore">
+            <ui:Label text="IRON-OS" class="desktop-watermark__logo" picking-mode="Ignore" />
+            <ui:Label text="INDUSTRIAL WORKSTATION // ONLINE" class="desktop-watermark__sub" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- ================================================================
+             DESKTOP AREA — host for app shortcuts and floating windows.
+             ================================================================ -->
+        <ui:VisualElement name="DesktopArea" class="desktop-area">
+
+            <!-- Orders Terminal Icon -->
+            <ui:VisualElement name="AppIcon_Terminal" class="desktop-icon">
+                <ui:VisualElement class="desktop-icon__glyph desktop-icon__glyph--terminal">
+                    <ui:Label text="&gt;_" class="desktop-icon__symbol" />
+                </ui:VisualElement>
+                <ui:Label name="AppIcon_Terminal_Label" text="Orders" class="desktop-icon__label" />
+                <ui:Label text="CONTRACTS" class="desktop-icon__sub" />
+            </ui:VisualElement>
+
+            <!-- Shop / Supplies Icon -->
+            <ui:VisualElement name="AppIcon_Shop" class="desktop-icon">
+                <ui:VisualElement class="desktop-icon__glyph desktop-icon__glyph--shop">
+                    <ui:Label text="MKT" class="desktop-icon__symbol" />
+                </ui:VisualElement>
+                <ui:Label name="AppIcon_Shop_Label" text="Supply Shop" class="desktop-icon__label" />
+                <ui:Label text="MARKET" class="desktop-icon__sub" />
+            </ui:VisualElement>
+
+            <!-- Upgrades / Workshop Icon -->
+            <ui:VisualElement name="AppIcon_Workshop" class="desktop-icon">
+                <ui:VisualElement class="desktop-icon__glyph desktop-icon__glyph--workshop">
+                    <ui:Label text="WRK" class="desktop-icon__symbol" />
+                </ui:VisualElement>
+                <ui:Label name="AppIcon_Workshop_Label" text="Workshop" class="desktop-icon__label" />
+                <ui:Label text="MACHINERY" class="desktop-icon__sub" />
+            </ui:VisualElement>
+
+            <!-- Finances / Ledger Icon -->
+            <ui:VisualElement name="AppIcon_Finances" class="desktop-icon">
+                <ui:VisualElement class="desktop-icon__glyph desktop-icon__glyph--finances">
+                    <ui:Label text="$$$" class="desktop-icon__symbol" />
+                </ui:VisualElement>
+                <ui:Label name="AppIcon_Finances_Label" text="Finances" class="desktop-icon__label" />
+                <ui:Label text="TREASURY" class="desktop-icon__sub" />
+            </ui:VisualElement>
+
+            <!-- Settings Icon -->
+            <ui:VisualElement name="AppIcon_Settings" class="desktop-icon">
+                <ui:VisualElement class="desktop-icon__glyph desktop-icon__glyph--settings">
+                    <ui:Label text="CFG" class="desktop-icon__symbol" />
+                </ui:VisualElement>
+                <ui:Label name="AppIcon_Settings_Label" text="Settings" class="desktop-icon__label" />
+                <ui:Label text="SYSTEM" class="desktop-icon__sub" />
+            </ui:VisualElement>
+
+            <!-- Bank / Corporate Credit Icon -->
+            <ui:VisualElement name="AppIcon_Bank" class="desktop-icon">
+                <ui:VisualElement class="desktop-icon__glyph desktop-icon__glyph--bank">
+                    <ui:Label text="BNK" class="desktop-icon__symbol" />
+                </ui:VisualElement>
+                <ui:Label name="AppIcon_Bank_Label" text="BANK.app" class="desktop-icon__label" />
+                <ui:Label text="CREDIT" class="desktop-icon__sub" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+        <!-- END DesktopArea -->
+
+
+        <!-- ================================================================
+             START MENU OVERLAY: slides/pops up above Taskbar on Start click.
+             Default: display: none (toggled via start-menu open class)
+             Literal background-color used to prevent CSS var() transparency bug (LAW 2).
+             ================================================================ -->
+        <ui:VisualElement name="StartMenuOverlay" class="start-menu start-menu--hidden">
+            <!-- User Profile Header -->
+            <ui:VisualElement class="start-menu__header">
+                <ui:VisualElement class="start-menu__avatar" />
+                <ui:VisualElement class="start-menu__user-info flex-1">
+                    <ui:Label text="OPERATOR" class="start-menu__username" />
+                    <ui:Label text="TERMINAL 01 // SHIFT ACTIVE" class="start-menu__user-sub" />
+                </ui:VisualElement>
+                <ui:Label name="StartMenuCleanStatus" text="WORKSHOP: CLEAN"
+                          class="start-menu__status-badge start-menu__status-badge--clean" />
+            </ui:VisualElement>
+
+            <!-- App Shortcuts List -->
+            <ui:VisualElement class="start-menu__items">
+                <ui:VisualElement name="StartMenuItem_Terminal" class="start-menu__item">
+                    <ui:VisualElement class="start-menu__item-icon desktop-icon__glyph--terminal" />
+                    <ui:VisualElement class="start-menu__item-details flex-1">
+                        <ui:Label text="Orders &amp; Delivery" class="start-menu__item-title" />
+                        <ui:Label text="Review incoming client production contracts" class="start-menu__item-desc" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="StartMenuItem_Shop" class="start-menu__item">
+                    <ui:VisualElement class="start-menu__item-icon desktop-icon__glyph--shop" />
+                    <ui:VisualElement class="start-menu__item-details flex-1">
+                        <ui:Label text="Supply Market" class="start-menu__item-title" />
+                        <ui:Label text="Order raw materials and assembly components" class="start-menu__item-desc" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="StartMenuItem_Workshop" class="start-menu__item">
+                    <ui:VisualElement class="start-menu__item-icon desktop-icon__glyph--workshop" />
+                    <ui:VisualElement class="start-menu__item-details flex-1">
+                        <ui:Label text="Workshop Machinery" class="start-menu__item-title" />
+                        <ui:Label text="Monitor automated conveyors and press tools" class="start-menu__item-desc" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="StartMenuItem_Finances" class="start-menu__item">
+                    <ui:VisualElement class="start-menu__item-icon desktop-icon__glyph--finances" />
+                    <ui:VisualElement class="start-menu__item-details flex-1">
+                        <ui:Label text="Company Ledger" class="start-menu__item-title" />
+                        <ui:Label text="Track income, operating expenses, and margins" class="start-menu__item-desc" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="StartMenuItem_Settings" class="start-menu__item">
+                    <ui:VisualElement class="start-menu__item-icon desktop-icon__glyph--settings" />
+                    <ui:VisualElement class="start-menu__item-details flex-1">
+                        <ui:Label text="System Configuration" class="start-menu__item-title" />
+                        <ui:Label text="Terminal resolution, keybinds, and audio" class="start-menu__item-desc" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="StartMenuItem_Bank" class="start-menu__item">
+                    <ui:VisualElement class="start-menu__item-icon desktop-icon__glyph--bank" />
+                    <ui:VisualElement class="start-menu__item-details flex-1">
+                        <ui:Label text="Corporate Bank" class="start-menu__item-title" />
+                        <ui:Label text="Corporate credit lines, working capital, and debt amortization" class="start-menu__item-desc" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Footer / Power -->
+            <ui:VisualElement class="start-menu__footer">
+                <ui:Button name="StartMenuExitBtn" text="⏻ Exit Terminal (Log Off)"
+                           class="start-menu__exit-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+
+
+        <!-- ================================================================
+             TASKBAR — fixed 48px strip anchored to the bottom.
+             Contains: [Start Button] [spacer] [Clock Label]
+             Literal background-color: #1e293b (slate-800) — LAW 2 compliant.
+             ================================================================ -->
+        <ui:VisualElement name="Taskbar" class="taskbar">
+
+            <!-- Start Button — left-anchored -->
+            <ui:Button name="TaskbarStartButton" text="⚙ IronOS"
+                       class="taskbar__start-btn" />
+
+            <!-- Running app slots placeholder (injected by presenter) -->
+            <ui:VisualElement name="TaskbarAppSlots" class="taskbar__app-slots flex-1" />
+
+            <!-- Task Notification Label: amber/yellow text, hidden by default (Phase 3.6e) -->
+            <ui:Label name="TaskNotificationLabel" text="Task: Clean the workshop to receive delivery."
+                      class="taskbar__task-notification taskbar__task-notification--hidden" />
+
+            <!-- Taskbar Treasury Balance (Phase 3.7) -->
+            <ui:VisualElement name="TaskbarBalanceContainer" class="taskbar__balance-container">
+                <ui:Label text="$" class="taskbar__balance-symbol" />
+                <ui:Label name="TaskbarBalanceHigh" text="0" class="taskbar__balance-val" />
+                <ui:Label name="TaskbarBalanceComma" text="," class="taskbar__balance-val" style="display: none;" />
+                <ui:Label name="TaskbarBalanceLow" text="000" class="taskbar__balance-val" style="display: none;" />
+            </ui:VisualElement>
+
+            <!-- Digital Clock — right-anchored.
+                 Text is written by DesktopPresenter via ZeroAllocStringCache
+                 on the 20 Hz tick — ZERO managed heap allocations per update. -->
+            <ui:Label name="TaskbarClock" text="00:00:00"
+                      class="taskbar__clock" />
+
+        </ui:VisualElement>
+        <!-- END Taskbar -->
+
+    </ui:VisualElement>
+    <!-- END DesktopRoot -->
+
+</ui:UXML>

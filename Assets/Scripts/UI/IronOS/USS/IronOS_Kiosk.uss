@@ -1,0 +1,3900 @@
+/* =============================================================================
+   IronOS_Kiosk.uss — Desktop Workspace Stylesheet (Minimalist Windows 10 Flat OS)
+   Project: Iron Legacy: Industrial Rise (Phase 3.9)
+   Architecture: Zero-GC, High Contrast, Windows 10 Fluent / Metro Flat
+   LAW 2 Compliance: 100% literal hex values for all critical structural elements.
+
+   NOTE ON GRADIENTS: Unity 6 UI Toolkit USS does NOT support CSS linear-gradient()
+   in background-image. Only url() Texture2D/Sprite references are valid.
+   Gradient effects must be achieved via pre-authored gradient texture assets.
+   background-image: linear-gradient(...) will render a full-screen warning
+   triangle (broken-image fallback) and must never be used in USS.
+   ============================================================================= */
+
+/* ── Design Token Architecture (Minimalist Windows 10 Flat OS Palette) ───── */
+:root {
+    /* Workspace Canvas: Soft Ash Gray (#E5E7EB) */
+    --iron-bg-canvas: #E5E7EB;
+
+    /* Elevated Card Surface: Matte Paper Off-White */
+    --iron-bg-surface: #F8F9FA;
+
+    /* Container Headers: Clean Win10 Dark Header / Soft Light Gray Card Header */
+    --iron-bg-header: #2B2B2B;
+    --iron-bg-subnav: #F3F4F6;
+    --iron-bg-card-header: #EEF0F2;
+
+    /* Structural Perimeter Borders: Neutral Win10 Border */
+    --iron-border-subtle: #D1D5DB;
+    --iron-border-depth: #9CA3AF;
+
+    /* Primary Typography: Dark Charcoal */
+    --iron-text-primary: #1F2937;
+
+    /* Secondary Labels & Metadata: Slate Gray */
+    --iron-text-secondary: #6B7280;
+
+    /* Primary Interactive CTA: Windows 10 Accent Blue (#0078D7) */
+    --iron-accent-primary: #0078D7;
+    --iron-accent-hover: #106EBE;
+    --iron-accent-active: #005A9E;
+
+    /* Financial Accent: Win10 Excel Green (#107C41) */
+    --iron-accent-financial: #107C41;
+
+    /* Destructive / Close: Flat Red (#E81123) */
+    --iron-accent-danger: #E81123;
+}
+
+/* ── Root Container: Layer 0 — Windows 10 Dark Slate-Blue Canvas ───────── */
+.iron-kiosk-root {
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #0F2C4C;
+}
+
+/* ── Desktop Workspace Canvas (Layer 0, Stretches to Top Edge) ───────────── */
+.iron-desktop-workspace {
+    flex-grow: 1;
+    flex-direction: row;
+    background-color: #0F2C4C;
+    background-image: none;
+    -unity-background-scale-mode: stretch-to-fill;
+    overflow: hidden;
+}
+
+/* ── Desktop Icon Grid (Left Dock Navigation Rail) ────────────────────────── */
+.iron-desktop-icon-grid {
+    width: 120px;
+    flex-shrink: 0;
+    flex-direction: column;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 10px;
+    padding-right: 10px;
+    align-items: center;
+}
+
+/* ── Desktop Navigation Icons ────────────────────────────────────────────── */
+.iron-desktop-icon {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border-width: 0;
+    margin-bottom: 20px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+    cursor: link;
+
+    /* Hardware-accelerated transform only */
+    transition-property: scale;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+}
+
+/* Icon Box: Layer 1 Flat Surface, 1px Win10 Perimeter Frame */
+.iron-desktop-icon__box {
+    width: 60px;
+    height: 60px;
+    background-color: #1F1F1F;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #333333;
+    align-items: center;
+    justify-content: center;
+
+    /* Windows 10 Flat color transitions */
+    transition-property: background-color, border-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+/* Icon Hover Affordance: Windows 10 Blue Border & Soft Highlight */
+.iron-desktop-icon:hover .iron-desktop-icon__box {
+    border-color: #0078D7;
+    background-color: #2B2B2B;
+    scale: 1 1;
+}
+
+/* Icon Active / Click Feedback */
+.iron-desktop-icon:active .iron-desktop-icon__box {
+    background-color: #0078D7;
+    border-color: #005A9E;
+    scale: 1 1;
+}
+
+/* Active Navigation Selection (Persisted by IronOSKioskPresenter) */
+.iron-nav-button--active .iron-desktop-icon__box {
+    border-color: #0078D7;
+    background-color: #0078D7;
+}
+
+/* ── App Icon PNG Images (32-bit crisp brand logos) ──────────────────────── */
+.iron-desktop-icon__img {
+    width: 32px;
+    height: 32px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.iron-desktop-icon:hover .iron-desktop-icon__img {
+    scale: 1 1;
+}
+
+.iron-desktop-icon:active .iron-desktop-icon__img {
+    scale: 1 1;
+}
+
+/* Supplies Brand Icon */
+.iron-app-icon--supplies {
+    background-image: url('project://database/Assets/Scripts/UI/IronOS/Icons/Icon_Supplies.png');
+}
+
+/* Management Brand Icon */
+.iron-app-icon--management {
+    background-image: url('project://database/Assets/Scripts/UI/IronOS/Icons/Icon_Management.png');
+}
+
+/* Bank Brand Icon */
+.iron-app-icon--bank {
+    background-image: url('project://database/Assets/Scripts/UI/IronOS/Icons/Icon_Bank.png');
+}
+
+/* Icon Glyph (Backward-compatible fallback) */
+.iron-desktop-icon__glyph {
+    font-size: 26px;
+    -unity-text-align: middle-center;
+    color: #E1E6EB;
+}
+
+/* Icon Label: Layer 4 Crisp Off-White, Bold Weight */
+.iron-desktop-icon__label {
+    margin-top: 6px;
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #F8FAFC;
+    -unity-text-align: middle-center;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* ── Main Content Area: Stage 3.9e Full Desktop Workspace Viewport ───────── */
+.iron-kiosk-main-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ── Bottom Taskbar Shell (44px Symmetrical Industrial Rail) ─────────────── */
+/* #0A1118 Abyssal Steel: 18 lightness units above pitch-black, preventing     */
+/* pupil over-dilation (mydriasis) and astigmatic halation on glyph edges.     */
+/* Integrates seamlessly with the #0F161E gradient BR anchor and ocean field.  */
+.iron-taskbar {
+    height: 44px;
+    flex-shrink: 0;
+    background-color: #1F1F1F;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-top-width: 1px;
+    border-top-color: #333333;
+}
+
+.iron-taskbar__left {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+.iron-taskbar__right {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+}
+
+/* ── Taskbar Standalone Logo Button (32x32 Container, Optically Centered) ── */
+.iron-taskbar-logo-btn {
+    width: 32px;
+    height: 32px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background-color: transparent;
+    border-width: 0;
+    align-items: center;
+    justify-content: center;
+    cursor: link;
+
+    /* Flat hover feedback */
+    border-radius: 2px;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-taskbar-logo-btn:hover {
+    background-color: #2B2B2B;
+}
+
+.iron-taskbar-logo-btn:active {
+    background-color: #333333;
+}
+
+.iron-taskbar-logo-btn__image {
+    width: 28px;
+    height: 28px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background-image: url('../Icons/IronOS_Logo.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.iron-taskbar-logo-btn:hover .iron-taskbar-logo-btn__image {
+    scale: 1 1;
+}
+
+.iron-taskbar-logo-btn:active .iron-taskbar-logo-btn__image {
+    scale: 1 1;
+}
+
+
+/* ── Taskbar System Tray (Windows 10 Minimalist Telemetry & Audio) ───────── */
+.iron-taskbar-tray-icons {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 10px;
+    height: 100%;
+}
+
+.iron-taskbar-tray__item {
+    width: 24px;
+    height: 24px;
+    margin-left: 3px;
+    margin-right: 3px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    cursor: link;
+    opacity: 0.85;
+    transition-property: background-color, opacity;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-taskbar-tray__item:hover {
+    opacity: 1.0;
+    scale: 1 1;
+    background-color: #2B2B2B;
+    border-radius: 2px;
+}
+
+.iron-taskbar-tray__item:active {
+    scale: 1 1;
+    background-color: #333333;
+    transition-duration: 50ms;
+}
+
+.iron-taskbar-tray__network-img {
+    width: 16px;
+    height: 16px;
+    background-image: url('../Icons/IronOS_Network.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.iron-taskbar-tray__audio-img {
+    width: 16px;
+    height: 16px;
+    background-image: url('../Icons/IronOS_Audio.png');
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.iron-taskbar__clock {
+    font-size: 10px;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    color: #FFFFFF;
+    -unity-text-align: middle-right;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+    white-space: normal;
+}
+
+/* =============================================================================
+   Stage 3.9e Foundation: Market & Shop Grid Card Tokens
+   Provides pre-calibrated layer elevation & interactive components for sub-views
+   ============================================================================= */
+
+/* Layer 1 Elevated Card Surface (Light Tycoon Crisp White) */
+.iron-card {
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #CBD5E1;
+    border-bottom-width: 2px;
+    border-bottom-color: #94A3B8;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Layer 2 Structural Card Header */
+.iron-card__header {
+    height: 36px;
+    background-color: #F8FAFC;
+    border-bottom-width: 1px;
+    border-bottom-color: #E2E8F0;
+    padding-left: 12px;
+    padding-right: 12px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.iron-card__title {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: #0F172A;
+    letter-spacing: 0.5px;
+}
+
+.iron-card__body {
+    padding: 12px;
+    flex-direction: column;
+    background-color: #FFFFFF;
+}
+
+/* Typography Hierarchy Tokens (Light Tycoon Dark Slate) */
+.iron-text--primary {
+    color: #0F172A;
+    -unity-font-style: bold;
+}
+
+.iron-text--secondary {
+    color: #1E293B;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.iron-text--value {
+    color: #0F172A;
+    font-size: 16px;
+    -unity-font-style: bold;
+}
+
+.iron-text--unit {
+    color: #1E293B;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+/* Layer 6a Primary Interactive Action CTA (Vibrant Mint Green) */
+.iron-btn--primary {
+    height: 32px;
+    background-color: #0078D7;
+    border-width: 1px;
+    border-color: #005A9E;
+    border-radius: 2px;
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    padding-left: 14px;
+    padding-right: 14px;
+    align-items: center;
+    justify-content: center;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-in-out;
+}
+
+.iron-btn--primary:hover {
+    background-color: #106EBE;
+    scale: 1 1;
+    color: #FFFFFF;
+}
+
+.iron-btn--primary:active {
+    background-color: #005A9E;
+    scale: 1 1;
+    color: #FFFFFF;
+}
+
+/* Layer 6b Status Nominal Indicator Tag */
+.iron-tag--nominal {
+    background-color: #107C41;
+    color: #FFFFFF;
+    font-size: 10px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================================
+   STAGE 3.9e: SUB-VIEW CONTAINERS & KIOSK SCROLLBARS
+   ========================================================================= */
+
+/* Sub-view roots are transparent so the root gradient bleeds through naturally. */
+/* If a sub-view requires an opaque background, override per-view. */
+.iron-kiosk-view-root {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    /* Transparent: allows .iron-kiosk-root gradient to render through sub-views */
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.iron-kiosk-view-header {
+    height: 48px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-bottom-width: 1px;
+    border-bottom-color: #1F2730;
+    background-color: #1E2732;
+}
+
+.iron-kiosk-scroll {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.iron-card__body {
+    padding: 14px;
+    flex-direction: column;
+}
+
+.iron-card__progress-track {
+    height: 6px;
+    background-color: #161D26;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+/* =========================================================================
+   PHASE 3.9e: INDUSTRIAL APPLICATION WINDOW & MARKET SUB-VIEW
+   Standards: APCA Contrast, ANSI/ISA-101.01 Grayscale-first, Zero-GC
+   LAW 2: All structural colours are literal hex values. No CSS var().
+   ========================================================================= */
+
+/* ── Full-Screen Industrial Application Window Shell ─────────────────────── */
+/* ── Full-Screen Industrial Application Window Shell ─────────────────────── */
+.iron-window {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #0078D7;
+    border-radius: 0px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Window Header Bar (38px, Clean Win10 Dark Title Bar #2B2B2B) */
+.iron-window__header {
+    height: 38px;
+    background-color: #2B2B2B;
+    border-bottom-width: 1px;
+    border-bottom-color: #1F1F1F;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.iron-window__title-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.iron-window__icon-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: #0078D7;
+    margin-right: 8px;
+}
+
+.iron-window__title {
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+.iron-window__controls {
+    flex-direction: row;
+    align-items: center;
+}
+
+.iron-window__telemetry {
+    color: #CCCCCC;
+    font-size: 10px;
+    margin-right: 16px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.iron-window__close-btn {
+    width: 28px;
+    height: 24px;
+    background-color: #E81123;
+    border-width: 0;
+    border-radius: 0px;
+    color: #FFFFFF;
+    font-size: 13px;
+    -unity-font-style: normal;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.iron-window__close-btn:hover {
+    background-color: #F1707A;
+    color: #FFFFFF;
+}
+
+/* =========================================================================
+   SIMULATION STORE MARKET WINDOW & SPLIT TWO-COLUMN CARDS
+   ========================================================================= */
+
+.sim-window {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #0078D7;
+    border-radius: 0px;
+    flex-direction: column;
+}
+
+.flex-1 {
+    flex-grow: 1;
+}
+
+.sim-window__header,
+.iron-window-header {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    background-color: #2B2B2B;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 14px;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-bottom-width: 1px;
+    border-bottom-color: #1F1F1F;
+    flex-shrink: 0;
+}
+
+.sim-window__title-group {
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+}
+
+.sim-window__status-dot {
+    display: none;
+}
+
+.sim-window__logo-icon {
+    font-size: 16px;
+    margin-right: 10px;
+    color: #0078D7;
+}
+
+.sim-window__title,
+.iron-window-header__title {
+    color: #FFFFFF;
+    font-size: 16px;
+    -unity-font-style: normal;
+    letter-spacing: 1px;
+    -unity-text-align: middle-left;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-window__header-right,
+.iron-window-header__controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+/* ── Minimalist Windows 10 Flat Red Close Button ────────────────────────── */
+.sim-window__close-btn,
+.iron-window-header__close-btn,
+#WindowCloseBtn {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    background-color: #E81123;
+    border-radius: 0px;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 14px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.sim-window__close-btn:hover,
+.iron-window-header__close-btn:hover,
+#WindowCloseBtn:hover {
+    background-color: #F1707A;
+    scale: 1 1;
+}
+
+.sim-window__close-btn:active,
+.iron-window-header__close-btn:active,
+#WindowCloseBtn:active {
+    background-color: #C50F1F;
+    scale: 1 1;
+}
+
+.sim-window__close-icon {
+    color: #FFFFFF;
+    font-size: 14px;
+    -unity-font-style: normal;
+    -unity-text-align: middle-center;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.sim-window__close-btn:hover .sim-window__close-icon,
+.iron-window-header__close-btn:hover .sim-window__close-icon,
+#WindowCloseBtn:hover .sim-window__close-icon {
+    color: #FFFFFF;
+}
+
+.sim-window__close-btn:active .sim-window__close-icon,
+.iron-window-header__close-btn:active .sim-window__close-icon,
+#WindowCloseBtn:active .sim-window__close-icon {
+    color: #FFFFFF;
+}
+
+.sim-window__sub-bar,
+.sim-subnav {
+    height: 42px;
+    background-color: #F3F4F6;
+    padding-left: 16px;
+    padding-right: 16px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-width: 1px;
+    border-bottom-color: #D1D5DB;
+}
+
+.sim-window__tabs {
+    flex-direction: row;
+}
+
+.sim-tab {
+    height: 28px;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: #E5E7EB;
+    color: #374151;
+    font-size: 11px;
+    -unity-font-style: normal;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    margin-right: 8px;
+    align-items: center;
+    justify-content: center;
+    transition-property: background-color, color, border-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.sim-tab:hover {
+    background-color: #D1D5DB;
+    color: #111827;
+    border-color: #D1D5DB;
+}
+
+.sim-tab--active {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    border-width: 1px;
+    border-color: #005A9E;
+    border-radius: 2px;
+    -unity-font-style: bold;
+}
+
+.sim-tab--active:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+    border-color: #005A9E;
+}
+
+.sim-window__filters {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Interactive Dropdown Button for Filter Functionality */
+.sim-filter-btn {
+    height: 28px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    cursor: link;
+    transition-property: background-color, border-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.sim-filter-btn:hover {
+    background-color: #D1D5DB;
+    border-color: #9CA3AF;
+    scale: 1 1;
+}
+
+.sim-filter-btn:hover .sim-filter-btn__label {
+    color: #111827;
+}
+
+.sim-filter-btn:hover .sim-filter-btn__arrow {
+    color: #111827;
+}
+
+.sim-filter-btn:active {
+    background-color: #CCCCCC;
+    border-color: #0078D7;
+    scale: 1 1;
+}
+
+.sim-filter-btn__label {
+    color: #374151;
+    font-size: 11px;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.sim-filter-btn__arrow {
+    color: #374151;
+    font-size: 9px;
+    margin-left: 6px;
+    margin-top: 1px;
+    padding: 0;
+}
+
+.sim-filter-dropdown {
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: normal;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Sub-Bar Digital Readout Inset Box (Treasury Balance) ────────────────── */
+.sim-balance-readout {
+    height: 28px;
+    flex-direction: row;
+    align-items: center;
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-left: 10px;
+    padding-right: 12px;
+    margin-left: 12px;
+}
+
+.sim-balance-readout__tag {
+    color: #4B5563;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 0.8px;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-balance-readout__divider {
+    width: 1px;
+    height: 14px;
+    background-color: #D1D5DB;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+.sim-balance-readout__value-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.sim-window__sub-bar .sim-balance-readout__symbol,
+.sim-window__sub-bar .sim-balance-symbol,
+.sim-balance-readout .sim-balance-readout__symbol,
+.sim-balance-readout .sim-balance-symbol,
+.sim-balance-readout__value-group .sim-balance-symbol,
+.sim-balance-readout__value-group .sim-balance-readout__symbol,
+Label.sim-balance-readout__symbol,
+Label.sim-balance-symbol,
+.sim-balance-readout__symbol {
+    color: #107C41;
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin-right: 2px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.sim-balance-amount {
+    color: #107C41;
+    font-size: 12px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Fallback legacy compatibility classes */
+.sim-balance-container {
+    flex-direction: row;
+    align-items: center;
+}
+
+.sim-balance-prefix {
+    color: #4B5563;
+}
+
+.sim-balance-symbol {
+    color: #107C41;
+}
+
+.sim-balance-label,
+.iron-balance-value {
+    color: #107C41;
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin-left: 16px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+/* ── Workspace & Main Catalog Viewport ─────────────────────────────────── */
+.sim-market-workspace {
+    flex-grow: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex-direction: row;
+    overflow: hidden;
+    background-color: #E5E7EB;
+}
+
+.sim-market-catalog {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #E5E7EB;
+}
+
+.sim-window__body {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: #E5E7EB;
+}
+
+/* ── Floating Bottom-Right Cart Pill ───────────────────────────────────── */
+.sim-floating-cart-pill,
+#FloatingCartBtn {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    height: 38px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #0078D7;
+    color: #1F2937;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transition-property: background-color, border-color;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-in-out;
+}
+
+.sim-floating-cart-pill:hover,
+#FloatingCartBtn:hover {
+    background-color: #E5F1FB;
+    border-color: #005A9E;
+    scale: 1 1;
+}
+
+.sim-floating-cart-pill:active,
+#FloatingCartBtn:active {
+    scale: 1 1;
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+}
+
+.sim-floating-cart__prefix {
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin-right: 4px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.sim-floating-cart__total {
+    color: #107C41;
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-right: 8px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.sim-floating-cart__icon {
+    font-size: 15px;
+    margin-right: 6px;
+    color: #0078D7;
+}
+
+.sim-floating-cart__badge {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    font-size: 11px;
+    -unity-font-style: bold;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    border-radius: 2px;
+    margin: 0;
+}
+
+/* ── Slide-Over Cart Drawer (340px) ────────────────────────────────────── */
+.sim-cart-drawer {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 340px;
+    background-color: #F8F9FA;
+    border-left-width: 1px;
+    border-left-color: #D1D5DB;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+}
+
+.sim-cart-drawer__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: #E5E7EB;
+    margin-bottom: 12px;
+}
+
+.sim-cart-drawer__title-group {
+    flex-direction: row;
+    align-items: center;
+}
+
+.sim-cart-drawer__title {
+    color: #1F2937;
+    font-size: 14px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-cart-drawer__subtitle {
+    color: #6B7280;
+    font-size: 11px;
+    margin-left: 6px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.sim-cart-drawer__close {
+    width: 28px;
+    height: 28px;
+    background-color: transparent;
+    border-width: 0;
+    color: #6B7280;
+    font-size: 14px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    cursor: link;
+    transition-property: color;
+    transition-duration: 120ms;
+}
+
+.sim-cart-drawer__close:hover {
+    color: #E81123;
+}
+
+.sim-cart-drawer__list {
+    flex-grow: 1;
+    margin-bottom: 12px;
+}
+
+.sim-cart-empty-notice {
+    color: #6B7280;
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-top: 60px;
+    letter-spacing: 1px;
+}
+
+/* ── Cart Drawer Item Row & Stepper ─────────────────────────────────────── */
+.sim-cart-item-row {
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    padding: 10px;
+    margin-bottom: 8px;
+    flex-direction: row;
+    align-items: center;
+    border-width: 1px;
+    border-color: #E5E7EB;
+}
+
+.sim-cart-item__icon-box {
+    width: 40px;
+    height: 40px;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.sim-cart-item__icon-text {
+    color: #6B7280;
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-cart-item__details {
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sim-cart-item-row__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.sim-cart-item-row__name {
+    color: #1F2937;
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sim-cart-item-row__subtotal {
+    color: #107C41;
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    margin-left: 6px;
+}
+
+.sim-cart-item-row__controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sim-cart-item-row__unit-price {
+    color: #6B7280;
+    font-size: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-cart-stepper {
+    flex-direction: row;
+    align-items: center;
+}
+
+.sim-cart-stepper__btn {
+    width: 24px;
+    height: 22px;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    color: #1F2937;
+    font-size: 13px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    cursor: link;
+    transition-property: background-color, border-color, color;
+    transition-duration: 100ms;
+}
+
+.sim-cart-stepper__btn:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+    scale: 1 1;
+}
+
+.sim-cart-stepper__btn:active {
+    scale: 1 1;
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+}
+
+.sim-cart-stepper__qty {
+    width: 36px;
+    height: 22px;
+    min-width: 36px;
+    max-width: 36px;
+    min-height: 22px;
+    max-height: 22px;
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.sim-cart-stepper__qty > .unity-base-text-field__input,
+.sim-cart-stepper__qty > .unity-text-field__input {
+    width: 36px;
+    height: 22px;
+    min-width: 36px;
+    max-width: 36px;
+    min-height: 22px;
+    max-height: 22px;
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    border-radius: 2px;
+    -unity-text-align: middle-center;
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    transition-property: border-color;
+    transition-duration: 100ms;
+}
+
+.sim-cart-stepper__qty:hover > .unity-base-text-field__input,
+.sim-cart-stepper__qty:hover > .unity-text-field__input {
+    border-color: #0078D7;
+}
+
+.sim-cart-stepper__qty:focus > .unity-base-text-field__input,
+.sim-cart-stepper__qty:focus > .unity-text-field__input {
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #0078D7;
+    border-radius: 2px;
+    color: #1F2937;
+}
+
+.sim-cart-stepper__qty .unity-base-text-field__text-element {
+    -unity-text-align: middle-center;
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Cart Drawer Footer ─────────────────────────────────────────────────── */
+.sim-cart-drawer__footer {
+    border-top-width: 1px;
+    border-top-color: #E5E7EB;
+    background-color: #F8F9FA;
+    padding-top: 12px;
+}
+
+.sim-cart-drawer__total-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.sim-cart-drawer__total-label {
+    color: #374151;
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-cart-drawer__total-value {
+    color: #107C41;
+    font-size: 16px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-cart-drawer__buy-btn,
+#BuyOrderBtn {
+    width: 100%;
+    height: 38px;
+    background-color: #0078D7;
+    color: #FFFFFF;
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    border-width: 1px;
+    border-color: #005A9E;
+    border-radius: 2px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    transition-property: background-color;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-in-out;
+}
+
+.sim-cart-drawer__buy-btn:hover,
+#BuyOrderBtn:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+    scale: 1 1;
+}
+
+.sim-cart-drawer__buy-btn:active,
+#BuyOrderBtn:active {
+    scale: 1 1;
+    background-color: #005A9E;
+    color: #FFFFFF;
+}
+
+.sim-market-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 20px;
+    width: 100%;
+}
+
+.sim-market-grid > TemplateContainer {
+    width: 410px;
+    min-width: 410px;
+    min-height: 265px;
+    height: auto;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+/* ── Split Product Card Layout (Minimalist Windows 10 Flat OS) ─────────── */
+.sim-card {
+    width: 410px;
+    min-width: 410px;
+    min-height: 265px;
+    height: auto;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 16px;
+    padding-bottom: 18px;
+    transition-property: border-color, background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.sim-market-grid > TemplateContainer > .sim-card {
+    width: 100%;
+    min-width: 410px;
+    min-height: 265px;
+    height: auto;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.sim-card:hover,
+.sim-market-grid > TemplateContainer:hover > .sim-card {
+    background-color: #FFFFFF;
+    border-color: #0078D7;
+    scale: 1 1;
+}
+
+.sim-card:active,
+.sim-market-grid > TemplateContainer:active > .sim-card {
+    border-color: #005A9E;
+    scale: 1 1;
+}
+
+.sim-card__header {
+    height: 48px;
+    min-height: 48px;
+    margin-top: -16px;
+    margin-left: -16px;
+    margin-right: -16px;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-left-width: 3px;
+    border-left-color: #0078D7;
+    border-bottom-width: 1px;
+    border-bottom-color: #E5E7EB;
+    justify-content: center;
+    background-color: #EEF0F2;
+}
+
+.sim-card__title {
+    color: #1F2937;
+    font-size: 15px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-card__subtitle {
+    color: #6B7280;
+    font-size: 11.5px;
+    -unity-font-style: normal;
+    margin-top: 1px;
+    padding: 0;
+}
+
+.sim-card__body {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-grow: 1;
+    background-color: #F8F9FA;
+    padding: 0;
+}
+
+.sim-card__col-left,
+.sim-card__left-col {
+    width: 46%;
+    border-right-width: 1px;
+    border-right-color: #E5E7EB;
+    padding-right: 14px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.sim-card__image-placeholder,
+.sim-card__image-box {
+    width: 110px;
+    height: 110px;
+    min-width: 110px;
+    min-height: 110px;
+    max-width: 110px;
+    max-height: 110px;
+    align-self: center;
+    background-color: #EEF0F2;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #4B5563;
+    -unity-font-style: bold;
+}
+
+.sim-card__image-placeholder Label,
+.sim-card__image-box Label,
+.sim-card__image-placeholder .sim-card__image-text,
+.sim-card__image-box .sim-card__image-text,
+.sim-card .sim-card__image-box Label,
+.sim-card .sim-card__image-placeholder Label,
+.sim-card__image-text {
+    color: #4B5563;
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.sim-card__meta-group {
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.sim-card__meta-text,
+.sim-card__spec {
+    color: #374151;
+    font-size: 12px;
+    -unity-font-style: normal;
+    margin-top: 0;
+    margin-bottom: 3px;
+    padding: 0;
+}
+
+.sim-card__meta-tag {
+    color: #6B7280;
+    font-size: 12px;
+    -unity-font-style: normal;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.sim-card__col-right,
+.sim-card__right-col {
+    width: 50%;
+    padding-left: 14px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+.sim-card__config-group {
+    height: 95px;
+    min-height: 95px;
+    max-height: 95px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.sim-card__amount-label {
+    color: #374151;
+    font-size: 12px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    margin-bottom: 4px;
+    padding: 0;
+}
+
+.sim-card__stepper {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Stepper Controls: Minimal Flat Win10 Gray Buttons */
+.sim-card__stepper-btn,
+.sim-card__qty-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    color: #1F2937;
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    border-radius: 2px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    transition-property: background-color, border-color, color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+}
+
+.sim-card__stepper-btn:hover,
+.sim-card__qty-btn:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+    scale: 1 1;
+}
+
+.sim-card__stepper-btn:active,
+.sim-card__qty-btn:active {
+    scale: 1 1;
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+}
+
+.sim-card__stepper-val {
+    width: 48px;
+    height: 34px;
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 34px;
+    max-height: 34px;
+    margin-left: 6px;
+    margin-right: 6px;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.sim-card__stepper-val > .unity-base-text-field__input,
+.sim-card__stepper-val > .unity-text-field__input {
+    width: 48px;
+    height: 34px;
+    min-width: 48px;
+    max-width: 48px;
+    min-height: 34px;
+    max-height: 34px;
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    border-radius: 2px;
+    -unity-text-align: middle-center;
+    color: #1F2937;
+    font-size: 15px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    transition-property: border-color;
+    transition-duration: 100ms;
+}
+
+.sim-card__stepper-val:hover > .unity-base-text-field__input,
+.sim-card__stepper-val:hover > .unity-text-field__input {
+    border-color: #0078D7;
+}
+
+.sim-card__stepper-val:focus > .unity-base-text-field__input,
+.sim-card__stepper-val:focus > .unity-text-field__input {
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #0078D7;
+    border-radius: 2px;
+    color: #1F2937;
+}
+
+.sim-card__stepper-val .unity-base-text-field__text-element {
+    -unity-text-align: middle-center;
+    color: #1F2937;
+    font-size: 15px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-card__action-group {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    margin-top: auto;
+}
+
+.sim-card__total-group {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.sim-card__total-label {
+    color: #374151;
+    font-size: 11px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+.sim-card__total-val {
+    color: #107C41;
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Primary CTA Button: Windows 10 Accent Blue */
+.sim-card__buy-btn {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    background-color: #0078D7;
+    color: #FFFFFF;
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #005A9E;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    transition-property: background-color;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-in-out;
+}
+
+.sim-card__buy-btn:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+    scale: 1 1;
+}
+
+.sim-card__buy-btn:active {
+    scale: 1 1;
+    background-color: #005A9E;
+    color: #FFFFFF;
+}
+
+/* ── Specific Named ID Anchors for 100% Deterministic Styling ───────────── */
+#ItemName {
+    color: #1F2937;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+#ItemSubtitle {
+    color: #6B7280;
+    font-size: 11.5px;
+}
+
+#UnitPriceLabel {
+    color: #374151;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+#CardQtyLabel {
+    color: #374151;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+#CardQtyInput {
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    color: #1F2937;
+    border-radius: 2px;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+#CardQtyInput > .unity-base-text-field__input,
+#CardQtyInput > .unity-text-field__input {
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    color: #1F2937;
+    border-radius: 2px;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+#LineTotalLabel {
+    color: #107C41;
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+#BtnMinus,
+#BtnPlus {
+    background-color: #E5E7EB;
+    color: #1F2937;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    border-radius: 2px;
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+#BtnMinus:hover,
+#BtnPlus:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+}
+
+#BtnMinus:active,
+#BtnPlus:active {
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+}
+
+#AddToCartBtn {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    border-width: 1px;
+    border-color: #005A9E;
+    border-radius: 2px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+#AddToCartBtn:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+}
+
+#AddToCartBtn:active {
+    background-color: #005A9E;
+    color: #FFFFFF;
+}
+
+#CardItemName {
+    color: #1F2937;
+    -unity-font-style: bold;
+}
+
+#CardItemPrice {
+    color: #107C41;
+    -unity-font-style: bold;
+}
+
+#CardItemSpecs {
+    color: #374151;
+}
+
+#CardItemQuantity {
+    color: #1F2937;
+    -unity-font-style: bold;
+}
+
+#CardBtnDecrement,
+#CardBtnIncrement {
+    background-color: #E5E7EB;
+    color: #1F2937;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    border-radius: 2px;
+    -unity-font-style: bold;
+}
+
+#CardBtnDecrement:hover,
+#CardBtnIncrement:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+}
+
+#CardBtnDecrement:active,
+#CardBtnIncrement:active {
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+}
+
+#CardBtnBuy {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    border-width: 1px;
+    border-color: #005A9E;
+    border-radius: 2px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+#CardBtnBuy:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+}
+
+#CardBtnBuy:active {
+    background-color: #005A9E;
+    color: #FFFFFF;
+}
+
+/* ── Card Scoped Typography Rules ───────────────────────────────────────── */
+.sim-card Label,
+.sim-card TextElement,
+.iron-card Label,
+.iron-card TextElement {
+    color: #1F2937;
+}
+
+.sim-card__header Label,
+.sim-card__header .sim-card__title,
+.sim-card .sim-card__title {
+    color: #1F2937;
+}
+
+.sim-card__header .sim-card__subtitle,
+.sim-card .sim-card__subtitle {
+    color: #6B7280;
+}
+
+.sim-card__image-box .sim-card__image-text,
+.sim-card__image-placeholder .sim-card__image-text,
+.sim-card__image-box Label,
+.sim-card__image-placeholder Label,
+.sim-card .sim-card__image-box Label,
+.sim-card .sim-card__image-placeholder Label {
+    color: #4B5563;
+    -unity-font-style: bold;
+}
+
+.sim-card .sim-card__col-left Label,
+.sim-card .sim-card__meta-text,
+.sim-card .sim-card__spec {
+    color: #374151;
+}
+
+.sim-card .sim-card__col-left .sim-card__image-box Label,
+.sim-card .sim-card__col-left .sim-card__image-placeholder Label,
+.sim-card .sim-card__col-left .sim-card__image-text {
+    color: #4B5563;
+    -unity-font-style: bold;
+}
+
+.sim-card .sim-card__meta-tag,
+.sim-card .sim-card__amount-label,
+.sim-card .sim-card__total-label {
+    color: #374151;
+}
+
+.sim-card .sim-card__total-val {
+    color: #107C41;
+}
+
+.sim-card .sim-card__stepper-btn,
+.sim-card .sim-card__qty-btn {
+    color: #1F2937;
+}
+
+.sim-card .sim-card__buy-btn,
+#AddToCartBtn,
+.sim-cart-drawer .sim-cart-drawer__buy-btn,
+#BuyOrderBtn {
+    color: #FFFFFF;
+}
+
+/* ── Cohesive Sub-Nav, Header, Pill, and Drawer Restorations ────────────── */
+.sim-window__header Label,
+.iron-window-header Label,
+.sim-window__title,
+.iron-window-header__title {
+    color: #FFFFFF;
+}
+
+.sim-window__close-icon {
+    color: #FFFFFF;
+}
+
+.sim-floating-cart-pill Label,
+.sim-floating-cart__prefix {
+    color: #1F2937;
+}
+
+.sim-floating-cart__total {
+    color: #107C41;
+}
+
+.sim-floating-cart__badge {
+    background-color: #0078D7;
+    color: #FFFFFF;
+}
+
+.sim-cart-drawer {
+    background-color: #F8F9FA;
+}
+
+.sim-cart-drawer__header Label,
+.sim-cart-drawer__title {
+    color: #1F2937;
+}
+
+.sim-cart-drawer__subtitle,
+.sim-cart-drawer__close,
+.sim-cart-empty-notice,
+.sim-cart-drawer__total-label {
+    color: #6B7280;
+}
+
+.sim-cart-item-row Label,
+.sim-cart-item-row__name {
+    color: #1F2937;
+}
+
+.sim-cart-item-row__unit-price {
+    color: #6B7280;
+}
+
+.sim-cart-item-row__subtotal {
+    color: #107C41;
+}
+
+.sim-cart-drawer__total-value {
+    color: #107C41;
+}
+
+.sim-cart-stepper__btn {
+    color: #1F2937;
+}
+
+.sim-cart-stepper__qty {
+    color: #1F2937;
+}
+
+/* Explicit Sub-Nav Restorations: Gunmetal & Win10 Blue & Calm Green */
+.sim-window__sub-bar Label,
+.sim-window__sub-bar Button,
+.sim-subnav Label,
+.sim-subnav Button,
+.sim-tab {
+    color: #374151;
+}
+
+.sim-tab:hover {
+    color: #111827;
+}
+
+.sim-tab--active {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    border-color: #005A9E;
+}
+
+.sim-filter-btn__label {
+    color: #374151;
+}
+
+.sim-filter-btn__arrow {
+    color: #374151;
+}
+
+.sim-balance-readout__tag,
+.sim-balance-prefix {
+    color: #4B5563;
+}
+
+.sim-window__sub-bar .sim-balance-readout__symbol,
+.sim-window__sub-bar .sim-balance-symbol,
+.sim-balance-readout .sim-balance-readout__symbol,
+.sim-balance-readout .sim-balance-symbol,
+.sim-balance-readout__value-group .sim-balance-symbol,
+.sim-balance-readout__value-group .sim-balance-readout__symbol,
+Label.sim-balance-readout__symbol,
+Label.sim-balance-symbol,
+.sim-balance-readout__symbol,
+.sim-balance-symbol {
+    color: #107C41;
+}
+
+.sim-balance-amount,
+.sim-balance-label,
+.iron-balance-value {
+    color: #107C41;
+}
+
+/* =========================================================================
+   MANAGEMENT.app — Window Shell and Sidebar
+   ========================================================================= */
+
+.management-body {
+    flex-direction: row;
+    flex-grow: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+.management-sidebar {
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
+    background-color: #F3F4F6;
+    border-right-width: 1px;
+    border-right-color: #D1D5DB;
+    flex-direction: column;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 12px;
+    padding-right: 12px;
+    flex-shrink: 0;
+}
+
+.management-sidebar__label {
+    color: #6B7280;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-left: 8px;
+}
+
+.management-nav-btn {
+    height: 38px;
+    min-height: 38px;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-left-width: 3px;
+    border-left-color: #D1D5DB;
+    border-radius: 2px;
+    color: #374151;
+    font-size: 12px;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-bottom: 6px;
+    flex-direction: row;
+    align-items: center;
+    -unity-text-align: middle-left;
+    transition-property: background-color, color, border-left-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.management-nav-btn:hover {
+    background-color: #D1D5DB;
+    color: #111827;
+}
+
+.management-nav-btn--active {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    border-color: #005A9E;
+    border-left-width: 3px;
+    border-left-color: #005A9E;
+    -unity-font-style: bold;
+}
+
+.management-sidebar-footer {
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 12px;
+    border-top-width: 1px;
+    border-top-color: #D1D5DB;
+}
+
+.management-sidebar-footer__version {
+    color: #6B7280;
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.management-sidebar-footer__status {
+    color: #107C41;
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.management-content-area {
+    flex-grow: 1;
+    background-color: #E5E7EB;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* =========================================================================
+   MANAGEMENT.app — Phase 4.2 Facility Overview Dashboard (2x2 Grid)
+   ========================================================================= */
+
+.management-scroll {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.management-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+/* Modular Tycoon Cards (Minimalist Windows 10 Flat OS) */
+.management-card {
+    width: 49%;
+    min-width: 380px;
+    background-color: #F8F9FA;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    margin-bottom: 20px;
+    padding: 20px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.management-card Label {
+    color: #1F2937;
+}
+
+.management-card__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: #E5E7EB;
+    margin-bottom: 14px;
+}
+
+.management-card__title {
+    color: #1F2937;
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+.management-card__badge {
+    font-size: 9px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-radius: 2px;
+    color: #FFFFFF;
+}
+
+.management-card__badge--green {
+    background-color: #107C41;
+}
+
+.management-card__badge--red {
+    background-color: #E81123;
+}
+
+.management-card__badge--amber {
+    background-color: #F59E0B;
+}
+
+.management-card__badge--blue {
+    background-color: #0078D7;
+}
+
+.management-card__body {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.management-status-heading {
+    color: #1F2937;
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-bottom: 10px;
+}
+
+.management-section-label {
+    color: #6B7280;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+}
+
+/* Progress Track & Fills */
+.management-progress-track {
+    height: 10px;
+    min-height: 10px;
+    max-height: 10px;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 6px;
+    width: 100%;
+}
+
+.management-progress-fill {
+    height: 100%;
+    background-color: #107C41;
+    border-radius: 2px;
+}
+
+.management-progress-fill--amber {
+    background-color: #F59E0B;
+}
+
+.management-progress-fill--blue {
+    background-color: #0078D7;
+}
+
+.management-progress-label {
+    color: #6B7280;
+    font-size: 11px;
+    -unity-font-style: normal;
+    margin-bottom: 14px;
+}
+
+/* Milestone Checklist in Card A */
+.management-checklist {
+    flex-direction: column;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.management-checklist-item {
+    color: #374151;
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.management-checklist-item--complete {
+    color: #107C41;
+}
+
+/* Telemetry Rows in Card B */
+.management-telemetry-rows {
+    flex-direction: column;
+    margin-bottom: 14px;
+}
+
+.management-telemetry-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+}
+
+.management-row__name {
+    color: #1F2937;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+.management-status-tag {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-radius: 2px;
+}
+
+.management-status-tag--green {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border-width: 1px;
+    border-color: #86EFAC;
+}
+
+.management-status-tag--red {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border-width: 1px;
+    border-color: #FCA5A5;
+}
+
+.management-status-tag--amber {
+    background-color: #FEF3C7;
+    color: #B45309;
+    border-width: 1px;
+    border-color: #FCD34D;
+}
+
+/* Operation Mode Pill Switcher in Card C */
+.management-pill-container {
+    flex-direction: row;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 4px;
+    margin-bottom: 12px;
+}
+
+.management-pill-btn {
+    flex-grow: 1;
+    height: 32px;
+    background-color: #00000000;
+    border-width: 0;
+    border-radius: 2px;
+    color: #6B7280;
+    font-size: 11px;
+    -unity-font-style: bold;
+    align-items: center;
+    justify-content: center;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color;
+    transition-duration: 100ms;
+}
+
+.management-pill-btn:hover {
+    background-color: #E5E7EB;
+    color: #1F2937;
+}
+
+.management-pill-btn--active {
+    background-color: #FFFFFF;
+    color: #1F2937;
+    border-width: 1px;
+    border-color: #D1D5DB;
+}
+
+.management-cost-readout {
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: bold;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 8px 12px;
+    -unity-text-align: middle-center;
+    margin-bottom: 4px;
+}
+
+/* Action Buttons & Primary CTAs */
+.management-card-action-btn {
+    height: 36px;
+    min-height: 36px;
+    background-color: #E5E7EB;
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color, border-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.management-card-action-btn:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+}
+
+.management-card-action-btn:active {
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+}
+
+.management-cta-btn {
+    height: 40px;
+    min-height: 40px;
+    background-color: #0078D7;
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #005A9E;
+    margin-top: 10px;
+    justify-content: center;
+    align-items: center;
+    -unity-text-align: middle-center;
+    letter-spacing: 0.5px;
+    transition-property: background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.management-cta-btn:hover {
+    background-color: #106EBE;
+    scale: 1 1;
+}
+
+.management-cta-btn:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}
+
+.management-cta-btn:disabled {
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    opacity: 0.8;
+}
+
+/* =============================================================================
+   Phase 4.3 — Device Manager (Micro-Management & Overclocking Console)
+   LAW 2 Compliance: 100% literal hex values. Zero CSS var().
+   ============================================================================= */
+
+/* ── Device Manager Two-Column Master-Detail Layout ──────────────────────── */
+.device-manager-container {
+    flex-direction: row;
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ── Left Column: Machine Directory Panel ────────────────────────────────── */
+.device-list-panel {
+    width: 380px;
+    min-width: 380px;
+    max-width: 380px;
+    flex-shrink: 0;
+    margin-right: 16px;
+    flex-direction: column;
+}
+
+/* Filter Bar */
+.device-filter-bar {
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    flex-direction: row;
+    background-color: #F3F4F6;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 2px;
+    margin-bottom: 12px;
+}
+
+.device-filter-btn {
+    flex-grow: 1;
+    height: 26px;
+    background-color: #00000000;
+    border-width: 0;
+    border-radius: 2px;
+    color: #374151;
+    font-size: 11px;
+    -unity-font-style: normal;
+    align-items: center;
+    justify-content: center;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color;
+    transition-duration: 100ms;
+}
+
+.device-filter-btn:hover {
+    background-color: #D1D5DB;
+    color: #111827;
+}
+
+.device-filter-btn--active {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    -unity-font-style: bold;
+}
+
+/* Machine Directory ScrollView */
+.device-scroll-view {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+/* Machine Row Surface & States */
+.device-row {
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: link;
+    transition-property: background-color, border-color;
+    transition-duration: 120ms;
+}
+
+.device-row:hover {
+    background-color: #FFFFFF;
+    border-color: #0078D7;
+}
+
+.device-row--selected {
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #0078D7;
+    border-left-width: 4px;
+    border-left-color: #0078D7;
+}
+
+/* Machine Row Header & Meta */
+.device-row__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.device-row__name {
+    color: #1F2937;
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+
+.device-row__sub-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top-width: 1px;
+    border-top-color: #E5E7EB;
+}
+
+.device-row__meta {
+    color: #6B7280;
+    font-size: 11px;
+    -unity-font-style: normal;
+}
+
+/* Status Badges */
+.device-status-badge {
+    font-size: 10px;
+    -unity-font-style: bold;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-radius: 2px;
+    -unity-text-align: middle-center;
+}
+
+.device-status-badge--running {
+    background-color: #DCFCE7;
+    color: #107C41;
+    border-width: 1px;
+    border-color: #86EFAC;
+}
+
+.device-status-badge--blocked {
+    background-color: #FEE2E2;
+    color: #E81123;
+    border-width: 1px;
+    border-color: #FCA5A5;
+}
+
+.device-status-badge--idle {
+    background-color: #FEF3C7;
+    color: #F59E0B;
+    border-width: 1px;
+    border-color: #FCD34D;
+}
+
+.device-status-badge--offline {
+    background-color: #E5E7EB;
+    color: #6B7280;
+    border-width: 1px;
+    border-color: #D1D5DB;
+}
+
+/* ── Right Column: Inspector & Overclocking Console ──────────────────────── */
+.device-inspector-panel {
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.device-inspector-card {
+    background-color: #F8F9FA;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 20px;
+    flex-grow: 1;
+    flex-direction: column;
+}
+
+.device-inspector__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom-width: 1px;
+    border-bottom-color: #E5E7EB;
+    margin-bottom: 16px;
+}
+
+.device-inspector__title-group {
+    flex-direction: column;
+}
+
+.device-inspector__title {
+    color: #1F2937;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 2px;
+}
+
+.device-inspector__serial {
+    color: #6B7280;
+    font-size: 11px;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+}
+
+/* Telemetry Metrics Grid */
+.device-stats-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.device-stat-box {
+    width: 48%;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 10px 14px;
+    margin-right: 2%;
+    margin-bottom: 10px;
+}
+
+.device-stat-label {
+    color: #6B7280;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.device-stat-val {
+    color: #1F2937;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+/* Frequency & Overclocking Section */
+.device-overclock-section {
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.device-section-title {
+    color: #1F2937;
+    font-size: 12px;
+    -unity-font-style: bold;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+}
+
+.device-speed-readout {
+    color: #0078D7;
+    font-size: 13px;
+    -unity-font-style: bold;
+    margin-top: 8px;
+}
+
+.device-power-readout {
+    color: #374151;
+    font-size: 12px;
+    -unity-font-style: bold;
+    margin-top: 4px;
+}
+
+/* ── UI Toolkit Slider Control Styling (100% Literal Hex) ─────────────────── */
+.device-overclock-section .unity-slider {
+    height: 28px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.device-overclock-section .unity-slider__input {
+    height: 28px;
+}
+
+.device-overclock-section .unity-slider__tracker {
+    background-color: #D1D5DB;
+    height: 4px;
+    border-radius: 2px;
+    border-width: 0;
+}
+
+.device-overclock-section .unity-slider__fill {
+    background-color: #0078D7;
+    height: 4px;
+    border-radius: 2px;
+    border-width: 0;
+}
+
+.device-overclock-section .unity-slider__dragger {
+    background-color: #0078D7;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: #FFFFFF;
+    top: 6px;
+    transition-property: background-color;
+    transition-duration: 100ms;
+}
+
+.device-overclock-section .unity-slider__dragger:hover {
+    background-color: #106EBE;
+}
+
+.device-overclock-section .unity-slider__dragger:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}
+
+/* ── Action Cluster (Bottom Flex Row) ────────────────────────────────────── */
+.device-action-cluster {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top-width: 1px;
+    border-top-color: #E5E7EB;
+}
+
+.device-btn-danger {
+    height: 38px;
+    min-height: 38px;
+    background-color: #E81123;
+    color: #FFFFFF;
+    font-size: 11px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    border-width: 0;
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-right: 10px;
+    justify-content: center;
+    align-items: center;
+    -unity-text-align: middle-center;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.device-btn-danger:hover {
+    background-color: #F1707A;
+}
+
+.device-btn-danger:active {
+    background-color: #C50F1F;
+    scale: 1 1;
+}
+
+.device-btn-secondary {
+    height: 38px;
+    min-height: 38px;
+    background-color: #E5E7EB;
+    color: #1F2937;
+    font-size: 11px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-right: 10px;
+    justify-content: center;
+    align-items: center;
+    -unity-text-align: middle-center;
+    transition-property: background-color, border-color, color;
+    transition-duration: 120ms;
+}
+
+.device-btn-secondary:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+}
+
+.device-btn-secondary:active {
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+    scale: 1 1;
+}
+
+
+/* =============================================================================
+ * Phase 4.4 — License Grid & Horizontal Tab Bar
+ * 3-Column Store-Simulator License Card Grid for MANAGEMENT.app
+ * LAW 2: 100% literal hex colors, zero CSS variables
+ * ============================================================================= */
+
+/* ── Horizontal Tab Bar ────────────────────────────────────────────────────── */
+
+.management-tab-bar {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    max-height: 38px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: #F3F4F6;
+    border-bottom-width: 1px;
+    border-bottom-color: #D1D5DB;
+    flex-shrink: 0;
+}
+
+.management-tab-group {
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+}
+
+.management-tab-btn {
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-left: 0;
+    margin-right: 6px;
+    background-color: #E5E7EB;
+    color: #374151;
+    font-size: 11px;
+    -unity-font-style: normal;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color, border-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.management-tab-btn:hover {
+    background-color: #D1D5DB;
+    color: #111827;
+    border-color: #D1D5DB;
+    scale: 1 1;
+}
+
+.management-tab-btn:active {
+    background-color: #CCCCCC;
+    scale: 1 1;
+}
+
+.management-tab-btn--active {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    border-color: #005A9E;
+    -unity-font-style: bold;
+}
+
+.management-tab-btn--active:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+    border-color: #005A9E;
+}
+
+.management-tab-btn--active:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}
+
+/* ── Management Tab Bar Balance Readout ────────────────────────────────────── */
+
+.management-tab-bar .sim-balance-readout {
+    height: 28px;
+    min-height: 28px;
+    max-height: 28px;
+    flex-direction: row;
+    align-items: center;
+    background-color: #FFFFFF;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-left: 10px;
+    padding-right: 12px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.management-tab-bar .sim-balance-readout Label {
+    color: #4B5563;
+}
+
+.management-tab-bar .sim-balance-readout__tag {
+    color: #4B5563;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 0.8px;
+    margin: 0;
+    padding: 0;
+}
+
+.management-tab-bar .sim-balance-readout__divider {
+    width: 1px;
+    height: 14px;
+    background-color: #D1D5DB;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+.management-tab-bar .sim-balance-readout__symbol {
+    color: #107C41;
+    font-size: 12px;
+    -unity-font-style: bold;
+}
+
+/* ── License Grid Container & Viewport ─────────────────────────────────────── */
+
+.management-license-grid-container {
+    flex-grow: 1;
+    background-color: #E5E7EB;
+}
+
+.management-grid-viewport {
+    flex-grow: 1;
+}
+
+.management-grid-viewport > .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.management-card-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.management-grid--hidden {
+    display: none;
+}
+
+/* ── License Card (31.5% width for 3-column layout) ───────────────────────── */
+
+.management-license-card {
+    width: 31.5%;
+    margin-left: 0.58%;
+    margin-right: 0.58%;
+    margin-bottom: 16px;
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    flex-direction: column;
+    transition-property: border-color, background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+}
+
+.management-license-card:hover {
+    background-color: #FFFFFF;
+    border-color: #0078D7;
+    scale: 1 1;
+}
+
+/* ── Card Title & Subtitle ─────────────────────────────────────────────────── */
+
+.management-license-card__title {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: #1F2937;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.management-license-card__subtitle {
+    font-size: 11.5px;
+    color: #6B7280;
+    margin-bottom: 6px;
+    white-space: normal;
+}
+
+/* ── Recessed Inner Spec Box ───────────────────────────────────────────────── */
+
+.management-license-card__inner-box {
+    background-color: #EEF0F2;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    min-height: 100px;
+}
+
+.management-license-card__item-text {
+    font-size: 12.5px;
+    color: #1F2937;
+    margin-bottom: 3px;
+    padding-left: 4px;
+    white-space: normal;
+}
+
+/* ── Card Footer (Split Level/Price) ───────────────────────────────────────── */
+
+.management-license-card__footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+/* ── Level Badge (Green Teal Pill) ─────────────────────────────────────────── */
+
+.management-license-card__level-badge {
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    color: #107C41;
+    font-size: 12px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    flex-grow: 1;
+    margin-right: 8px;
+    -unity-text-align: middle-center;
+}
+
+/* ── Purchase CTA Button ──────────────────────────────────────────────────── */
+
+.management-license-card__buy-btn {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #005A9E;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 14px;
+    padding-right: 14px;
+    -unity-text-align: middle-center;
+    transition-property: background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+    min-width: 120px;
+}
+
+.management-license-card__buy-btn:hover {
+    background-color: #106EBE;
+    scale: 1 1;
+}
+
+.management-license-card__buy-btn:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}
+
+/* ── Unlocked, Purchased, and Owned States ─────────────────────────────────── */
+
+.management-license-card__buy-btn--unlocked,
+.management-license-card__buy-btn--purchased {
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 14px;
+    padding-right: 14px;
+    border-radius: 2px;
+    picking-mode: ignore;
+}
+
+.management-license-card__buy-btn--unlocked:hover,
+.management-license-card__buy-btn--purchased:hover {
+    background-color: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    scale: 1 1;
+}
+
+.management-license-card__buy-btn--unlocked:active,
+.management-license-card__buy-btn--purchased:active {
+    background-color: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    scale: 1 1;
+}
+
+.management-license-card__buy-btn--owned {
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 14px;
+    padding-right: 14px;
+    border-radius: 2px;
+    cursor: arrow;
+}
+
+.management-license-card__buy-btn--owned:hover {
+    background-color: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    scale: 1 1;
+}
+
+.management-license-card__buy-btn--owned:active {
+    background-color: #E5E7EB;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    scale: 1 1;
+}
+
+/* =============================================================================
+   Phase 4.7 — BANK.app Corporate Credit & Debt Management Stylesheet
+   Architecture: Zero CSS variables (LAW 2 literal hex).
+   ============================================================================= */
+
+/* ── Sub-Navigation Tab Strip ──────────────────────────────────────────────── */
+.bank-tab-bar {
+    height: 38px;
+    background-color: #F3F4F6;
+    border-bottom-width: 1px;
+    border-bottom-color: #D1D5DB;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.bank-tab-group {
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+}
+
+.bank-tab-btn {
+    font-size: 11px;
+    -unity-font-style: normal;
+    color: #374151;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 14px;
+    padding-right: 14px;
+    height: 28px;
+    margin-right: 8px;
+    cursor: link;
+    border-radius: 2px;
+    align-items: center;
+    justify-content: center;
+    -unity-text-align: middle-center;
+    transition-property: color, background-color, border-color;
+    transition-duration: 120ms;
+}
+
+.bank-tab-btn:hover {
+    color: #111827;
+    background-color: #D1D5DB;
+    border-color: #D1D5DB;
+}
+
+.bank-tab-btn--active {
+    color: #FFFFFF;
+    border-width: 1px;
+    border-color: #005A9E;
+    background-color: #0078D7;
+    -unity-font-style: bold;
+}
+
+.bank-tab-btn--active:hover {
+    background-color: #106EBE;
+    color: #FFFFFF;
+    border-color: #005A9E;
+}
+
+/* ── Content Viewport ──────────────────────────────────────────────────────── */
+.sim-window--bank {
+    background-color: #E5E7EB;
+}
+
+.bank-header-subtitle {
+    font-size: 11px;
+    color: #6B7280;
+    margin-left: 12px;
+    -unity-font-style: normal;
+    letter-spacing: 0.5px;
+    -unity-text-align: middle-left;
+}
+
+.bank-content-viewport {
+    flex-grow: 1;
+    background-color: #E5E7EB;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* ── 3-Column Loan Grid ────────────────────────────────────────────────────── */
+.bank-card-grid {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.bank-card {
+    width: 31.5%;
+    min-height: 440px;
+    max-height: 490px;
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    padding-left: 18px;
+    padding-right: 18px;
+    flex-direction: column;
+    justify-content: space-between;
+    transition-property: border-color, background-color;
+    transition-duration: 150ms;
+}
+
+.bank-card:hover {
+    background-color: #FFFFFF;
+    border-color: #0078D7;
+}
+
+.bank-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 4px;
+}
+
+.bank-card__tier-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.bank-card__tier-pill {
+    background-color: #0078D7;
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 2px;
+    margin-right: 10px;
+    -unity-text-align: middle-center;
+}
+
+.bank-card__tier-name {
+    color: #0078D7;
+    font-size: 13px;
+    -unity-font-style: bold;
+    letter-spacing: 0.5px;
+    -unity-text-align: middle-left;
+}
+
+.bank-card__tier-tag {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #0078D7;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+    -unity-text-align: middle-left;
+}
+
+.bank-card__title {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: #1F2937;
+    -unity-text-align: middle-left;
+    letter-spacing: 0.5px;
+}
+
+.bank-card__hero-box {
+    background-color: #EEF0F2;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+    padding-right: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.bank-card__amount {
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: #107C41;
+    -unity-text-align: middle-center;
+    letter-spacing: 1px;
+}
+
+.bank-card__meta-box {
+    background-color: #EEF0F2;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-bottom: 14px;
+}
+
+.bank-card__meta-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bank-card__meta-label {
+    font-size: 11.5px;
+    -unity-font-style: bold;
+    color: #6B7280;
+    letter-spacing: 0.4px;
+}
+
+.bank-card__meta-val {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: #1F2937;
+}
+
+.bank-card__meta-val--muted {
+    color: #6B7280;
+}
+
+.bank-card__meta-val--term {
+    color: #0078D7;
+}
+
+.bank-card__meta-val--subtle {
+    color: #6B7280;
+}
+
+.bank-loan-btn {
+    height: 42px;
+    background-color: #0078D7;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #005A9E;
+    color: #FFFFFF;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.bank-loan-btn:hover {
+    background-color: #106EBE;
+    scale: 1 1;
+}
+
+.bank-loan-btn:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}
+
+.bank-loan-btn--taken,
+.bank-loan-btn:disabled {
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    color: #9CA3AF;
+    scale: 1 1;
+    cursor: arrow;
+}
+
+/* ── Payments Sub-View ─────────────────────────────────────────────────────── */
+.bank-payments-panel {
+    flex-direction: column;
+    flex-grow: 1;
+    width: 100%;
+    max-width: 960px;
+    height: 100%;
+    align-self: center;
+    padding-top: 20px;
+}
+
+.bank-panel--hidden {
+    display: none;
+}
+
+.bank-payments-summary {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.bank-summary-tile {
+    min-height: 80px;
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: 18px;
+    padding-right: 18px;
+    flex-grow: 1;
+    margin-left: 8px;
+    margin-right: 8px;
+    justify-content: center;
+}
+
+.bank-summary-tile__label {
+    font-size: 10.5px;
+    -unity-font-style: bold;
+    color: #6B7280;
+    letter-spacing: 0.5px;
+}
+
+.bank-summary-tile__val {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: #1F2937;
+    margin-top: 4px;
+}
+
+.bank-summary-tile__val--blue {
+    color: #0078D7;
+}
+
+.bank-summary-tile__val--prime {
+    color: #107C41;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-top: 4px;
+}
+
+.bank-summary-tile__val--warning {
+    color: #F59E0B;
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-top: 4px;
+}
+
+.bank-empty-state {
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    padding-left: 32px;
+    padding-right: 32px;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    margin-top: 16px;
+}
+
+.bank-empty-state__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    background-image: url('project://database/Assets/Scripts/UI/IronOS/Icons/Icon_Bank.png');
+}
+
+.bank-empty-state__title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: #1F2937;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    -unity-text-align: middle-center;
+}
+
+.bank-empty-state__subtitle,
+.bank-empty-state__desc {
+    font-size: 12px;
+    color: #6B7280;
+    margin-bottom: 16px;
+    -unity-text-align: middle-center;
+    max-width: 540px;
+}
+
+.bank-empty-state__btn {
+    height: 38px;
+    background-color: #0078D7;
+    border-radius: 2px;
+    border-width: 1px;
+    border-color: #005A9E;
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 16px;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.bank-empty-state__btn:hover {
+    background-color: #106EBE;
+    scale: 1 1;
+}
+
+.bank-empty-state__btn:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}
+
+.bank-payments-scroll {
+    flex-grow: 1;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.bank-payments-list {
+    flex-direction: column;
+    width: 100%;
+}
+
+.bank-active-contract,
+.bank-repayment-row {
+    background-color: #F8F9FA;
+    border-width: 1px;
+    border-color: #D1D5DB;
+    border-radius: 2px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-bottom: 14px;
+    flex-direction: column;
+    justify-content: space-between;
+    transition-property: border-color;
+    transition-duration: 150ms;
+}
+
+.bank-active-contract:hover,
+.bank-repayment-row:hover {
+    border-color: #0078D7;
+}
+
+.bank-active-contract__header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.bank-active-contract__title {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: #1F2937;
+    letter-spacing: 0.5px;
+}
+
+.bank-active-contract__telemetry {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bank-active-contract__stat {
+    margin-right: 32px;
+}
+
+.bank-active-contract__val {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: #1F2937;
+    margin-top: 2px;
+}
+
+.bank-active-contract__val--red {
+    color: #E81123;
+}
+
+.bank-active-contract__val--blue {
+    color: #0078D7;
+}
+
+.bank-term-progress-track {
+    height: 10px;
+    background-color: #EEF0F2;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+
+.bank-term-progress-fill {
+    height: 100%;
+    background-color: #107C41;
+    border-radius: 2px;
+}
+
+.bank-active-contract__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.bank-btn-repay-part,
+.bank-action-btn--secondary {
+    height: 38px;
+    background-color: #E5E7EB;
+    border-width: 1px;
+    border-color: #CCCCCC;
+    border-radius: 2px;
+    color: #1F2937;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding-left: 14px;
+    padding-right: 14px;
+    margin-right: 10px;
+    cursor: link;
+    transition-property: background-color, border-color, color;
+    transition-duration: 120ms;
+}
+
+.bank-btn-repay-part:hover,
+.bank-action-btn--secondary:hover {
+    background-color: #E5F1FB;
+    border-color: #0078D7;
+    color: #0078D7;
+    scale: 1 1;
+}
+
+.bank-btn-repay-part:active,
+.bank-action-btn--secondary:active {
+    background-color: #CCE4F7;
+    border-color: #005A9E;
+    color: #005A9E;
+    scale: 1 1;
+}
+
+.bank-btn-repay-full,
+.bank-action-btn--primary {
+    height: 38px;
+    background-color: #0078D7;
+    border-width: 1px;
+    border-color: #005A9E;
+    border-radius: 2px;
+    color: #FFFFFF;
+    font-size: 12px;
+    -unity-font-style: bold;
+    padding-left: 16px;
+    padding-right: 16px;
+    cursor: link;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+
+.bank-btn-repay-full:hover,
+.bank-action-btn--primary:hover {
+    background-color: #106EBE;
+    scale: 1 1;
+}
+
+.bank-btn-repay-full:active,
+.bank-action-btn--primary:active {
+    background-color: #005A9E;
+    scale: 1 1;
+}

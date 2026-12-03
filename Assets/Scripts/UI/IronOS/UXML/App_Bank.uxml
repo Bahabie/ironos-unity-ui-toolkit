@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    editor-extension-mode="False">
+
+    <Style src="../USS/IronOS_Kiosk.uss" />
+
+    <!-- Outer Window Container (.sim-window canvas in #0F1722 matching IronOS shell) -->
+    <ui:VisualElement name="BankAppWindow" class="sim-window sim-window--bank">
+
+        <!-- Top Header Bar (48px, #0D1013, 1px bottom border #222831) -->
+        <ui:VisualElement class="sim-window__header iron-window-header">
+            <ui:VisualElement class="sim-window__title-group">
+                <ui:VisualElement class="sim-window__logo-icon iron-app-icon--bank" picking-mode="Ignore" />
+                <ui:Label text="BANK" class="sim-window__title iron-window-header__title" />
+                <ui:Label text="CORPORATE CREDIT &amp; FINANCES" class="bank-header-subtitle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="flex-1" style="flex-grow: 1;" />
+            <ui:VisualElement class="sim-window__header-right iron-window-header__controls">
+                <ui:Button name="WindowCloseBtn" class="sim-window__close-btn iron-window-header__close-btn">
+                    <ui:Label text="✕" class="sim-window__close-icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Sub-Navigation Horizontal Tab Bar & Treasury Balance Readout -->
+        <ui:VisualElement name="BankTabBar" class="bank-tab-bar">
+            <!-- Left Tabs Group -->
+            <ui:VisualElement class="bank-tab-group">
+                <ui:Button name="TabBtn_Loans" text="LOANS" class="bank-tab-btn bank-tab-btn--active" />
+                <ui:Button name="TabBtn_Payments" text="PAYMENTS" class="bank-tab-btn" />
+            </ui:VisualElement>
+
+            <!-- Right Inset Treasury Balance Readout Box -->
+            <ui:VisualElement name="PlayerBalanceContainer" class="sim-balance-readout sim-balance-container">
+                <ui:Label text="TREASURY" class="sim-balance-readout__tag sim-balance-prefix" picking-mode="Ignore" />
+                <ui:VisualElement class="sim-balance-readout__divider" picking-mode="Ignore" />
+                <ui:VisualElement class="sim-balance-readout__value-group" picking-mode="Ignore">
+                    <ui:Label text="$" class="sim-balance-readout__symbol sim-balance-symbol" style="color: #10B981;" picking-mode="Ignore" />
+                    <ui:Label name="PlayerBalanceDisplay" text="12,450.00" class="sim-balance-amount" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Content Viewport -->
+        <ui:VisualElement name="BankContentViewport" class="bank-content-viewport">
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- CONTAINER A: 3-COLUMN LOAN OFFER GRID (Default Active)          -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <ui:VisualElement name="Grid_Loans" class="bank-card-grid">
+
+                <!-- Card 1: Basic Working Capital -->
+                <ui:VisualElement name="LoanCard_1" class="bank-card">
+                    <ui:VisualElement class="bank-card__header">
+                        <ui:VisualElement class="bank-card__tier-row">
+                            <ui:Label text="TIER 1" class="bank-card__tier-pill" />
+                            <ui:Label text="STARTER FACILITY" class="bank-card__tier-name" />
+                        </ui:VisualElement>
+                        <ui:Label text="BASIC WORKING CAPITAL" class="bank-card__title" />
+                    </ui:VisualElement>
+
+                    <!-- Hero Metric Box -->
+                    <ui:VisualElement class="bank-card__hero-box">
+                        <ui:Label text="$1,000.00" class="bank-card__amount" />
+                    </ui:VisualElement>
+
+                    <!-- Telemetry Data Rows -->
+                    <ui:VisualElement class="bank-card__meta-box">
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="DAILY PAYMENT:" class="bank-card__meta-label" />
+                            <ui:Label text="$76.66 / Day" class="bank-card__meta-val" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="TOTAL PAYBACK:" class="bank-card__meta-label" />
+                            <ui:Label text="$1,150.00" class="bank-card__meta-val bank-card__meta-val--muted" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="LOAN TERM:" class="bank-card__meta-label" />
+                            <ui:Label text="15 Days" class="bank-card__meta-val bank-card__meta-val--term" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row" style="margin-bottom: 0;">
+                            <ui:Label text="DAILY INTEREST:" class="bank-card__meta-label" />
+                            <ui:Label text="1.0%" class="bank-card__meta-val bank-card__meta-val--subtle" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Action CTA -->
+                    <ui:Button name="BtnTakeLoan_1" class="bank-loan-btn" text="TAKE LOAN" />
+                </ui:VisualElement>
+
+                <!-- Card 2: Workshop Expansion -->
+                <ui:VisualElement name="LoanCard_2" class="bank-card">
+                    <ui:VisualElement class="bank-card__header">
+                        <ui:VisualElement class="bank-card__tier-row">
+                            <ui:Label text="TIER 2" class="bank-card__tier-pill" />
+                            <ui:Label text="WORKSHOP EXPANSION" class="bank-card__tier-name" />
+                        </ui:VisualElement>
+                        <ui:Label text="WORKSHOP EXPANSION" class="bank-card__title" />
+                    </ui:VisualElement>
+
+                    <!-- Hero Metric Box -->
+                    <ui:VisualElement class="bank-card__hero-box">
+                        <ui:Label text="$5,000.00" class="bank-card__amount" />
+                    </ui:VisualElement>
+
+                    <!-- Telemetry Data Rows -->
+                    <ui:VisualElement class="bank-card__meta-box">
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="DAILY PAYMENT:" class="bank-card__meta-label" />
+                            <ui:Label text="$204.16 / Day" class="bank-card__meta-val" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="TOTAL PAYBACK:" class="bank-card__meta-label" />
+                            <ui:Label text="$6,125.00" class="bank-card__meta-val bank-card__meta-val--muted" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="LOAN TERM:" class="bank-card__meta-label" />
+                            <ui:Label text="30 Days" class="bank-card__meta-val bank-card__meta-val--term" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row" style="margin-bottom: 0;">
+                            <ui:Label text="DAILY INTEREST:" class="bank-card__meta-label" />
+                            <ui:Label text="1.5%" class="bank-card__meta-val bank-card__meta-val--subtle" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Action CTA -->
+                    <ui:Button name="BtnTakeLoan_2" class="bank-loan-btn" text="TAKE LOAN" />
+                </ui:VisualElement>
+
+                <!-- Card 3: Industrial Syndicate -->
+                <ui:VisualElement name="LoanCard_3" class="bank-card">
+                    <ui:VisualElement class="bank-card__header">
+                        <ui:VisualElement class="bank-card__tier-row">
+                            <ui:Label text="TIER 3" class="bank-card__tier-pill" />
+                            <ui:Label text="INDUSTRIAL SYNDICATE" class="bank-card__tier-name" />
+                        </ui:VisualElement>
+                        <ui:Label text="INDUSTRIAL SYNDICATE" class="bank-card__title" />
+                    </ui:VisualElement>
+
+                    <!-- Hero Metric Box -->
+                    <ui:VisualElement class="bank-card__hero-box">
+                        <ui:Label text="$20,000.00" class="bank-card__amount" />
+                    </ui:VisualElement>
+
+                    <!-- Telemetry Data Rows -->
+                    <ui:VisualElement class="bank-card__meta-box">
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="DAILY PAYMENT:" class="bank-card__meta-label" />
+                            <ui:Label text="$577.77 / Day" class="bank-card__meta-val" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="TOTAL PAYBACK:" class="bank-card__meta-label" />
+                            <ui:Label text="$26,000.00" class="bank-card__meta-val bank-card__meta-val--muted" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row">
+                            <ui:Label text="LOAN TERM:" class="bank-card__meta-label" />
+                            <ui:Label text="45 Days" class="bank-card__meta-val bank-card__meta-val--term" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="bank-card__meta-row" style="margin-bottom: 0;">
+                            <ui:Label text="DAILY INTEREST:" class="bank-card__meta-label" />
+                            <ui:Label text="2.0%" class="bank-card__meta-val bank-card__meta-val--subtle" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Action CTA -->
+                    <ui:Button name="BtnTakeLoan_3" class="bank-loan-btn" text="TAKE LOAN" />
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- CONTAINER B: DEBT REPAYMENT & AMORTIZATION SUB-VIEW             -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <ui:VisualElement name="Panel_Payments" class="bank-payments-panel bank-panel--hidden">
+
+                <!-- Header Summary Cluster: 3 card tiles -->
+                <ui:VisualElement class="bank-payments-summary">
+                    <ui:VisualElement class="bank-summary-tile">
+                        <ui:Label text="TOTAL ACTIVE DEBT" class="bank-summary-tile__label" />
+                        <ui:Label name="SummaryTotalDebt" text="$0.00" class="bank-summary-tile__val" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bank-summary-tile">
+                        <ui:Label text="NEXT DAILY INSTALLMENT" class="bank-summary-tile__label" />
+                        <ui:Label name="SummaryDailyDue" text="$0.00 / DAY" class="bank-summary-tile__val bank-summary-tile__val--blue" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="bank-summary-tile">
+                        <ui:Label text="CREDIT STANDING" class="bank-summary-tile__label" />
+                        <ui:Label name="SummaryDebtRating" text="AAA PRIME RATED" class="bank-summary-tile__val bank-summary-tile__val--prime" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Empty State (Shown when active loan count == 0) -->
+                <ui:VisualElement name="PaymentsEmptyState" class="bank-empty-state">
+                    <ui:VisualElement class="bank-empty-state__icon" picking-mode="Ignore" />
+                    <ui:Label text="ALL FINANCIAL LIABILITIES SETTLED" class="bank-empty-state__title" />
+                    <ui:Label text="Zero active corporate debt on record. Commercial credit lines remain available." class="bank-empty-state__subtitle bank-empty-state__desc" />
+                    <ui:Button name="BtnViewLoans" class="bank-empty-state__btn" text="VIEW AVAILABLE LOANS" />
+                </ui:VisualElement>
+
+                <!-- Active Loan Repayment List Container -->
+                <ui:ScrollView name="PaymentsListScrollView" class="bank-payments-scroll">
+                    <ui:VisualElement name="PaymentsListContainer" class="bank-payments-list">
+
+                        <!-- Active Payment Row 1 (Basic Working Capital) -->
+                        <ui:VisualElement name="PaymentRow_1" class="bank-active-contract bank-repayment-row" style="display: none;">
+                            <ui:VisualElement class="bank-active-contract__header">
+                                <ui:Label text="TIER 1" class="bank-card__tier-pill" style="margin-right: 10px;" />
+                                <ui:Label text="BASIC WORKING CAPITAL" class="bank-active-contract__title" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="bank-active-contract__telemetry">
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="REMAINING BALANCE" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentRemaining_1" text="$1,150.00" class="bank-active-contract__val bank-active-contract__val--red" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="DAILY INSTALLMENT" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentDaily_1" text="$77.00 / DAY" class="bank-active-contract__val bank-active-contract__val--blue" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="REMAINING TERM" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentDays_1" text="15 Days Left" class="bank-active-contract__val" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- High-Visibility Term Progress Bar -->
+                            <ui:VisualElement class="bank-term-progress-track">
+                                <ui:VisualElement name="PaymentProgressFill_1" class="bank-term-progress-fill" style="width: 0%;" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="bank-active-contract__actions">
+                                <ui:Button name="BtnPayInstallment_1" class="bank-btn-repay-part bank-action-btn--secondary" text="PAY INSTALLMENT ($77.00)" />
+                                <ui:Button name="BtnPayOff_1" class="bank-btn-repay-full bank-action-btn--primary" text="SETTLE FULL BALANCE ($1,150.00)" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Active Payment Row 2 (Workshop Expansion Loan) -->
+                        <ui:VisualElement name="PaymentRow_2" class="bank-active-contract bank-repayment-row" style="display: none;">
+                            <ui:VisualElement class="bank-active-contract__header">
+                                <ui:Label text="TIER 2" class="bank-card__tier-pill" style="margin-right: 10px;" />
+                                <ui:Label text="WORKSHOP EXPANSION" class="bank-active-contract__title" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="bank-active-contract__telemetry">
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="REMAINING BALANCE" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentRemaining_2" text="$6,125.00" class="bank-active-contract__val bank-active-contract__val--red" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="DAILY INSTALLMENT" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentDaily_2" text="$205.00 / DAY" class="bank-active-contract__val bank-active-contract__val--blue" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="REMAINING TERM" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentDays_2" text="30 Days Left" class="bank-active-contract__val" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- High-Visibility Term Progress Bar -->
+                            <ui:VisualElement class="bank-term-progress-track">
+                                <ui:VisualElement name="PaymentProgressFill_2" class="bank-term-progress-fill" style="width: 0%;" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="bank-active-contract__actions">
+                                <ui:Button name="BtnPayInstallment_2" class="bank-btn-repay-part bank-action-btn--secondary" text="PAY INSTALLMENT ($205.00)" />
+                                <ui:Button name="BtnPayOff_2" class="bank-btn-repay-full bank-action-btn--primary" text="SETTLE FULL BALANCE ($6,125.00)" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Active Payment Row 3 (Industrial Syndicate Credit) -->
+                        <ui:VisualElement name="PaymentRow_3" class="bank-active-contract bank-repayment-row" style="display: none;">
+                            <ui:VisualElement class="bank-active-contract__header">
+                                <ui:Label text="TIER 3" class="bank-card__tier-pill" style="margin-right: 10px;" />
+                                <ui:Label text="INDUSTRIAL SYNDICATE" class="bank-active-contract__title" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="bank-active-contract__telemetry">
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="REMAINING BALANCE" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentRemaining_3" text="$26,000.00" class="bank-active-contract__val bank-active-contract__val--red" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="DAILY INSTALLMENT" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentDaily_3" text="$578.00 / DAY" class="bank-active-contract__val bank-active-contract__val--blue" />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="bank-active-contract__stat">
+                                    <ui:Label text="REMAINING TERM" class="bank-card__meta-label" />
+                                    <ui:Label name="PaymentDays_3" text="45 Days Left" class="bank-active-contract__val" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- High-Visibility Term Progress Bar -->
+                            <ui:VisualElement class="bank-term-progress-track">
+                                <ui:VisualElement name="PaymentProgressFill_3" class="bank-term-progress-fill" style="width: 0%;" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="bank-active-contract__actions">
+                                <ui:Button name="BtnPayInstallment_3" class="bank-btn-repay-part bank-action-btn--secondary" text="PAY INSTALLMENT ($578.00)" />
+                                <ui:Button name="BtnPayOff_3" class="bank-btn-repay-full bank-action-btn--primary" text="SETTLE FULL BALANCE ($26,000.00)" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

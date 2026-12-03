@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    IronOS_WindowTemplate.uxml — Floating Window Template
+    Phase:        3.6b — Window Manager
+    Architecture: Passive View MVP. Cloned at runtime by WindowManagerView.
+    Structure:    WindowRoot (absolute) → WindowHeader (row) + WindowContent (flex-1)
+
+    LAW 1: Requires UIDocument (never PanelRenderer). This template is cloned into
+           the DesktopArea VisualElement of the desktop UIDocument — no extra
+           UIDocument or PanelRenderer is needed.
+    LAW 2: ALL structural backgrounds are literal hex values — no CSS var().
+    LAW 3: xmlns:xsi DECLARED on root <ui:UXML> — mandatory for xsi: attribute usage.
+    LAW 4: WindowManagerView guards panel != null before any tree access.
+
+    Naming convention: elements named "Window*" are queried once in
+    WindowManagerView after CloneTree() — NEVER accessed per-frame via Q<>().
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+    <!-- Link desktop stylesheet so window classes resolve at runtime -->
+    <Style src="../USS/IronOS_Theme.uss" />
+
+    <!--
+        WindowRoot: absolute-positioned floating panel.
+        Initial position (left/top) is set from C# after CloneTree().
+        Width/height are set from C# based on the app being opened.
+        The WindowDragger manipulator attaches to WindowHeader and writes
+        style.left / style.top on the WindowRoot via target.parent references.
+    -->
+    <ui:VisualElement name="WindowRoot" class="iron-window-floating">
+
+        <!-- ================================================================
+             WINDOW HEADER — drag handle + title + close button
+             ================================================================ -->
+        <ui:VisualElement name="WindowHeader" class="iron-window-header">
+
+            <!-- Window title — updated from C# via WindowManagerView.SetWindowTitle() -->
+            <ui:Label name="WindowTitle" text="Application"
+                      class="iron-window-header__title" />
+
+            <!-- Spacer pushes close button to the right -->
+            <ui:VisualElement class="flex-1" />
+
+            <!-- Window action buttons (minimize, maximize, close) -->
+            <ui:Button name="WindowMinimizeBtn" text="–"
+                       class="iron-window-header__action-btn iron-window-header__minimize-btn" />
+            <ui:Button name="WindowMaximizeBtn" text="□"
+                       class="iron-window-header__action-btn iron-window-header__maximize-btn" />
+            <ui:Button name="WindowCloseBtn" text="✕"
+                       class="iron-window-header__action-btn iron-window-header__close-btn" />
+
+        </ui:VisualElement>
+        <!-- END WindowHeader -->
+
+        <!-- ================================================================
+             WINDOW CONTENT — app-specific view injected here at runtime.
+             flex-1 so it fills all height below the header.
+             WindowManagerPresenter injects sub-views into this container.
+             ================================================================ -->
+        <ui:VisualElement name="WindowContent" class="iron-window-content" />
+        <!-- END WindowContent -->
+
+    </ui:VisualElement>
+    <!-- END WindowRoot -->
+
+</ui:UXML>

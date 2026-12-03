@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App_Workshop.uxml — IronOS Workshop Telemetry & Status Application
+    Phase:        3.8 — OS Polish & Missing Apps
+    Architecture: Passive View MVP. Cloned into WindowContent by WindowManagerView.InjectApp().
+
+    LAW 1: No UIDocument/PanelRenderer — cloned into existing WindowContent.
+    LAW 2: ALL structural backgrounds are LITERAL HEX values — no CSS var().
+    LAW 3: xmlns:xsi DECLARED on root <ui:UXML> — mandatory.
+    LAW 4: WorkshopAppPresenter.OnDispose() unsubscribes from WorkshopManager events.
+
+    Named elements queried ONCE in WorkshopAppView:
+      WorkshopRoot              — root container
+      WorkshopStatusBadge       — cleanliness status badge
+      WorkshopCleanScore        — numeric cleanliness score / percentage label
+      WorkshopCleanProgressFill — visual progress bar fill
+      WorkshopDispatchStatus    — gate status label (unlocked vs blocked)
+      WorkshopGradeLabel        — facility grade indicator label
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+    <Style src="../USS/IronOS_Theme.uss" />
+
+    <ui:VisualElement name="WorkshopRoot" class="app-workshop-root">
+
+        <!-- ================================================================
+             HEADER ROW — title + status badge
+             ================================================================ -->
+        <ui:VisualElement class="app-orders-header-row">
+            <ui:Label text="WORKSHOP MACHINERY &amp; TELEMETRY" class="app-section-title" />
+            <ui:VisualElement class="flex-1" />
+            <ui:Label name="WorkshopStatusBadge" text="CLEAN // READY"
+                      class="start-menu__status-badge start-menu__status-badge--clean" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="app-divider" />
+
+        <!-- ================================================================
+             HERO CARD: CLEANLINESS SCORE & PROGRESS BAR
+             ================================================================ -->
+        <ui:VisualElement class="app-workshop-hero-card">
+            <ui:Label text="FACILITY CLEANLINESS &amp; SAFETY INDEX" class="app-workshop-hero-label" />
+            <ui:VisualElement class="app-workshop-score-row">
+                <ui:Label text="FLOOR CLEARANCE" style="font-size: 11px;" />
+                <ui:Label name="WorkshopCleanScore" text="100 / 100 (100%)" class="app-workshop-score-val" />
+            </ui:VisualElement>
+
+            <!-- Visual Progress Bar -->
+            <ui:VisualElement class="app-workshop-progress-track">
+                <ui:VisualElement name="WorkshopCleanProgressFill" class="app-workshop-progress-fill" style="width: 100%;" />
+            </ui:VisualElement>
+
+            <ui:Label text="Full cleanliness (100 pts) required to accept incoming terminal orders." class="app-workshop-hero-sub" />
+        </ui:VisualElement>
+
+        <!-- ================================================================
+             FACILITY METRICS & STATUS CARDS
+             ================================================================ -->
+        <ui:VisualElement class="app-workshop-grid">
+            <ui:VisualElement class="app-workshop-card">
+                <ui:Label text="DISPATCH RECEPTION" class="app-workshop-card-title" />
+                <ui:Label name="WorkshopDispatchStatus" text="UNLOCKED // ACCEPTING ORDERS" class="app-workshop-card-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="app-workshop-card">
+                <ui:Label text="EQUIPMENT LINE" class="app-workshop-card-title" />
+                <ui:Label text="HYDRAULIC PRESS 01 — ACTIVE" class="app-workshop-card-val" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="app-workshop-card">
+                <ui:Label text="FACILITY AUDIT" class="app-workshop-card-title" />
+                <ui:Label name="WorkshopGradeLabel" text="GRADE A // OPTIMAL" class="app-workshop-card-val" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

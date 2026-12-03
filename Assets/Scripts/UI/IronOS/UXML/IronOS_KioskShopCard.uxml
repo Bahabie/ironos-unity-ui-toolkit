@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+>
+    <Style src="../USS/IronOS_Kiosk.uss" />
+    <!-- Kiosk Shop Card Template: Injected dynamically into MarketItemGrid -->
+    <ui:VisualElement name="ShopCardRoot" class="iron-card" style="width: 280px; margin-right: 16px; margin-bottom: 16px;">
+        
+        <!-- Header Strip -->
+        <ui:VisualElement class="iron-card__header" style="height: 36px; padding-left: 12px; padding-right: 12px; flex-direction: row; align-items: center; justify-content: space-between;">
+            <ui:Label name="CardItemName" text="RAW MATERIAL" style="font-size: 12px; -unity-font-style: bold; margin: 0; padding: 0;" />
+            <ui:Label name="CardStockTag" text="IN STOCK" class="iron-card__tag iron-tag--nominal" style="font-size: 10px; margin: 0; padding: 0;" />
+        </ui:VisualElement>
+
+        <!-- Card Body -->
+        <ui:VisualElement class="iron-card__body" style="padding: 14px; flex-direction: column;">
+            
+            <!-- Price and Specification -->
+            <ui:VisualElement style="flex-direction: row; align-items: baseline; justify-content: space-between; margin-bottom: 12px;">
+                <ui:VisualElement style="flex-direction: row; align-items: center;">
+                    <ui:Label text="$" style="font-size: 16px; -unity-font-style: bold; margin: 0; padding: 0;" />
+                    <ui:Label name="CardItemPrice" text="150" style="font-size: 20px; -unity-font-style: bold; margin-left: 2px; margin-top: 0; margin-bottom: 0; padding: 0;" />
+                </ui:VisualElement>
+                <ui:Label name="CardItemSpecs" text="GRADE A STEEL" style="font-size: 10px; margin: 0; padding: 0;" />
+            </ui:VisualElement>
+
+            <!-- Quantity Stepper Row -->
+            <ui:VisualElement style="flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 4px; border-radius: 4px;">
+                <ui:Button name="CardBtnDecrement" text="−" class="iron-btn" style="width: 28px; height: 28px; font-size: 14px; margin: 0; padding: 0;" />
+                <ui:Label name="CardItemQuantity" text="1" style="font-size: 14px; -unity-font-style: bold; margin: 0; padding: 0; -unity-text-align: middle-center;" />
+                <ui:Button name="CardBtnIncrement" text="+" class="iron-btn" style="width: 28px; height: 28px; font-size: 14px; margin: 0; padding: 0;" />
+            </ui:VisualElement>
+
+            <!-- Order Action Button -->
+            <ui:Button name="CardBtnBuy" text="ADD TO MANIFEST" class="iron-btn iron-btn--primary" style="height: 34px; font-size: 12px; -unity-font-style: bold; margin: 0; padding: 0;" />
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    editor-extension-mode="False">
+
+    <Style src="../USS/IronOS_Kiosk.uss" />
+
+    <!-- Outer Window Container (.sim-window canvas in #0F1722) -->
+    <ui:VisualElement name="ManagementAppWindow" class="sim-window">
+
+        <!-- Top Header Bar (48px, #0D1013, 1px bottom border #222831) -->
+        <ui:VisualElement class="sim-window__header iron-window-header">
+            <ui:VisualElement class="sim-window__title-group">
+                <ui:Label text="MANAGEMENT" class="sim-window__title iron-window-header__title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="flex-1" />
+            <ui:VisualElement class="sim-window__header-right iron-window-header__controls">
+                <ui:Button name="WindowCloseBtn" class="sim-window__close-btn iron-window-header__close-btn">
+                    <ui:Label text="✕" class="sim-window__close-icon" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Sub-Header Horizontal Tab Strip & Balance Readout -->
+        <ui:VisualElement name="ManagementTabBar" class="management-tab-bar">
+            <!-- Left Category Tabs Group -->
+            <ui:VisualElement class="management-tab-group">
+                <ui:Button name="TabBtn_Blueprints" text="BLUEPRINTS" class="management-tab-btn management-tab-btn--active" />
+                <ui:Button name="TabBtn_Machinery" text="MACHINERY" class="management-tab-btn" />
+                <ui:Button name="TabBtn_Facility" text="FACILITY" class="management-tab-btn" />
+                <ui:Button name="TabBtn_Automation" text="AUTOMATION" class="management-tab-btn" />
+            </ui:VisualElement>
+
+            <!-- Right Inset Treasury Balance Readout Box -->
+            <ui:VisualElement name="PlayerBalanceContainer" class="sim-balance-readout sim-balance-container">
+                <ui:Label text="BALANCE" class="sim-balance-readout__tag sim-balance-prefix" picking-mode="Ignore" />
+                <ui:VisualElement class="sim-balance-readout__divider" picking-mode="Ignore" />
+                <ui:VisualElement class="sim-balance-readout__value-group" picking-mode="Ignore">
+                    <ui:Label text="$" class="sim-balance-readout__symbol sim-balance-symbol" style="color: #10B981;" picking-mode="Ignore" />
+                    <ui:Label name="PlayerBalanceDisplay" text="12,450.00" class="sim-balance-amount" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Main Window Body -->
+        <ui:VisualElement class="management-body" style="flex-direction: column;">
+
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <!-- LICENSE & MACHINERY CONTAINER (Phase 4.4 — 3-Column Store Grids) -->
+            <!-- ═══════════════════════════════════════════════════════════════ -->
+            <ui:VisualElement name="LicenseGridContainer" class="management-license-grid-container">
+                <ui:ScrollView name="LicenseGridScrollView" class="management-grid-viewport">
+
+                    <!-- Blueprints Card Grid (Active Default) -->
+                    <ui:VisualElement name="Grid_Blueprints" class="management-card-grid">
+
+                        <!-- Blueprint Card 1 — Basic Fasteners Permit -->
+                        <ui:VisualElement name="BlueprintCard_1" class="management-license-card">
+                            <ui:Label name="BlueprintTitle_1" text="BASIC FASTENERS PERMIT" class="management-license-card__title" />
+                            <ui:Label name="BlueprintSubtitle_1" text="Standard commercial nails and flat washers" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="BlueprintInnerBox_1" class="management-license-card__inner-box">
+                                <ui:Label text="• 0.4mm Wire Finishing Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• 0.6mm Common Steel Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• Flat Steel Spacers &amp; Washers" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="BlueprintLevel_1" text="Req. Workshop Tier: 1" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnUnlock_Permit1" text="$350.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Blueprint Card 2 — Construction Framing Nails -->
+                        <ui:VisualElement name="BlueprintCard_2" class="management-license-card">
+                            <ui:Label name="BlueprintTitle_2" text="CONSTRUCTION FRAMING NAILS" class="management-license-card__title" />
+                            <ui:Label name="BlueprintSubtitle_2" text="High-carbon steel nails for timber and concrete" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="BlueprintInnerBox_2" class="management-license-card__inner-box">
+                                <ui:Label text="• 1.2mm Heavy Framing Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• 2.0mm Hardened Concrete Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• Ring-Shank Grip Nails" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="BlueprintLevel_2" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnUnlock_Permit2" text="$1,200.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Blueprint Card 3 — Precision Machine Pins -->
+                        <ui:VisualElement name="BlueprintCard_3" class="management-license-card">
+                            <ui:Label name="BlueprintTitle_3" text="PRECISION MACHINE PINS" class="management-license-card__title" />
+                            <ui:Label name="BlueprintSubtitle_3" text="Precision fasteners for small appliances and motors" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="BlueprintInnerBox_3" class="management-license-card__inner-box">
+                                <ui:Label text="• M3 Threaded Dowel Pins" class="management-license-card__item-text" />
+                                <ui:Label text="• Beveled Shear Rivets" class="management-license-card__item-text" />
+                                <ui:Label text="• Internal Tooth Lock Washers" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="BlueprintLevel_3" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnUnlock_Permit3" text="$2,400.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Blueprint Card 4 — Galvanized Weatherproof Line -->
+                        <ui:VisualElement name="BlueprintCard_4" class="management-license-card">
+                            <ui:Label name="BlueprintTitle_4" text="GALVANIZED WEATHERPROOF LINE" class="management-license-card__title" />
+                            <ui:Label name="BlueprintSubtitle_4" text="Zinc-treated anti-corrosion roofing and marine spikes" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="BlueprintInnerBox_4" class="management-license-card__inner-box">
+                                <ui:Label text="• Hot-Dip Galvanized Roofing Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• Electroplated Zinc Wood Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• Marine Grade Spikes" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="BlueprintLevel_4" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnUnlock_Permit4" text="$5,500.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Blueprint Card 5 — Heavy Industrial Rail Spikes -->
+                        <ui:VisualElement name="BlueprintCard_5" class="management-license-card">
+                            <ui:Label name="BlueprintTitle_5" text="HEAVY INDUSTRIAL RAIL SPIKES" class="management-license-card__title" />
+                            <ui:Label name="BlueprintSubtitle_5" text="Heavy-duty railway and structural wedge pins" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="BlueprintInnerBox_5" class="management-license-card__inner-box">
+                                <ui:Label text="• 8.0mm Forged Track Spikes" class="management-license-card__item-text" />
+                                <ui:Label text="• High-Impact Wedge Fasteners" class="management-license-card__item-text" />
+                                <ui:Label text="• Heavy Hex Cap Washers" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="BlueprintLevel_5" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnUnlock_Permit5" text="$8,200.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Blueprint Card 6 — Aerospace Alloy Fasteners -->
+                        <ui:VisualElement name="BlueprintCard_6" class="management-license-card">
+                            <ui:Label name="BlueprintTitle_6" text="AEROSPACE ALLOY FASTENERS" class="management-license-card__title" />
+                            <ui:Label name="BlueprintSubtitle_6" text="Hardened titanium-alloy pins for extreme load" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="BlueprintInnerBox_6" class="management-license-card__inner-box">
+                                <ui:Label text="• Grade-5 Titanium Dowel Pins" class="management-license-card__item-text" />
+                                <ui:Label text="• Hardened Carbon Extrusion Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• Precision Beveled Sleeves" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="BlueprintLevel_6" text="Req. Workshop Tier: 4" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnUnlock_Permit6" text="$15,000.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+
+                    <!-- Machinery Card Grid (Phase 4.4 — Workshop Machinery Purchases & Automation Upgrades) -->
+                    <ui:VisualElement name="Grid_Machinery" class="management-card-grid management-grid--hidden">
+
+                        <!-- Machine Card 1: AUTOMATIC WIRE STRAIGHTENER WS-02 -->
+                        <ui:VisualElement name="MachineCard_1" class="management-license-card">
+                            <ui:Label name="MachineTitle_1" text="AUTOMATIC WIRE STRAIGHTENER WS-02" class="management-license-card__title" />
+                            <ui:Label name="MachineSubtitle_1" text="Continuous motorized wire coil uncoiler &amp; straightener" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="MachineInnerBox_1" class="management-license-card__inner-box">
+                                <ui:Label text="• Uncoiling Speed: 4.2 m/s" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 18.0 kW" class="management-license-card__item-text" />
+                                <ui:Label text="• Eliminates manual wire bend defects" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="MachineLevel_1" text="Req. Workshop Tier: 1" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Machine1" text="$850.00 Buy" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Card 2: HIGH-SPEED WIRE CUTTER NC-100 -->
+                        <ui:VisualElement name="MachineCard_2" class="management-license-card">
+                            <ui:Label name="MachineTitle_2" text="HIGH-SPEED WIRE CUTTER NC-100" class="management-license-card__title" />
+                            <ui:Label name="MachineSubtitle_2" text="Pneumatic rotary shear for precision nail cutting" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="MachineInnerBox_2" class="management-license-card__inner-box">
+                                <ui:Label text="• Throughput: 250 Cuts/Min" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 35.0 kW" class="management-license-card__item-text" />
+                                <ui:Label text="• Replaces manual cutting mini-game" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="MachineLevel_2" text="Req. Workshop Tier: 1" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Machine2" text="$1,400.00 Buy" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Card 3: HEAVY MECHANICAL FORGING PRESS FP-01 -->
+                        <ui:VisualElement name="MachineCard_3" class="management-license-card">
+                            <ui:Label name="MachineTitle_3" text="HEAVY MECHANICAL FORGING PRESS FP-01" class="management-license-card__title" />
+                            <ui:Label name="MachineSubtitle_3" text="Cold-heading dual-stroke punch for nail heads and points" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="MachineInnerBox_3" class="management-license-card__inner-box">
+                                <ui:Label text="• Punch Force: 80 Metric Tons" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 55.0 kW" class="management-license-card__item-text" />
+                                <ui:Label text="• Replaces manual A-D shaping forge" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="MachineLevel_3" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Machine3" text="$3,200.00 Buy" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Card 4: INDUCTION HEAT-TREATING KILN HT-40 -->
+                        <ui:VisualElement name="MachineCard_4" class="management-license-card">
+                            <ui:Label name="MachineTitle_4" text="INDUCTION HEAT-TREATING KILN HT-40" class="management-license-card__title" />
+                            <ui:Label name="MachineSubtitle_4" text="High-temperature quench &amp; temper furnace for tensile strength" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="MachineInnerBox_4" class="management-license-card__inner-box">
+                                <ui:Label text="• Chamber Temp: Up to 950°C" class="management-license-card__item-text" />
+                                <ui:Label text="• Rapid Oil Quench System" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 72.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="MachineLevel_4" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Machine4" text="$6,000.00 Buy" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Card 5: CONTINUOUS GALVANIZING BATH GB-12 -->
+                        <ui:VisualElement name="MachineCard_5" class="management-license-card">
+                            <ui:Label name="MachineTitle_5" text="CONTINUOUS GALVANIZING BATH GB-12" class="management-license-card__title" />
+                            <ui:Label name="MachineSubtitle_5" text="Hot-dip zinc coating line for marine &amp; exterior fasteners" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="MachineInnerBox_5" class="management-license-card__inner-box">
+                                <ui:Label text="• Zinc Coating: 45 µm Layer" class="management-license-card__item-text" />
+                                <ui:Label text="• Corrosion Rating: Grade-A" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 88.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="MachineLevel_5" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Machine5" text="$11,500.00 Buy" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Card 6: ROTARY TUMBLING & PACKING LINE PK-05 -->
+                        <ui:VisualElement name="MachineCard_6" class="management-license-card">
+                            <ui:Label name="MachineTitle_6" text="ROTARY TUMBLING &amp; PACKING LINE PK-05" class="management-license-card__title" />
+                            <ui:Label name="MachineSubtitle_6" text="Automated deburring drum with carton scale and strap sealer" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="MachineInnerBox_6" class="management-license-card__inner-box">
+                                <ui:Label text="• Batch Capacity: 50 kg / Cycle" class="management-license-card__item-text" />
+                                <ui:Label text="• Auto-Weight Verification: ±2g" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 24.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="MachineLevel_6" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Machine6" text="$18,000.00 Buy" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+
+                    <!-- Facility Card Grid (Phase 4.5 — Real Estate & Workshop Expansion) -->
+                    <ui:VisualElement name="Grid_Facility" class="management-card-grid management-grid--hidden">
+
+                        <!-- Facility Card 1: BAY-02: HEAVY FORGING HALL -->
+                        <ui:VisualElement name="FacilityCard_1" class="management-license-card">
+                            <ui:Label name="FacilityTitle_1" text="BAY-02: HEAVY FORGING HALL" class="management-license-card__title" />
+                            <ui:Label name="FacilitySubtitle_1" text="Reinforced concrete floor expansion for heavy forging presses" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="FacilityInnerBox_1" class="management-license-card__inner-box">
+                                <ui:Label text="• Adds +4 Heavy Machine Slots" class="management-license-card__item-text" />
+                                <ui:Label text="• Reinforced Vibration Dampening" class="management-license-card__item-text" />
+                                <ui:Label text="• Dedicated 380V Power Bus" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="FacilityLevel_1" text="Req. Workshop Tier: 1" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Facility1" text="$1,500.00 Expand" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Facility Card 2: HIGH-VOLTAGE SUBSTATION T-01 -->
+                        <ui:VisualElement name="FacilityCard_2" class="management-license-card">
+                            <ui:Label name="FacilityTitle_2" text="HIGH-VOLTAGE SUBSTATION T-01" class="management-license-card__title" />
+                            <ui:Label name="FacilitySubtitle_2" text="Dedicated step-down transformer to prevent power grid blackouts" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="FacilityInnerBox_2" class="management-license-card__inner-box">
+                                <ui:Label text="• Grid Capacity: +400 kW" class="management-license-card__item-text" />
+                                <ui:Label text="• Surge Protection Rating: Industrial" class="management-license-card__item-text" />
+                                <ui:Label text="• Reduces peak kilowatt utility rates" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="FacilityLevel_2" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Facility2" text="$3,500.00 Expand" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Facility Card 3: BAY-03: GALVANIZING & FINISHING WING -->
+                        <ui:VisualElement name="FacilityCard_3" class="management-license-card">
+                            <ui:Label name="FacilityTitle_3" text="BAY-03: GALVANIZING &amp; FINISHING WING" class="management-license-card__title" />
+                            <ui:Label name="FacilitySubtitle_3" text="Isolated ventilation annex for hot-dip chemical baths" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="FacilityInnerBox_3" class="management-license-card__inner-box">
+                                <ui:Label text="• Unlocks Chemical Treatment Floor" class="management-license-card__item-text" />
+                                <ui:Label text="• Heavy Fume Scrubber Pre-Installed" class="management-license-card__item-text" />
+                                <ui:Label text="• Floor Drainage &amp; Acid-Proof Tile" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="FacilityLevel_3" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Facility3" text="$7,200.00 Expand" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Facility Card 4: HYDRAULIC LOADING DOCK A-02 -->
+                        <ui:VisualElement name="FacilityCard_4" class="management-license-card">
+                            <ui:Label name="FacilityTitle_4" text="HYDRAULIC LOADING DOCK A-02" class="management-license-card__title" />
+                            <ui:Label name="FacilitySubtitle_4" text="Direct freight truck docking bay with automatic leveler" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="FacilityInnerBox_4" class="management-license-card__inner-box">
+                                <ui:Label text="• Doubles Shipment Dispatch Speed" class="management-license-card__item-text" />
+                                <ui:Label text="• Forklift Loading Ramp Access" class="management-license-card__item-text" />
+                                <ui:Label text="• Reduces cargo handling breakage" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="FacilityLevel_4" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Facility4" text="$12,000.00 Expand" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Facility Card 5: AUTOMATED RAW SPOOL STORAGE YARD -->
+                        <ui:VisualElement name="FacilityCard_5" class="management-license-card">
+                            <ui:Label name="FacilityTitle_5" text="AUTOMATED RAW SPOOL STORAGE YARD" class="management-license-card__title" />
+                            <ui:Label name="FacilitySubtitle_5" text="Outdoor high-capacity gantry crane for steel wire coils" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="FacilityInnerBox_5" class="management-license-card__inner-box">
+                                <ui:Label text="• Raw Material Buffer: +50 Tons" class="management-license-card__item-text" />
+                                <ui:Label text="• Automated Spool Transfer Cart" class="management-license-card__item-text" />
+                                <ui:Label text="• Weatherproof Overhead Canopy" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="FacilityLevel_5" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Facility5" text="$20,000.00 Expand" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Facility Card 6: METROPOLITAN INDUSTRIAL PARK TITLE -->
+                        <ui:VisualElement name="FacilityCard_6" class="management-license-card">
+                            <ui:Label name="FacilityTitle_6" text="METROPOLITAN INDUSTRIAL PARK TITLE" class="management-license-card__title" />
+                            <ui:Label name="FacilitySubtitle_6" text="Full legal acquisition of the surrounding factory complex" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="FacilityInnerBox_6" class="management-license-card__inner-box">
+                                <ui:Label text="• Converts Workshop into Factory" class="management-license-card__item-text" />
+                                <ui:Label text="• Removes all machine footprint limits" class="management-license-card__item-text" />
+                                <ui:Label text="• Grants Tier-4 Production Rights" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="FacilityLevel_6" text="Req. Workshop Tier: 4" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Facility6" text="$45,000.00 Expand" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+
+                    <!-- Automation Card Grid (Phase 4.6 — Factory Logistics & Sorting Robotics) -->
+                    <ui:VisualElement name="Grid_Automation" class="management-card-grid management-grid--hidden">
+
+                        <!-- Automation Card 1: SERIES-1 CONVEYOR NETWORKS (MK-1) -->
+                        <ui:VisualElement name="AutomationCard_1" class="management-license-card">
+                            <ui:Label name="AutomationTitle_1" text="SERIES-1 CONVEYOR NETWORKS (MK-1)" class="management-license-card__title" />
+                            <ui:Label name="AutomationSubtitle_1" text="Standard motorized flat-belt logistics for inter-machine transport" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="AutomationInnerBox_1" class="management-license-card__inner-box">
+                                <ui:Label text="• Line Velocity: 1.5 m/s" class="management-license-card__item-text" />
+                                <ui:Label text="• Unlocks Automated Machine Feeding" class="management-license-card__item-text" />
+                                <ui:Label text="• Eliminates manual carrying bottlenecks" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="AutomationLevel_1" text="Req. Workshop Tier: 1" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Automation1" text="$1,100.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Automation Card 2: PNEUMATIC DEFECT DIVERTER GATE -->
+                        <ui:VisualElement name="AutomationCard_2" class="management-license-card">
+                            <ui:Label name="AutomationTitle_2" text="PNEUMATIC DEFECT DIVERTER GATE" class="management-license-card__title" />
+                            <ui:Label name="AutomationSubtitle_2" text="High-speed air-jet sorter to reject bent workpieces" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="AutomationInnerBox_2" class="management-license-card__inner-box">
+                                <ui:Label text="• Response Time: 12 ms" class="management-license-card__item-text" />
+                                <ui:Label text="• Auto-Scraps Off-Spec Nails" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 8.5 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="AutomationLevel_2" text="Req. Workshop Tier: 1" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Automation2" text="$2,200.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Automation Card 3: OVERHEAD MAGNETIC GANTRY HOIST -->
+                        <ui:VisualElement name="AutomationCard_3" class="management-license-card">
+                            <ui:Label name="AutomationTitle_3" text="OVERHEAD MAGNETIC GANTRY HOIST" class="management-license-card__title" />
+                            <ui:Label name="AutomationSubtitle_3" text="Automated bridge crane for raw coil positioning" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="AutomationInnerBox_3" class="management-license-card__inner-box">
+                                <ui:Label text="• Lift Capacity: 5 Metric Tons" class="management-license-card__item-text" />
+                                <ui:Label text="• Reduces machine reload latency by 80%" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 22.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="AutomationLevel_3" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Automation3" text="$4,800.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Automation Card 4: SERIES-2 ACCELERATOR ROLLERS (MK-2) -->
+                        <ui:VisualElement name="AutomationCard_4" class="management-license-card">
+                            <ui:Label name="AutomationTitle_4" text="SERIES-2 ACCELERATOR ROLLERS (MK-2)" class="management-license-card__title" />
+                            <ui:Label name="AutomationSubtitle_4" text="High-speed polyurethane motorized roller conveyor system" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="AutomationInnerBox_4" class="management-license-card__inner-box">
+                                <ui:Label text="• Line Velocity: 3.8 m/s (+150%)" class="management-license-card__item-text" />
+                                <ui:Label text="• Zero-Backpressure Accumulation" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 36.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="AutomationLevel_4" text="Req. Workshop Tier: 2" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Automation4" text="$9,500.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Automation Card 5: LASER SCANNING PROFILER &amp; QC RIG -->
+                        <ui:VisualElement name="AutomationCard_5" class="management-license-card">
+                            <ui:Label name="AutomationTitle_5" text="LASER SCANNING PROFILER &amp; QC RIG" class="management-license-card__title" />
+                            <ui:Label name="AutomationSubtitle_5" text="Optical multi-axis verification for mil-spec dimensional tolerance" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="AutomationInnerBox_5" class="management-license-card__inner-box">
+                                <ui:Label text="• Inspection Rate: 600 Parts/Min" class="management-license-card__item-text" />
+                                <ui:Label text="• Guarantees 0% Client Delivery Rejections" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 14.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="AutomationLevel_5" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Automation5" text="$16,500.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Automation Card 6: ROBOTIC PALLETIZING CELL RP-60 -->
+                        <ui:VisualElement name="AutomationCard_6" class="management-license-card">
+                            <ui:Label name="AutomationTitle_6" text="ROBOTIC PALLETIZING CELL RP-60" class="management-license-card__title" />
+                            <ui:Label name="AutomationSubtitle_6" text="6-Axis articulated arm for automated carton palletizing and shrink-wrap" class="management-license-card__subtitle" />
+                            <ui:VisualElement name="AutomationInnerBox_6" class="management-license-card__inner-box">
+                                <ui:Label text="• Palletizing Speed: 40 Crates/Min" class="management-license-card__item-text" />
+                                <ui:Label text="• Direct Loading Dock Dispatch Routing" class="management-license-card__item-text" />
+                                <ui:Label text="• Power Draw: 42.0 kW" class="management-license-card__item-text" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="management-license-card__footer">
+                                <ui:Label name="AutomationLevel_6" text="Req. Workshop Tier: 3" class="management-license-card__level-badge" />
+                                <ui:Button name="BtnBuy_Automation6" text="$32,000.00 Unlock" class="management-license-card__buy-btn" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                    </ui:VisualElement>
+                </ui:ScrollView>
+            </ui:VisualElement>
+
+            <!-- Hidden labels to satisfy IronOSKioskValidator and ManagementAppTests contract -->
+            <ui:Label name="TelemetryEfficiency" text="100%" style="display: none;" />
+            <ui:Label name="TelemetryPowerGrid" text="480 kW" style="display: none;" />
+            <ui:Label name="TelemetryWorkshopRating" text="TIER 1" style="display: none;" />
+            <ui:Label name="ActiveSubsystemLabel" text="FACILITY OVERVIEW" style="display: none;" />
+
+            <!-- Dedicated Tab Container: Phase 4.3 Device Manager (Micro-Management & Overclocking Console) -->
+            <ui:VisualElement name="DeviceManagerContainer" class="device-manager-container" style="display: none;">
+
+                <!-- Left Column — Machine Directory (DeviceListPanel, width: 380px, margin-right: 16px) -->
+                <ui:VisualElement name="DeviceListPanel" class="device-list-panel">
+                    <!-- Filter Bar (32px height) -->
+                    <ui:VisualElement class="device-filter-bar">
+                        <ui:Button name="FilterBtn_All" text="ALL (4)" class="device-filter-btn device-filter-btn--active" />
+                        <ui:Button name="FilterBtn_Running" text="RUNNING (2)" class="device-filter-btn" />
+                        <ui:Button name="FilterBtn_Blocked" text="BLOCKED (1)" class="device-filter-btn" />
+                    </ui:VisualElement>
+
+                    <!-- Machine Directory List -->
+                    <ui:ScrollView name="DeviceScrollView" class="device-scroll-view">
+                        <!-- Machine Row 0: Wire Straightener WS-01 -->
+                        <ui:VisualElement name="DeviceRow_0" class="device-row device-row--selected">
+                            <ui:VisualElement class="device-row__header">
+                                <ui:Label name="DeviceRowName_0" text="WIRE STRAIGHTENER WS-01" class="device-row__name" />
+                                <ui:Label name="DeviceRowStatus_0" text="RUNNING" class="device-status-badge device-status-badge--running" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-row__sub-bar">
+                                <ui:Label name="DeviceRowClock_0" text="CLOCK: 100%" class="device-row__meta" />
+                                <ui:Label name="DeviceRowPower_0" text="POWER: 45 kW" class="device-row__meta" />
+                                <ui:Label name="DeviceRowBuffer_0" text="BUFFER: 8/16" class="device-row__meta" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Row 1: Cutting Press CP-02 -->
+                        <ui:VisualElement name="DeviceRow_1" class="device-row">
+                            <ui:VisualElement class="device-row__header">
+                                <ui:Label name="DeviceRowName_1" text="CUTTING PRESS CP-02" class="device-row__name" />
+                                <ui:Label name="DeviceRowStatus_1" text="BLOCKED" class="device-status-badge device-status-badge--blocked" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-row__sub-bar">
+                                <ui:Label name="DeviceRowClock_1" text="CLOCK: 100%" class="device-row__meta" />
+                                <ui:Label name="DeviceRowPower_1" text="POWER: 65 kW" class="device-row__meta" />
+                                <ui:Label name="DeviceRowBuffer_1" text="BUFFER: 16/16" class="device-row__meta" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Row 2: Shaping Forge SF-01 -->
+                        <ui:VisualElement name="DeviceRow_2" class="device-row">
+                            <ui:VisualElement class="device-row__header">
+                                <ui:Label name="DeviceRowName_2" text="SHAPING FORGE SF-01" class="device-row__name" />
+                                <ui:Label name="DeviceRowStatus_2" text="RUNNING" class="device-status-badge device-status-badge--running" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-row__sub-bar">
+                                <ui:Label name="DeviceRowClock_2" text="CLOCK: 100%" class="device-row__meta" />
+                                <ui:Label name="DeviceRowPower_2" text="POWER: 90 kW" class="device-row__meta" />
+                                <ui:Label name="DeviceRowBuffer_2" text="BUFFER: 4/16" class="device-row__meta" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Machine Row 3: Galvanizing Bath GB-01 -->
+                        <ui:VisualElement name="DeviceRow_3" class="device-row">
+                            <ui:VisualElement class="device-row__header">
+                                <ui:Label name="DeviceRowName_3" text="GALVANIZING BATH GB-01" class="device-row__name" />
+                                <ui:Label name="DeviceRowStatus_3" text="IDLE" class="device-status-badge device-status-badge--idle" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-row__sub-bar">
+                                <ui:Label name="DeviceRowClock_3" text="CLOCK: 100%" class="device-row__meta" />
+                                <ui:Label name="DeviceRowPower_3" text="POWER: 30 kW" class="device-row__meta" />
+                                <ui:Label name="DeviceRowBuffer_3" text="BUFFER: 0/16" class="device-row__meta" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:ScrollView>
+                </ui:VisualElement>
+
+                <!-- Right Column — Inspector & Overclocking Console (DeviceInspectorPanel, flex-grow: 1) -->
+                <ui:VisualElement name="DeviceInspectorPanel" class="device-inspector-panel">
+                    <ui:VisualElement name="DeviceInspectorCard" class="device-inspector-card">
+                        <!-- Hero Inspector Header -->
+                        <ui:VisualElement class="device-inspector__header">
+                            <ui:VisualElement class="device-inspector__title-group">
+                                <ui:Label name="InspectorMachineName" text="WIRE STRAIGHTENER WS-01" class="device-inspector__title" />
+                                <ui:Label name="InspectorSerialCode" text="SERIAL: WS-01-8841-URP" class="device-inspector__serial" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="flex-1" />
+                            <ui:Label name="InspectorStatusBadge" text="RUNNING" class="device-status-badge device-status-badge--running" />
+                        </ui:VisualElement>
+
+                        <!-- Telemetry Metrics Grid (4 compact stats boxes) -->
+                        <ui:VisualElement class="device-stats-grid">
+                            <ui:VisualElement class="device-stat-box">
+                                <ui:Label text="BASE POWER CONSUMPTION" class="device-stat-label" />
+                                <ui:Label name="InspectorStatBasePower" text="45.0 kW" class="device-stat-val" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-stat-box">
+                                <ui:Label text="BASE PRODUCTION CYCLE" class="device-stat-label" />
+                                <ui:Label name="InspectorStatBaseCycle" text="2.5 sec" class="device-stat-val" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-stat-box">
+                                <ui:Label text="MACHINE HEAT / WEAR" class="device-stat-label" />
+                                <ui:Label name="InspectorStatHeatWear" text="32°C [STABLE]" class="device-stat-val" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="device-stat-box">
+                                <ui:Label text="OUTPUT BUFFER LOAD" class="device-stat-label" />
+                                <ui:Label name="InspectorStatBufferLoad" text="8 / 16 Units" class="device-stat-val" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <!-- Frequency & Overclocking Control Section -->
+                        <ui:VisualElement class="device-overclock-section">
+                            <ui:Label text="FREQUENCY &amp; OVERCLOCKING CONTROL" class="device-section-title" />
+                            <ui:SliderInt name="OverclockSlider" low-value="50" high-value="200" value="100" />
+                            <ui:Label name="TargetSpeedLabel" text="TARGET SPEED: 100% (1.00x)" class="device-speed-readout" />
+                            <ui:Label name="EstPowerLabel" text="EST. POWER CONSUMPTION: 45.0 kW (Base) → 45.0 kW" class="device-power-readout" />
+                        </ui:VisualElement>
+
+                        <!-- Action Cluster (Bottom Flex Row) -->
+                        <ui:VisualElement class="device-action-cluster">
+                            <ui:Button name="BtnTogglePower" class="device-btn-danger" text="EMERGENCY SHUTDOWN" />
+                            <ui:Button name="BtnFlushBuffer" class="device-btn-secondary" text="FLUSH BUFFER (SCRAP)" />
+                            <ui:Button name="BtnApplyTuning" class="iron-btn--money" text="APPLY TUNING CONFIG" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

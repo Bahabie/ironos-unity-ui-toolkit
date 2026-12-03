@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    App_Supplies.uxml — IronOS Light Industrial Terminal: Procurement / Supplies Market
+    Project:      Iron Legacy: Industrial Rise
+    Phase:        4.0a — Light Industrial Terminal Chassis Overhaul
+    Architecture: Passive View MVP. Cloned into WindowContent by WindowManagerView.InjectApp().
+    Stylesheet:   IronOS_Theme.uss (existing desktop system) + IronOSTokens.uss (new terminal tokens)
+
+    LAW 1: No UIDocument/PanelRenderer — template is cloned into WindowContent VisualElement.
+    LAW 2: ALL structural backgrounds are LITERAL HEX values — no CSS var().
+    LAW 3: xmlns:xsi DECLARED on root <ui:UXML> — mandatory.
+    LAW 4: SuppliesAppPresenter.OnDispose() unsubscribes from ShopItemUI events.
+
+    ELEMENT NAMES (queried once by SuppliesAppView — DO NOT RENAME):
+      SuppliesRoot        — root visual element (Q<VisualElement>)
+      SuppliesItemList    — ScrollView; C# BuildItemCard() injects cards here
+      CartLedgerList      — ScrollView; C# BuildLedgerRow() injects rows here
+      CartItemCountLabel  — "N items" count label in cart panel header
+      CartTotalLabel      — integer total (ZeroAllocStringCache)
+      BtnPurchase         — confirm purchase button
+      EmptyCartContainer  — shown when cart has zero staged items
+      CartSummaryRow      — row shown when cart has items (hidden when empty)
+
+    CSS CLASSES WRITTEN BY SuppliesAppView.cs (BuildItemCard / BuildLedgerRow):
+      Left column cards:
+        supply-item-card, supply-item-card__header, supply-item-card__name,
+        supply-item-card__stock, supply-item-card__body, supply-item-card__desc,
+        supply-item-card__spec-row, supply-item-card__spec-tag,
+        supply-item-card__spec-tag--cyan, supply-item-card__spec-tag--green,
+        supply-item-card__price-row, supply-item-card__price-prefix,
+        supply-item-card__price, supply-item-card__qty-control,
+        supply-item-card__qty-btn, supply-item-card__qty-label,
+        supply-item-card__add-btn
+      Right column ledger rows:
+        cart-ledger-row, cart-ledger-row__name, cart-ledger-row__stepper,
+        cart-ledger-row__stepper-btn, cart-ledger-row__qty, cart-ledger-row__cost
+
+    ERGONOMIC COMPLIANCE (ANSI Z535.4 / WCAG 2.2 AAA):
+      supply-item-card__add-btn: Safety Black (#181D21) on FICSIT Orange (#FA9549) → 7.65:1 ✓
+      BtnPurchase: Safety Black (#181D21) on FICSIT Orange (#FA9549) → 7.65:1 ✓
+      FORBIDDEN: White text on orange (2.22:1 — WCAG FAIL).
+
+    DIEGETIC MICRO-TELEMETRY:
+      Terminal Diagnostic Code: "TERM-04 // BUS: 0x88F"
+      CAD alignment crosshairs (+) in muted slate (#5A646E)
+      ANSI inspection stamp in bottom logistics strip
+-->
+<ui:UXML
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+    editor-extension-mode="False">
+
+    <!-- Link existing desktop stylesheet (desktop, window chrome, utilities) -->
+    <Style src="../USS/IronOS_Theme.uss" />
+    <!-- Link new Light Industrial Terminal token stylesheet -->
+    <Style src="../USS/IronOSTokens.uss" />
+
+    <!--
+        SuppliesRoot — Root element. Queried by SuppliesAppView constructor.
+        Must remain named "SuppliesRoot" — C# queries this by name exactly.
+        Fills WindowContent. Column flex: header → content-body (row).
+    -->
+    <ui:VisualElement name="SuppliesRoot" class="app-supplies-root">
+
+        <!-- ================================================================
+             TELEMETRY HEADER BAR
+             Application identity, terminal diagnostic code, treasury balance.
+             Background: Recessed stamped well (#CBD0C8) — 30% structural depth.
+             ================================================================ -->
+        <ui:VisualElement class="iron-header-bar">
+
+            <!-- CAD alignment crosshair (diegetic micro-telemetry) -->
+            <ui:Label text="+" class="iron-cad-crosshair" />
+
+            <!-- Application Title -->
+            <ui:Label
+                text="SUPPLIES // PROCUREMENT TERMINAL"
+                class="iron-header-bar__app-title" />
+
+            <!-- Terminal Diagnostic Code -->
+            <ui:Label
+                text="TERM-04 // BUS: 0x88F // PORT: SUP-01"
+                class="iron-header-bar__diag-code" />
+
+            <!-- Spacer -->
+            <ui:VisualElement class="iron-spacer" />
+
+            <!-- CAD alignment crosshair -->
+            <ui:Label text="+" class="iron-cad-crosshair" />
+
+            <!-- Treasury Balance Indicator -->
+            <!-- Presenter toggles iron-treasury-balance--danger on insufficient funds -->
+            <ui:VisualElement name="TreasuryWidget" class="iron-treasury-balance">
+                <ui:Label text="TREASURY" class="iron-treasury-balance__label" />
+                <ui:Label name="BalanceAmount" text="$2,500" class="iron-treasury-balance__amount" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+        <!-- END Header Bar -->
+
+        <!-- ================================================================
+             CATEGORY NAVIGATION TAB STRIP
+             "PRODUCTS" is active by default. C# toggles iron-tab--active.
+             ================================================================ -->
+        <ui:VisualElement class="iron-tab-strip">
+
+            <!-- PRODUCTS tab (active state set in CSS default) -->
+            <ui:Button name="TabProducts" text="PRODUCTS" class="iron-tab iron-tab--active" />
+
+            <!-- MACHINERY tab -->
+            <ui:Button name="TabMachinery" text="MACHINERY" class="iron-tab" />
+
+            <!-- Right spacer -->
+            <ui:VisualElement class="iron-spacer" />
+
+            <!-- Catalog telemetry breadcrumb -->
+            <ui:Label
+                text="CAT: RAW MATERIALS"
+                class="iron-header-bar__diag-code" />
+
+        </ui:VisualElement>
+        <!-- END Tab Strip -->
+
+        <!-- ================================================================
+             CONTENT BODY — 2-column row
+             LEFT:  SuppliesItemList ScrollView (flex-grow — cards built by C#)
+             RIGHT: Cart Requisition Ledger Panel (fixed width)
+             ================================================================ -->
+        <ui:VisualElement class="app-supplies-content-body">
+
+            <!-- ── LEFT COLUMN: Shop Grid (cards built by SuppliesAppView.BuildItemCard) ── -->
+            <!--
+                C# SuppliesAppView queries this ScrollView by name "SuppliesItemList".
+                It uses contentContainer to append cards.
+                The content container is set to flexWrap: Wrap, flexDirection: Row by C#.
+            -->
+            <ui:ScrollView
+                name="SuppliesItemList"
+                class="app-supplies-scroll app-supplies-grid"
+                mode="Vertical"
+                vertical-scroller-visibility="Auto"
+                horizontal-scroller-visibility="Hidden">
+                <!--
+                    Cards are built and appended here at runtime by:
+                    SuppliesAppView.BuildItemCard() → AddToClassList("supply-item-card")
+                    Each card uses classes: supply-item-card, supply-item-card__*, etc.
+                    Styled via IronOSTokens.uss Section 12 (C#-built card classes).
+                -->
+            </ui:ScrollView>
+
+            <!-- ── RIGHT COLUMN: Cart Requisition Ledger Panel ────────────── -->
+            <ui:VisualElement class="iron-cart-panel">
+
+                <!-- Cart Panel Header: Deep Gunmetal + Safety Orange accent underline -->
+                <ui:VisualElement class="iron-cart-panel__header">
+                    <ui:Label text="CART // REQUISITION LEDGER" class="iron-cart-panel__title" />
+                    <ui:Label
+                        name="CartItemCountLabel"
+                        text="0 items"
+                        class="iron-cart-panel__count-badge" />
+                </ui:VisualElement>
+
+                <!--
+                    Cart Ledger ScrollView.
+                    C# SuppliesAppView queries by name "CartLedgerList", uses contentContainer.
+                    Rows built by BuildLedgerRow() → AddToClassList("cart-ledger-row")
+                    Styled via IronOSTokens.uss Section 12 (C#-built ledger row classes).
+                -->
+                <ui:ScrollView
+                    name="CartLedgerList"
+                    class="iron-cart-panel__ledger"
+                    mode="Vertical"
+                    vertical-scroller-visibility="Auto"
+                    horizontal-scroller-visibility="Hidden" />
+                <!--
+                    Rows are pre-generated in SuppliesAppView.PopulateItems()
+                    and shown/hidden via display:none / display:flex.
+                    Zero-GC: no runtime allocation on cart updates.
+                -->
+
+                <!-- Empty-cart placeholder — shown when no items staged -->
+                <ui:VisualElement name="EmptyCartContainer" class="iron-cart-panel__empty">
+                    <ui:Label
+                        name="EmptyCartLabel"
+                        text="NO ITEMS STAGED"
+                        class="iron-cart-panel__empty-label" />
+                    <ui:Label
+                        text="Use [+] to select quantity,&#10;then ADD TO CART."
+                        class="iron-cart-panel__empty-hint" />
+                </ui:VisualElement>
+
+                <!-- Structural divider above totals -->
+                <ui:VisualElement class="iron-cart-panel__divider" />
+
+                <!-- Totals row — shown when cart has items (C# toggles display) -->
+                <ui:VisualElement name="CartSummaryRow" class="iron-cart-panel__totals">
+                    <ui:Label text="TOTAL" class="iron-cart-panel__totals-label" />
+                    <ui:Label text="$" class="iron-cart-panel__totals-currency" />
+                    <ui:Label
+                        name="CartTotalLabel"
+                        text="0"
+                        class="iron-cart-panel__totals-value" />
+                </ui:VisualElement>
+
+                <!--
+                    PURCHASE BUTTON
+                    MANDATORY: Safety Black (#181D21) on FICSIT Orange (#FA9549) — ANSI Z535.4.
+                    Presenter toggles iron-btn-purchase--danger on insufficient funds.
+                    C# queries by name "BtnPurchase" — name must not change.
+                -->
+                <ui:VisualElement class="iron-cart-panel__cta-zone">
+                    <ui:Button
+                        name="BtnPurchase"
+                        text="CONFIRM REQUISITION"
+                        class="app-btn-primary app-cart-purchase-btn iron-btn-purchase" />
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+            <!-- END Cart Panel -->
+
+        </ui:VisualElement>
+        <!-- END ContentBody -->
+
+        <!-- ================================================================
+             BOTTOM LOGISTICS STATUS STRIP
+             Dock assignment, convoy transit ETA, cart payload weight.
+             Background: Recessed well (#CBD0C8) — structural depth zone.
+             ================================================================ -->
+        <ui:VisualElement class="iron-status-strip">
+
+            <!-- CAD alignment marker -->
+            <ui:Label text="+" class="iron-cad-crosshair" />
+
+            <!-- Dock Assignment -->
+            <ui:VisualElement class="iron-status-strip__field">
+                <ui:Label text="DOCK" class="iron-status-strip__key" />
+                <ui:Label name="DockLabel" text="BAY-03 // PLATFORM NORTH" class="iron-status-strip__value" />
+            </ui:VisualElement>
+
+            <!-- Convoy ETA -->
+            <ui:VisualElement class="iron-status-strip__field">
+                <ui:Label text="CONVOY ETA" class="iron-status-strip__key" />
+                <ui:Label name="EtaLabel" text="AWAITING ORDER" class="iron-status-strip__value" />
+            </ui:VisualElement>
+
+            <!-- Payload Weight -->
+            <ui:VisualElement class="iron-status-strip__field">
+                <ui:Label text="PAYLOAD" class="iron-status-strip__key" />
+                <ui:Label name="PayloadLabel" text="0.0 t" class="iron-status-strip__value" />
+            </ui:VisualElement>
+
+            <!-- Spacer -->
+            <ui:VisualElement class="iron-spacer" />
+
+            <!-- CAD alignment marker -->
+            <ui:Label text="+" class="iron-cad-crosshair" />
+
+            <!-- ANSI Inspection Stamp -->
+            <ui:Label
+                text="INSPECTED BY OSHA-DIV/7  //  CERT: ANSI-Z535  //  REV: 4.0a"
+                class="iron-status-strip__stamp" />
+
+        </ui:VisualElement>
+        <!-- END Logistics Strip -->
+
+    </ui:VisualElement>
+    <!-- END SuppliesRoot -->
+
+</ui:UXML>
