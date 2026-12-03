@@ -457,7 +457,7 @@ namespace IronLegacy.UI.IronOS.Views
             // Enforce vibrant mint green on currency symbol
             if (_lblBalanceSymbol != null)
             {
-                _lblBalanceSymbol.style.color = new StyleColor(new Color32(16, 185, 129, 255));
+                _lblBalanceSymbol.style.color = new StyleColor(new Color32(16, 124, 65, 255)); // Win10 Excel Green #107C41 (LAW 2)
             }
 
             // ── Register Named Callbacks via EventRegistry (Zero-GC, Lapsed Listener safe) ──
@@ -802,7 +802,7 @@ namespace IronLegacy.UI.IronOS.Views
                 {
                     if (_lblBalanceDisplay != null)
                     {
-                        _lblBalanceDisplay.style.color = new StyleColor(new Color32(248, 250, 252, 255));
+                        _lblBalanceDisplay.style.color = new StyleColor(new Color32(16, 124, 65, 255)); // Win10 Excel Green #107C41 (LAW 2)
                     }
                 }).StartingIn(500);
             }

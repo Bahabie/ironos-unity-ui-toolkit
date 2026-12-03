@@ -2138,6 +2138,10 @@ Label.sim-balance-symbol,
     color: #107C41;
 }
 
+.sim-window__sub-bar .sim-balance-amount,
+.sim-balance-readout .sim-balance-amount,
+.sim-balance-readout__value-group .sim-balance-amount,
+Label.sim-balance-amount,
 .sim-balance-amount,
 .sim-balance-label,
 .iron-balance-value {
@@ -3101,7 +3105,8 @@ Label.sim-balance-symbol,
     margin-right: 8px;
 }
 
-.management-tab-bar .sim-balance-readout__symbol {
+.management-tab-bar .sim-balance-readout__symbol,
+.management-tab-bar .sim-balance-amount {
     color: #107C41;
     font-size: 12px;
     -unity-font-style: bold;

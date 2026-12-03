@@ -17,15 +17,21 @@ Rather than relying on legacy uGUI Canvas hierarchies or CSS variable indirectio
 
 ## Visual Showcase
 
-> **Media Preview Pipeline (`docs/media/`)**
-> Interactive demo GIFs and high-resolution screenshots of the IronOS Desktop, `SUPPLIES.app`, `BANK.app`, and `MANAGEMENT.app` are staged for `docs/media/`.
->
-> | Capture Slot | Planned Asset Path | Focus |
-> |---|---|---|
-> | Desktop Walkthrough GIF | `docs/media/ironos-desktop-demo.gif` | First-person terminal entry (`E`), app switching, live balance sync, exit (`Esc`) |
-> | `SUPPLIES.app` | `docs/media/supplies-app.png` | Catalog grid, `[1, 32]` numeric stepper defense, slide-over cart drawer |
-> | `BANK.app` | `docs/media/bank-app.png` | 3-tier loan deck, active debt ledger, installment & full settlement |
-> | `MANAGEMENT.app` | `docs/media/management-app.png` | 4-pillar progression grids (`BLUEPRINTS`, `MACHINERY`, `FACILITY`, `AUTOMATION`) |
+### IronOS Desktop Workspace
+![IronOS Desktop Workspace](docs/media/desktop.png)
+*Minimalist Windows 10 Flat OS desktop (`#0F2C4C`) with `#1F1F1F` taskbar, Start Menu launcher, system tray, zero-GC digital clock, and vector launchers for `SUPPLIES.app`, `MANAGEMENT.app`, and `BANK.app`.*
+
+### Core Applications
+
+| `SUPPLIES.app` — Raw Materials Procurement | `MANAGEMENT.app` — 4-Pillar Progression |
+|---|---|
+| ![SUPPLIES.app Catalog and Requisition Cart](docs/media/supplies-app.png) | ![MANAGEMENT.app Blueprints Progression Grid](docs/media/management-app.png) |
+| Split-column catalog cards, `[1, 32]` clamped numeric steppers, `#107C41` live treasury balance readout, and floating cart pill. | Single-responsibility progression console spanning `BLUEPRINTS`, `MACHINERY`, `FACILITY`, and `AUTOMATION` with Blueprint-to-Order unlocks. |
+
+| `BANK.app` — Commercial Loan Tiers (`[LOANS]`) | `BANK.app` — Amortization Ledger (`[PAYMENTS]`) |
+|---|---|
+| ![BANK.app 3-Tier Commercial Loan Deck](docs/media/bank-loans.png) | ![BANK.app Active Debt Amortization Ledger](docs/media/bank-payments.png) |
+| 3-tier corporate credit packages (`$1,000` / `$5,000` / `$20,000`) with daily payment, payback, term, and interest specs. | Live debt telemetry tiles (`TOTAL ACTIVE DEBT`, `NEXT DAILY INSTALLMENT`, `CREDIT STANDING`), real-time treasury sync, and installment / full payoff actions. |
 
 ---
 

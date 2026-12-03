@@ -402,7 +402,7 @@ namespace IronLegacy.UI.IronOS.Presenters
                                              ?? windowInstance.Q<Label>(null, "sim-balance-symbol");
                     if (_playerBalanceSymbol != null)
                     {
-                        _playerBalanceSymbol.style.color = new StyleColor(new Color32(16, 185, 129, 255));
+                        _playerBalanceSymbol.style.color = new StyleColor(new Color32(16, 124, 65, 255)); // Win10 Excel Green #107C41 (LAW 2)
                     }
 
                     // Ensure drawer starts closed
@@ -1234,8 +1234,8 @@ namespace IronLegacy.UI.IronOS.Presenters
 
         /// <summary>
         /// Updates the sub-nav balance container (PlayerBalanceDisplay) using ZeroAllocCurrencyFormatter
-        /// to display the exact formatted balance ($3,500.00) with emerald green $ symbol (#10B981)
-        /// and white digits (#F8FAFC). Zero-GC bounded ring caching eliminates runtime heap allocations.
+        /// to display the exact formatted balance ($3,500.00) in high-contrast Win10 Excel Green (#107C41)
+        /// on the #FFFFFF readout pill (LAW 2). Zero-GC bounded ring caching eliminates runtime heap allocations.
         /// </summary>
         private void UpdatePlayerBalanceDisplay(int balance = -1)
         {
@@ -1253,13 +1253,13 @@ namespace IronLegacy.UI.IronOS.Presenters
                 if (symbolLabel != null)
                 {
                     symbolLabel.text = "$";
-                    symbolLabel.style.color = new StyleColor(new Color32(16, 185, 129, 255)); // Emerald Green #10B981
-                    _playerBalanceDisplay.style.color = new StyleColor(new Color32(248, 250, 252, 255)); // White #F8FAFC
+                    symbolLabel.style.color = new StyleColor(new Color32(16, 124, 65, 255));          // Win10 Excel Green #107C41
+                    _playerBalanceDisplay.style.color = new StyleColor(new Color32(16, 124, 65, 255)); // Win10 Excel Green #107C41
                     ZeroAllocCurrencyFormatter.FormatAmount(_playerBalanceDisplay, balance);
                 }
                 else
                 {
-                    _playerBalanceDisplay.style.color = new StyleColor(new Color32(248, 250, 252, 255)); // White #F8FAFC
+                    _playerBalanceDisplay.style.color = new StyleColor(new Color32(16, 124, 65, 255)); // Win10 Excel Green #107C41
                     ZeroAllocCurrencyFormatter.FormatCurrency(_playerBalanceDisplay, balance);
                 }
             }
